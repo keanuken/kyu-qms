@@ -1,0 +1,189 @@
+const os = require('node:os')
+const path = require('node:path')
+const fs = require('node:fs')
+const http = require('node:http')
+const { test, before, after } = require('node:test')
+const assert = require('node:assert/strict')
+
+// Pakai file SQLite sementara (bukan :memory:) supaya perilaku transaksi sama seperti produksi.
+const dbFile = path.join(os.tmpdir(), `kyu-test-${process.pid}.sqlite`)
+process.env.DB_STORAGE = dbFile
+process.env.ADMIN_USERNAME = 'admin'
+process.env.ADMIN_PASSWORD = 'admin123'
+
+const request = require('supertest')
+const app = require('../src/app')
+const { prepareDatabase, sequelize, User } = require('../src/models')
+const { sign } = require('../src/services/webhook')
+
+let adminToken
+let operatorToken
+let registrationId
+let paymentId
+let counterId
+
+const asAdmin = (req) => req.set('Authorization', `Bearer ${adminToken}`)
+const asOperator = (req) => req.set('Authorization', `Bearer ${operatorToken}`)
+
+before(async () => {
+  await prepareDatabase()
+  await User.ensureAdmin({ username: 'admin', password: 'admin123' })
+  const login = await request(app).post('/api/v1/auth/login').send({ username: 'admin', password: 'admin123' })
+  adminToken = login.body.token
+})
+
+after(async () => {
+  await sequelize.close()
+  for (const suffix of ['', '-wal', '-shm']) fs.rmSync(dbFile + suffix, { force: true })
+})
+
+test('login gagal dengan password salah', async () => {
+  const res = await request(app).post('/api/v1/auth/login').send({ username: 'admin', password: 'salah' })
+  assert.equal(res.status, 401)
+})
+
+test('admin membuat layanan, titik layanan, dan petugas', async () => {
+  const registration = await asAdmin(request(app).post('/api/v1/services')).send({ prefix: 'a', name: 'Pendaftaran' })
+  assert.equal(registration.status, 201)
+  assert.equal(registration.body.data.prefix, 'A')
+  registrationId = registration.body.data.id
+
+  const payment = await asAdmin(request(app).post('/api/v1/services')).send({ prefix: 'B', name: 'Pembayaran' })
+  paymentId = payment.body.data.id
+
+  const counter = await asAdmin(request(app).post('/api/v1/service-points')).send({
+    name: 'Loket 1',
+    serviceIds: [registrationId],
+  })
+  assert.equal(counter.status, 201)
+  assert.equal(counter.body.data.services.length, 1)
+  counterId = counter.body.data.id
+
+  await asAdmin(request(app).post('/api/v1/users')).send({ name: 'Budi', username: 'budi', password: 'rahasia1' })
+  const login = await request(app).post('/api/v1/auth/login').send({ username: 'budi', password: 'rahasia1' })
+  operatorToken = login.body.token
+  assert.ok(operatorToken)
+})
+
+test('prefix dengan huruf O ditolak', async () => {
+  const res = await asAdmin(request(app).post('/api/v1/services')).send({ prefix: 'O', name: 'Salah' })
+  assert.equal(res.status, 400)
+})
+
+test('operator tidak boleh membuat layanan', async () => {
+  const res = await asOperator(request(app).post('/api/v1/services')).send({ prefix: 'C', name: 'Coba' })
+  assert.equal(res.status, 403)
+})
+
+test('ambil tiket dari QR tanpa login, nomor HP dinormalisasi', async () => {
+  const res = await request(app)
+    .post('/api/v1/tickets')
+    .send({ serviceId: registrationId, customerName: 'Siti', customerPhone: '0812-3456 7890' })
+  assert.equal(res.status, 201)
+  assert.equal(res.body.data.code, 'A-001')
+  assert.equal(res.body.data.source, 'qr')
+  assert.equal(res.body.data.customerPhone, '6281234567890')
+  assert.equal(res.body.data.position, 1)
+
+  const track = await request(app).get(`/api/v1/tickets/track/${res.body.data.publicId}`)
+  assert.equal(track.body.data.code, 'A-001')
+  assert.equal(track.body.data.customerPhone, undefined)
+})
+
+test('sumber "staff" tanpa login ditolak', async () => {
+  const res = await request(app).post('/api/v1/tickets').send({ serviceId: registrationId, source: 'staff' })
+  assert.equal(res.status, 401)
+})
+
+test('20 tiket bersamaan tidak menghasilkan nomor dobel', async () => {
+  const responses = await Promise.all(
+    Array.from({ length: 20 }, () => request(app).post('/api/v1/tickets').send({ serviceId: registrationId })),
+  )
+  assert.ok(responses.every((res) => res.status === 201))
+  const codes = new Set(responses.map((res) => res.body.data.code))
+  assert.equal(codes.size, 20)
+  assert.ok(codes.has('A-021'))
+})
+
+test('alur panggil, panggil ulang, layani, selesai', async () => {
+  const called = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
+  assert.equal(called.status, 200)
+  assert.equal(called.body.data.code, 'A-001')
+  assert.equal(called.body.data.status, 'called')
+  const ticketId = called.body.data.id
+
+  const busy = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
+  assert.equal(busy.status, 409)
+
+  const recalled = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/recall`))
+  assert.equal(recalled.body.data.recallCount, 1)
+
+  const finishTooEarly = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/finish`))
+  assert.equal(finishTooEarly.status, 409)
+
+  const serving = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/serve`))
+  assert.equal(serving.body.data.status, 'serving')
+
+  const done = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/finish`))
+  assert.equal(done.body.data.status, 'done')
+})
+
+test('transfer tiket ke layanan lain memakai kode yang sama', async () => {
+  const called = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
+  const res = await asOperator(request(app).post(`/api/v1/tickets/${called.body.data.id}/transfer`)).send({
+    serviceId: paymentId,
+  })
+  assert.equal(res.status, 200)
+  assert.equal(res.body.data.from.status, 'transferred')
+  assert.equal(res.body.data.to.status, 'waiting')
+  assert.equal(res.body.data.to.code, called.body.data.code)
+  assert.equal(res.body.data.to.serviceId, paymentId)
+})
+
+test('layar display menampilkan jumlah antrian per layanan', async () => {
+  const res = await request(app).get('/api/v1/display')
+  assert.equal(res.status, 200)
+  const registration = res.body.data.services.find((service) => service.prefix === 'A')
+  assert.equal(registration.waiting, 19)
+  assert.ok(res.body.data.recentCalls.length > 0)
+})
+
+test('webhook test mengirim payload dengan signature yang valid', async () => {
+  let resolveReceived
+  const received = new Promise((resolve) => (resolveReceived = resolve))
+  const server = http.createServer((req, res) => {
+    let body = ''
+    req.on('data', (chunk) => (body += chunk))
+    req.on('end', () => {
+      res.end('ok')
+      resolveReceived({ headers: req.headers, body })
+    })
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/hook`
+    const created = await asAdmin(request(app).post('/api/v1/webhooks')).send({ url, events: ['ticket.done'] })
+    assert.equal(created.status, 201)
+
+    const result = await asAdmin(request(app).post(`/api/v1/webhooks/${created.body.data.id}/test`))
+    assert.equal(result.body.data.statusCode, 200)
+
+    const { headers, body } = await received
+    assert.equal(headers['x-kyu-event'], 'webhook.test')
+    assert.equal(headers['x-kyu-signature'], `sha256=${sign(created.body.data.secret, body)}`)
+  } finally {
+    server.close()
+  }
+})
+
+test('pengaturan bisa diubah admin dan dibaca publik', async () => {
+  const updated = await asAdmin(request(app).put('/api/v1/settings')).send({ businessName: 'Klinik Sehat' })
+  assert.equal(updated.body.data.businessName, 'Klinik Sehat')
+
+  const unknownKey = await asAdmin(request(app).put('/api/v1/settings')).send({ warna: 'merah' })
+  assert.equal(unknownKey.status, 400)
+
+  const publicRead = await request(app).get('/api/v1/settings')
+  assert.equal(publicRead.body.data.businessName, 'Klinik Sehat')
+})
