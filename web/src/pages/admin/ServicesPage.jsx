@@ -250,7 +250,7 @@ export default function ServicesPage() {
                   />
                   <ActionIcon
                     variant="subtle"
-                    color="red"
+                    color="red.9"
                     aria-label={`Hapus pertanyaan ${field.label || index + 1}`}
                     onClick={() =>
                       setForm((previous) => ({

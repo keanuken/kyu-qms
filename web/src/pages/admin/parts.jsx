@@ -42,7 +42,7 @@ export function ResourceState({ resources, children }) {
       <Alert color="red" variant="light" title="Data gagal dimuat">
         <Stack gap="sm" align="flex-start">
           <Text size="sm">{failed.error.message}</Text>
-          <Button size="xs" variant="white" color="red" onClick={() => resources.forEach((item) => item.reload())}>
+          <Button size="xs" variant="white" color="red.9" onClick={() => resources.forEach((item) => item.reload())}>
             Coba lagi
           </Button>
         </Stack>

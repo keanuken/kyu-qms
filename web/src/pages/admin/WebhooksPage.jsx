@@ -156,7 +156,7 @@ export default function WebhooksPage() {
                             <Button variant="default" size="sm" onClick={() => open(webhook)}>
                               Ubah
                             </Button>
-                            <Button variant="subtle" color="red" size="sm" onClick={() => setDeleting(webhook)}>
+                            <Button variant="subtle" color="red.9" size="sm" onClick={() => setDeleting(webhook)}>
                               Hapus
                             </Button>
                           </Group>
@@ -279,7 +279,7 @@ function DeleteModal({ webhook, onCancel, onConfirm }) {
         <Button variant="default" onClick={onCancel}>
           Batal
         </Button>
-        <Button color="red" loading={busy} onClick={handleConfirm}>
+        <Button color="red.9" loading={busy} onClick={handleConfirm}>
           Hapus webhook
         </Button>
       </Group>
