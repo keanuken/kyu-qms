@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/*.sqlite
+data/*.sqlite-journal
+coverage/
+*.log
+.DS_Store
+
+# File lokal Claude Code (bukan untuk dibagikan)
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/
