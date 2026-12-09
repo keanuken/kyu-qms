@@ -1,0 +1,80 @@
+// Suara panggilan: chime dua nada lalu TTS. Browser modern menolak memutar suara
+// sebelum ada interaksi pengguna, jadi audio baru dibuka lewat unlockAudio().
+
+const AudioContextClass = window.AudioContext || window.webkitAudioContext
+let audioContext = null
+let queue = Promise.resolve()
+
+export function unlockAudio() {
+  if (AudioContextClass && !audioContext) audioContext = new AudioContextClass()
+  if (audioContext && audioContext.state === 'suspended') audioContext.resume()
+  // Ucapan kosong di dalam event klik membuka izin speechSynthesis di Chrome.
+  if (window.speechSynthesis) window.speechSynthesis.speak(new SpeechSynthesisUtterance(''))
+}
+
+// Browser lama (TV box) tidak membatasi autoplay, jadi suara langsung aktif tanpa diklik.
+export function isAudioAllowed() {
+  if (!AudioContextClass) return false
+  if (!audioContext) audioContext = new AudioContextClass()
+  return audioContext.state === 'running'
+}
+
+function playChime() {
+  if (!audioContext || audioContext.state !== 'running') return Promise.resolve()
+
+  const tones = [
+    { frequency: 659.25, start: 0 },
+    { frequency: 523.25, start: 0.45 },
+  ]
+  const now = audioContext.currentTime
+  for (const tone of tones) {
+    const oscillator = audioContext.createOscillator()
+    const gain = audioContext.createGain()
+    oscillator.type = 'sine'
+    oscillator.frequency.value = tone.frequency
+    gain.gain.setValueAtTime(0, now + tone.start)
+    gain.gain.linearRampToValueAtTime(0.35, now + tone.start + 0.02)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + tone.start + 0.9)
+    oscillator.connect(gain)
+    gain.connect(audioContext.destination)
+    oscillator.start(now + tone.start)
+    oscillator.stop(now + tone.start + 0.95)
+  }
+  return new Promise((resolve) => setTimeout(resolve, 1300))
+}
+
+// "A-012" dibaca "A 12" supaya TTS mengucapkan "A dua belas", bukan "A strip nol satu dua".
+function spokenCode(code) {
+  const [prefix, number] = code.split('-')
+  return `${prefix.split('').join(' ')} ${Number(number)}`
+}
+
+function speak(text, lang) {
+  const synth = window.speechSynthesis
+  if (!synth) return Promise.resolve()
+
+  return new Promise((resolve) => {
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = lang
+    utterance.rate = 0.9
+    const voice = synth.getVoices().find((item) => item.lang.replace('_', '-') === lang)
+    if (voice) utterance.voice = voice
+    // Beberapa TV box tidak pernah memicu onend, jadi tetap lanjut setelah batas waktu.
+    const timeout = setTimeout(resolve, 8000)
+    utterance.onend = () => {
+      clearTimeout(timeout)
+      resolve()
+    }
+    synth.speak(utterance)
+  })
+}
+
+export function announce({ code, servicePointName, template, lang }) {
+  const text = template
+    .split('{code}')
+    .join(spokenCode(code))
+    .split('{servicePoint}')
+    .join(servicePointName ?? '')
+  queue = queue.then(playChime).then(() => speak(text, lang))
+  return queue
+}

@@ -1,4 +1,557 @@
-.page {
-  min-height: 100vh;
+/*
+ * Layar TV: rambu petunjuk jurusan.
+ * Harus jalan di Chrome 49: flexbox + margin saja, tanpa grid, gap, clamp/min/max, aspect-ratio.
+ * Ukuran memakai vmin supaya sama-sama terbaca di layar landscape maupun portrait.
+ */
+
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/overpass-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/overpass-latin-800-normal.woff2') format('woff2');
+}
+
+:root {
+  --ground: #062a1b;
+  --panel: #0a6a42;
+  --line: #ffffff;
+  --ink: #ffffff;
+  --ink-soft: #cfe6d8;
+  --ink-faint: #8fb8a0;
+  --rule: rgba(255, 255, 255, 0.28);
+  --warn: #ffc72c;
+}
+
+:global(html),
+:global(body) {
   margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+:global(::selection) {
+  background: var(--warn);
+  color: var(--ground);
+}
+
+.page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 2.4vmin 3vmin 1.8vmin;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Overpass', 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+/* Strip atas: identitas usaha dan jam */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.2vmin;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.logo {
+  height: 6.5vmin;
+  max-width: 20vmin;
+  margin-right: 2vmin;
+  object-fit: contain;
+}
+
+.business {
+  margin: 0;
+  font-size: 4.6vmin;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.offline {
+  flex: none;
+  margin: 0 3vmin;
+  padding: 0.8vmin 1.8vmin 0.5vmin;
+  border-radius: 0.8vmin;
+  background: var(--warn);
+  color: var(--ground);
+  font-size: 2.4vmin;
+  font-weight: 800;
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  margin-left: 3vmin;
+}
+
+.time {
+  font-size: 4.6vmin;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.date {
+  margin-top: 0.6vmin;
+  color: var(--ink-soft);
+  font-size: 2.2vmin;
+}
+
+/* Rambu: panel hijau dengan garis putih di dalam */
+
+.sign {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.7vmin;
+  border-radius: 2.4vmin;
+  background: var(--panel);
+  box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35);
+}
+
+.signFace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2.2vmin 3vmin;
+  border: 0.5vmin solid var(--line);
+  border-radius: 1.8vmin;
+}
+
+.calling {
+  border-color: var(--warn);
+}
+
+/* Tata letak utama */
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  flex: 38 1 0;
+  min-width: 0;
+}
+
+/* Rambu utama: panggilan terakhir */
+
+.hero {
+  flex: 62 1 0;
+  margin-right: 2.4vmin;
+}
+
+.hero .signFace {
+  padding: 3vmin 4vmin 2.4vmin;
+}
+
+.hero .calling {
+  animation: callFlash 0.5s steps(1, end) 0s 8;
+}
+
+@keyframes callFlash {
+  0% {
+    border-color: var(--warn);
+  }
+  50% {
+    border-color: var(--line);
+  }
+}
+
+.heroCodeBox {
+  margin-top: auto;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.heroCode {
+  display: inline-block;
+  font-size: 34vh;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+}
+
+.heroDirection {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-top: 2.4vmin;
+}
+
+.heroArrow {
+  flex: none;
+  width: 13vmin;
+  height: 8.6vmin;
+  margin-right: 2.6vmin;
+}
+
+.heroPoint {
+  min-width: 0;
+  font-size: 10.5vmin;
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heroService {
+  margin: 1.2vmin 0 0;
+  color: var(--ink-soft);
+  font-size: 3.8vmin;
+}
+
+.previous {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.8vmin;
+  border-top: 0.3vmin solid var(--rule);
+  font-size: 3.2vmin;
+}
+
+.previousLabel {
+  margin-right: 2.4vmin;
+  color: var(--ink-faint);
+  font-size: 2.4vmin;
+}
+
+.previousItem {
+  display: flex;
+  align-items: center;
+  margin-right: 3.4vmin;
+  color: var(--ink-soft);
+}
+
+.previousCode {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.previousArrow {
+  width: 3vmin;
+  height: 2vmin;
+  margin: 0 1vmin;
+}
+
+.heroEmpty {
+  margin: auto 0;
+}
+
+/* Rambu per loket */
+
+.points {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.point {
+  flex: 1 1 0;
+  margin-bottom: 1.8vmin;
+}
+
+.point .signFace {
+  justify-content: space-between;
+  padding: 1.6vmin 2.4vmin;
+}
+
+.pointName {
+  min-width: 0;
+  font-size: 3.6vmin;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pointBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.tagCalling,
+.tagServing {
+  flex: none;
+  padding: 0.6vmin 1.2vmin 0.3vmin;
+  border-radius: 0.7vmin;
+  font-size: 2.2vmin;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tagCalling {
+  background: var(--warn);
+  color: var(--ground);
+}
+
+.tagServing {
+  border: 0.25vmin solid var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+.pointCode {
+  margin-right: 1.6vmin;
+  font-size: 9vmin;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pointIdle {
+  color: var(--ink-faint);
+  font-size: 3.6vmin;
+}
+
+/* Lebih dari 4 loket: dua kolom rambu kecil */
+
+.pointsMany {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.pointsMany .point {
+  flex: none;
+  width: calc(50% - 0.9vmin);
+  margin-bottom: 1.4vmin;
+}
+
+.pointsMany .point:nth-child(odd) {
+  margin-right: 1.8vmin;
+}
+
+.pointsMany .point .signFace {
+  padding: 1.1vmin 1.8vmin;
+}
+
+.pointsMany .pointName {
+  font-size: 2.8vmin;
+}
+
+.pointsMany .pointCode {
+  font-size: 5.6vmin;
+}
+
+.pointsMany .pointIdle {
+  font-size: 2.8vmin;
+}
+
+.pointsMany .tagCalling,
+.pointsMany .tagServing {
+  font-size: 1.8vmin;
+}
+
+/* Rambu jumlah menunggu, seperti baris jarak di rambu jurusan */
+
+.waiting {
+  flex: none;
+}
+
+.waitingTitle {
+  margin: 0 0 0.6vmin;
+  color: var(--ink-soft);
+  font-size: 2.6vmin;
+  font-weight: 600;
+}
+
+.waitingList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waitingRow {
+  display: flex;
+  align-items: center;
+  padding: 1vmin 0 0.8vmin;
+  border-top: 0.2vmin solid var(--rule);
+}
+
+.waitingRow:first-child {
+  border-top: 0;
+}
+
+.prefix {
+  flex: none;
+  min-width: 5.2vmin;
+  margin-right: 1.8vmin;
+  padding: 0.6vmin 0.8vmin 0.3vmin;
+  border-radius: 0.6vmin;
+  background: var(--line);
+  color: var(--panel);
+  font-size: 2.8vmin;
+  font-weight: 800;
+  text-align: center;
+}
+
+.waitingName {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 3.2vmin;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.waitingCount {
+  flex: none;
+  margin: 0 1vmin 0 2vmin;
+  font-size: 4.2vmin;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.waitingUnit {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 2.4vmin;
+}
+
+/* Kaki: tombol suara dan kredit */
+
+.foot {
+  display: flex;
+  align-items: center;
+  min-height: 4vmin;
+  margin-top: 0.2vmin;
+}
+
+.soundButton {
+  padding: 1.2vmin 2.2vmin 0.9vmin;
+  border: 0;
+  border-radius: 1vmin;
+  background: var(--warn);
+  color: var(--ground);
+  font: inherit;
+  font-size: 2.6vmin;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.soundButton:focus {
+  outline: 0.5vmin solid var(--line);
+  outline-offset: 0.4vmin;
+}
+
+.credit {
+  flex: none;
+  margin-left: auto;
+  padding-left: 2.4vmin;
+  color: var(--ink-faint);
+  font-size: 1.9vmin;
+}
+
+/* Status sebelum data siap */
+
+.boot {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.bootSign {
+  max-width: 80vw;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 7vmin;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.emptyText {
+  margin: 1.6vmin 0 0;
+  color: var(--ink-soft);
+  font-size: 3.4vmin;
+}
+
+/* Layar berdiri: rambu utama di atas, rambu loket dua kolom, lalu daftar menunggu */
+
+@media (orientation: portrait) {
+  .body {
+    flex-direction: column;
+  }
+
+  .hero {
+    flex: 1 1 auto;
+    margin: 0 0 1.8vmin;
+  }
+
+  .side {
+    flex: none;
+  }
+
+  .points {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .point {
+    flex: none;
+    width: calc(50% - 0.9vmin);
+  }
+
+  .point:nth-child(odd) {
+    margin-right: 1.8vmin;
+  }
+
+  .point .signFace {
+    padding: 1.6vmin 2.4vmin 2vmin;
+  }
+
+  .pointCode {
+    margin-top: 1.4vmin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .calling {
+    animation: none;
+  }
 }
