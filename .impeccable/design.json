@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T17:48:36Z",
+  "generatedAt": "2026-12-09T18:50:57Z",
   "title": "Design System: Kyu",
   "extensions": {
     "colorMeta": {
@@ -24,14 +24,14 @@
         "displayName": "Hijau Papan Rambu",
         "canonical": "oklch(46.3% 0.104 158.2)",
         "tonalRamp": [
-          "oklch(15% 0.047 158.2)",
-          "oklch(25% 0.073 158.2)",
-          "oklch(35% 0.094 158.2)",
-          "oklch(45% 0.104 158.2)",
-          "oklch(55% 0.104 158.2)",
-          "oklch(65% 0.094 158.2)",
-          "oklch(80% 0.062 158.2)",
-          "oklch(95% 0.026 158.2)"
+          "#06432b",
+          "#085737",
+          "#0a6a42",
+          "#178352",
+          "#2f9963",
+          "#76bf96",
+          "#d2eadc",
+          "#e9f5ee"
         ]
       },
       "line": {
@@ -123,6 +123,246 @@
           "oklch(80% 0.099 86.5)",
           "oklch(95% 0.041 86.5)"
         ]
+      },
+      "panel-pressed": {
+        "role": "primary",
+        "displayName": "Hijau Rambu Ditekan",
+        "canonical": "#085737",
+        "tonalRamp": [
+          "#06432b",
+          "#085737",
+          "#0a6a42",
+          "#178352",
+          "#2f9963",
+          "#76bf96",
+          "#d2eadc",
+          "#e9f5ee"
+        ]
+      },
+      "panel-deep": {
+        "role": "primary",
+        "displayName": "Hijau Rambu Pekat",
+        "canonical": "#06432b",
+        "tonalRamp": [
+          "#06432b",
+          "#085737",
+          "#0a6a42",
+          "#178352",
+          "#2f9963",
+          "#76bf96",
+          "#d2eadc",
+          "#e9f5ee"
+        ]
+      },
+      "panel-tint": {
+        "role": "primary",
+        "displayName": "Hijau Pucat",
+        "canonical": "#d2eadc",
+        "tonalRamp": [
+          "#06432b",
+          "#085737",
+          "#0a6a42",
+          "#178352",
+          "#2f9963",
+          "#76bf96",
+          "#d2eadc",
+          "#e9f5ee"
+        ]
+      },
+      "selection-tint": {
+        "role": "primary",
+        "displayName": "Hijau Seleksi",
+        "canonical": "#a6d5ba",
+        "tonalRamp": [
+          "#06432b",
+          "#085737",
+          "#0a6a42",
+          "#178352",
+          "#2f9963",
+          "#76bf96",
+          "#d2eadc",
+          "#e9f5ee"
+        ]
+      },
+      "work-ground": {
+        "role": "neutral",
+        "displayName": "Kertas Bertint",
+        "canonical": "#f5f8f6",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Basuhan",
+        "canonical": "#edf2ef",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#ffffff"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Garis Rambut",
+        "canonical": "#dfe7e2",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "route-pending": {
+        "role": "neutral",
+        "displayName": "Jalur Belum Dilalui",
+        "canonical": "#cad6cf",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Garis Tegas",
+        "canonical": "#a9b8af",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "marker-pending": {
+        "role": "neutral",
+        "displayName": "Cincin Halte",
+        "canonical": "#7d9086",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "ink-dark-dim": {
+        "role": "neutral",
+        "displayName": "Tinta Redup",
+        "canonical": "#56695e",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "ink-dark-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Sedang",
+        "canonical": "#405047",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#17231c",
+        "tonalRamp": [
+          "#17231c",
+          "#2b3931",
+          "#405047",
+          "#56695e",
+          "#7d9086",
+          "#a9b8af",
+          "#dfe7e2",
+          "#f5f8f6"
+        ]
+      },
+      "attention": {
+        "role": "error",
+        "displayName": "Merah Perlu Dibereskan",
+        "canonical": "#c92a2a",
+        "tonalRamp": [
+          "#c92a2a",
+          "#e03131",
+          "#f03e3e",
+          "#fa5252",
+          "#ff6b6b",
+          "#ffa8a8",
+          "#ffe3e3",
+          "#fff5f5"
+        ]
+      },
+      "attention-tint": {
+        "role": "error",
+        "displayName": "Merah Pucat",
+        "canonical": "#ffe3e3",
+        "tonalRamp": [
+          "#c92a2a",
+          "#e03131",
+          "#f03e3e",
+          "#fa5252",
+          "#ff6b6b",
+          "#ffa8a8",
+          "#ffe3e3",
+          "#fff5f5"
+        ]
       }
     },
     "typographyMeta": {
@@ -161,6 +401,38 @@
       "label-tag": {
         "displayName": "Label Tag",
         "purpose": "Label status DIPANGGIL / DILAYANI, huruf kapital."
+      },
+      "app-page-title": {
+        "displayName": "App Page Title",
+        "purpose": "Judul halaman admin; 26px di bawah 48em."
+      },
+      "app-title": {
+        "displayName": "App Title",
+        "purpose": "Judul halte, judul drawer dan modal, nama usaha di rail."
+      },
+      "app-section-title": {
+        "displayName": "App Section Title",
+        "purpose": "Judul bagian di dalam halaman admin."
+      },
+      "app-body": {
+        "displayName": "App Body",
+        "purpose": "Teks isi app.html: ringkasan halte, deskripsi halaman, isi tabel."
+      },
+      "app-nav": {
+        "displayName": "App Nav",
+        "purpose": "Tautan rail admin, nama layanan di tabel dan chip."
+      },
+      "app-label": {
+        "displayName": "App Label",
+        "purpose": "Judul kolom tabel, tombol Keluar."
+      },
+      "app-plate": {
+        "displayName": "App Plate",
+        "purpose": "Huruf pelat prefix layanan di admin."
+      },
+      "app-mono": {
+        "displayName": "App Mono",
+        "purpose": "Alamat layar, URL, key event, dan secret webhook."
       }
     },
     "shadows": [
@@ -173,6 +445,16 @@
         "name": "calling-ring",
         "value": "inset 0 0 0 0.9vmin #ffc72c",
         "purpose": "Cincin dalam kuning di rambu utama saat memanggil; penanda status, bukan elevasi."
+      },
+      {
+        "name": "app-stop-current-halo",
+        "value": "0 0 0 5px #d2eadc",
+        "purpose": "Halo pucat di sekeliling penanda halte yang sedang dituju; penanda status, bukan elevasi."
+      },
+      {
+        "name": "app-stop-attention-halo",
+        "value": "0 0 0 5px #ffe3e3",
+        "purpose": "Halo merah pucat di sekeliling penanda halte bermasalah."
       }
     ],
     "motion": [
@@ -204,6 +486,10 @@
       {
         "name": "points-hidden",
         "value": "1 loket (berdasarkan data, bukan viewport)"
+      },
+      {
+        "name": "app-mobile",
+        "value": "max-width: 48em (sm Mantine): rail jadi laci, tabel ditumpuk, padding 24px 16px 56px"
       }
     ]
   },
@@ -271,28 +557,74 @@
       "description": "Rambu mini di strip atas saat Socket.IO terputus; hijau, bukan kuning.",
       "html": "<span class=\"ds-offline\">Koneksi terputus, menyambung ulang…</span>",
       "css": ".ds-offline { display: inline-block; padding: 0.6vmin 1.6vmin 0.3vmin; border: 0.4vmin solid var(--line, #ffffff); border-radius: 0.8vmin; background: var(--panel, #0a6a42); color: var(--ink, #ffffff); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.4vmin; font-weight: 800; }"
+    },
+    {
+      "name": "Rail Admin",
+      "kind": "nav",
+      "refersTo": "app-rail",
+      "description": "Navigasi admin di atas hijau malam; tautan aktif adalah isian panel datar tanpa bentuk rambu.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Menu admin\"><div class=\"ds-rail-brand\"><span class=\"ds-rail-name\">Klinik Sehat</span><span class=\"ds-rail-role\">Admin Kyu</span></div><a href=\"#\" class=\"ds-rail-link ds-rail-link-active\">Persiapan</a><a href=\"#\" class=\"ds-rail-link\">Layanan</a><a href=\"#\" class=\"ds-rail-link\">Loket</a><a href=\"#\" class=\"ds-rail-link\">Petugas</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 4px; width: 248px; padding: 24px 16px 20px; background: #062a1b; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-rail-brand { display: flex; flex-direction: column; padding: 0 12px 20px; } .ds-rail-name { font-size: 20px; font-weight: 800; line-height: 1.2; } .ds-rail-role { margin-top: 2px; font-size: 14px; color: #cfe6d8; } .ds-rail-link { display: block; padding: 10px 12px 8px; border-radius: 8px; color: #cfe6d8; font-weight: 600; font-size: 16px; text-decoration: none; } .ds-rail-link:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; } .ds-rail-link-active, .ds-rail-link-active:hover { background: #0a6a42; color: #ffffff; } .ds-rail-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tombol Utama (app)",
+      "kind": "button",
+      "refersTo": "app-button-primary",
+      "description": "Satu aksi utama per tempat di app.html: isian panel, huruf putih.",
+      "html": "<button type=\"button\" class=\"ds-app-btn-primary\">Tambah layanan</button>",
+      "css": ".ds-app-btn-primary { height: 36px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; background: #0a6a42; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-primary:hover { background: #085737; } .ds-app-btn-primary:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; } .ds-app-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Tombol Default (app)",
+      "kind": "button",
+      "refersTo": "app-button-default",
+      "description": "Aksi sekunder di app.html: Ubah di baris tabel, Batal, tombol halte lain.",
+      "html": "<button type=\"button\" class=\"ds-app-btn-default\">Ubah</button>",
+      "css": ".ds-app-btn-default { height: 36px; padding: 0 18px; border: 1px solid #a9b8af; border-radius: 8px; background: #ffffff; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-default:hover { background: #f5f8f6; } .ds-app-btn-default:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; } .ds-app-btn-default:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Pelat Prefix (app) dan Badge",
+      "kind": "chip",
+      "refersTo": "app-prefix-plate",
+      "description": "Pelat prefix layar TV dibalik untuk latar terang, di setiap sel layanan; badge status 600 tanpa huruf kapital.",
+      "html": "<div class=\"ds-app-row\"><span class=\"ds-app-cell\"><span class=\"ds-app-plate\">A</span>Pendaftaran</span><span class=\"ds-app-badge\">Aktif</span></div><div class=\"ds-app-row\"><span class=\"ds-app-cell\"><span class=\"ds-app-plate ds-app-plate-muted\">LAB</span>Hasil laboratorium</span><span class=\"ds-app-badge ds-app-badge-off\">Nonaktif</span></div>",
+      "css": ".ds-app-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: #ffffff; border-bottom: 1px solid #dfe7e2; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; } .ds-app-cell { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; } .ds-app-plate { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 2px 6px 0; border-radius: 5px; background: #0a6a42; color: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; line-height: 1; } .ds-app-plate-muted { background: #dfe7e2; color: #405047; } .ds-app-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 1000px; background: #d2eadc; color: #06432b; font-size: 11px; font-weight: 600; } .ds-app-badge-off { background: #edf2ef; color: #17231c; }"
+    },
+    {
+      "name": "Jalur Persiapan",
+      "kind": "custom",
+      "refersTo": "app-stop-current",
+      "description": "Signature admin: halte bulat di garis jalur; selesai = centang di isian panel, dituju = cincin panel + halo + panel putih terangkat, bermasalah = merah dengan tanda seru.",
+      "html": "<ol class=\"ds-route\"><li class=\"ds-stop ds-stop-done\"><span class=\"ds-stop-marker\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3.5 8.5l3 3 6-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Usaha</h3><p class=\"ds-stop-text\">Klinik Sehat, dengan logo.</p></div></li><li class=\"ds-stop ds-stop-attention\"><span class=\"ds-stop-marker\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M8 3.5v5.5\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"12.4\" r=\"1.4\" fill=\"currentColor\"/></svg></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Loket</h3><p class=\"ds-stop-text ds-stop-problem\">Loket 2 belum punya layanan, jadi belum bisa memanggil.</p></div></li><li class=\"ds-stop ds-stop-current\"><span class=\"ds-stop-marker\"></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Petugas</h3><p class=\"ds-stop-text ds-stop-dim\">Tiap petugas sebaiknya punya akun sendiri.</p><button type=\"button\" class=\"ds-stop-action\">Tambah petugas</button></div></li><li class=\"ds-stop ds-stop-last\"><span class=\"ds-stop-marker\"></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Layar TV dan QR</h3><p class=\"ds-stop-text ds-stop-dim\">Layar baru berisi setelah halte di atas selesai.</p></div></li></ol>",
+      "css": ".ds-route { list-style: none; margin: 0; padding: 24px; max-width: 760px; background: #f5f8f6; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-stop { position: relative; display: flex; padding-bottom: 32px; } .ds-stop::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: #cad6cf; } .ds-stop-done::before { background: #0a6a42; } .ds-stop-last { padding-bottom: 0; } .ds-stop-last::before { display: none; } .ds-stop-marker { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 29px; height: 29px; margin-right: 20px; border: 3px solid #a9b8af; border-radius: 50%; background: #ffffff; color: #ffffff; box-sizing: border-box; } .ds-stop-done .ds-stop-marker { border-color: #0a6a42; background: #0a6a42; } .ds-stop-current .ds-stop-marker { border-color: #0a6a42; box-shadow: 0 0 0 5px #d2eadc; } .ds-stop-attention .ds-stop-marker { border-color: #c92a2a; background: #c92a2a; box-shadow: 0 0 0 5px #ffe3e3; } .ds-stop-body { flex: 1; min-width: 0; padding-top: 1px; } .ds-stop-current .ds-stop-body { margin-top: -16px; padding: 16px 20px 20px; border: 1px solid #dfe7e2; border-radius: 12px; background: #ffffff; } .ds-stop-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.35; } .ds-stop-text { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.55; } .ds-stop-dim { color: #56695e; } .ds-stop-problem { color: #c92a2a; } .ds-stop-action { margin-top: 14px; height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: #0a6a42; color: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-stop-action:hover { background: #085737; } .ds-stop-action:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; }"
     }
   ],
   "narrative": {
     "northStar": "Rambu Petunjuk Jurusan",
-    "overview": "Setiap panggilan diperlakukan seperti rambu petunjuk jurusan di jalan raya: kode antrian adalah \"tujuan\", panah dan nama loket adalah \"arah\". Latar ruang adalah hijau rambu yang sangat gelap, dan di atasnya berdiri panel-panel hijau rambu dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.\n\nDunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: \"sedang dipanggil\". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.\n\nBatasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.\n\n**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`, satu-satunya permukaan yang sudah dibangun), dan ditujukan juga untuk kiosk dan halaman QR pelanggan (`/ambil`, `/lacak/:publicId`). Ketiganya memakai CSS Modules sendiri.\n\n**Keputusan terbuka: petugas dan admin.** Halaman petugas dan admin (`app.html`) memakai Mantine. Halaman itu sebaiknya hanya mewarisi palet dan tipografi di bagian yang masuk akal (misalnya warna utama tema Mantine dari `panel`, Overpass untuk judul), bukan bentuk rambu, kode raksasa, atau aturan Chrome 49. Seberapa jauh warisan itu (tema Mantine kustom, mode gelap atau terang, pemakaian `warn` untuk status \"dipanggil\" di daftar tiket) belum diputuskan dan belum ada buktinya di kode. Jangan menurunkan aturan dari dokumen ini ke Mantine sebelum keputusan itu diambil.",
+    "overview": "Setiap panggilan diperlakukan seperti rambu petunjuk jurusan di jalan raya: kode antrian adalah \"tujuan\", panah dan nama loket adalah \"arah\". Latar ruang adalah hijau rambu yang sangat gelap, dan di atasnya berdiri panel-panel hijau rambu dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.\n\nDunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: \"sedang dipanggil\". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.\n\nBatasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.\n\n**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`, satu-satunya permukaan publik yang sudah dibangun), dan ditujukan juga untuk kiosk dan halaman QR pelanggan (`/ambil`, `/lacak/:publicId`). Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html`, setiap aturan di dokumen ini berlaku untuk permukaan publik.\n\n**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala hijau `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke hijau), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai \"sedang dipanggil\". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri hijau malam, area kerja terang bertint hijau, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas baru berupa kerangka; ia memakai tema yang sama, tetapi susunannya belum dibangun dan belum dicatat di sini.",
     "keyCharacteristics": [
       "Panel hijau rambu bergaris putih di dalam, di atas latar hijau sangat gelap.",
       "Satu kode raksasa per layar, dipasangkan dengan panah SVG dan nama loket.",
-      "Overpass 600/800 saja, angka tabular di mana pun.",
-      "Kuning hanya berarti \"sedang dipanggil\".",
+      "Overpass 600/800 saja di layar publik, angka tabular di mana pun; `app.html` menambah 400 untuk teks isi.",
+      "Kuning hanya berarti \"sedang dipanggil\", di layar publik maupun di `app.html`.",
       "Semua ukuran mengikuti layar (`vmin`, kode utama `vh`), satu susunan untuk landscape, portrait, dan monitor kecil.",
-      "Panggilan selalu terlihat dan terdengar."
+      "Panggilan selalu terlihat dan terdengar.",
+      "Admin: rail hijau malam, area kerja terang bertint hijau, tombol utama hijau rambu, pelat prefix hijau di setiap tabel, jalur persiapan berhalte bulat."
     ],
     "rules": [
       {
         "name": "The Kuning Hanya Dipanggil Rule",
-        "body": "`warn` hanya menandai tiket berstatus dipanggil: bingkai, cincin dalam, label `DIPANGGIL`, dan kedipan. Tidak untuk dekorasi, aksen, atau tombol. Satu-satunya pemakaian lain di build adalah warna seleksi teks.",
+        "body": "`warn` hanya menandai tiket berstatus dipanggil: bingkai, cincin dalam, label `DIPANGGIL`, dan kedipan. Tidak untuk dekorasi, aksen, atau tombol. Satu-satunya pemakaian lain di build layar TV adalah warna seleksi teks.",
         "section": "colors"
       },
       {
         "name": "The Hijau Satu Keluarga Rule",
-        "body": "Tidak ada warna permukaan selain `ground` dan `panel`. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.",
+        "body": "Di layar publik tidak ada warna permukaan selain `ground` dan `panel`. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palet Kyu Saja Rule",
+        "body": "`app.html` hanya memakai skala `kyu` dan abu-abu bertint hijau dari tema. Satu-satunya hue lain adalah merah `attention` untuk masalah dan error; kuning tidak dipakai sama sekali sampai ada status \"dipanggil\" di daftar tiket.",
         "section": "colors"
       },
       {
@@ -302,7 +634,12 @@
       },
       {
         "name": "The Dua Ketebalan Rule",
-        "body": "Hanya 600 dan 800. Tidak ada 400, tidak ada 700, tidak ada variable font.",
+        "body": "Di layar publik hanya 600 dan 800. Tidak ada 400, tidak ada 700, tidak ada variable font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tiga Ketebalan App Rule",
+        "body": "`app.html` memakai 400 untuk teks isi, 600 untuk navigasi, label, judul kolom, dan badge, 800 untuk judul, nama usaha, dan pelat. Tidak ada 500 atau 700 yang dirender; tema memetakannya ke 600 dan 800.",
         "section": "typography"
       },
       {
@@ -326,13 +663,23 @@
         "section": "layout"
       },
       {
+        "name": "The Tabel Bertumpuk Rule",
+        "body": "Di bawah 48em tabel admin tidak di-scroll ke samping: kepala tabel disembunyikan, setiap baris jadi blok dengan sel pertama (nama) di atas, sel lain di bawahnya berlabel dari `data-label` (\"Jam ambil: …\") dalam 14px, dan tombol aksi di kanan dengan tinggi minimal 44px.",
+        "section": "layout"
+      },
+      {
         "name": "The Satu Bayangan Rule",
         "body": "Rambu punya satu bayangan jatuh yang sama; elemen di dalam rambu (label, pelat, tombol) datar.",
         "section": "elevation"
       },
       {
+        "name": "The Angkat Dengan Kertas Rule",
+        "body": "Di `app.html` sesuatu \"diangkat\" dengan menjadi permukaan `paper` bergaris `hairline` di atas `work-ground`, bukan dengan bayangan. Halte yang sedang dituju adalah contohnya.",
+        "section": "elevation"
+      },
+      {
         "name": "The Garis Dalam Rule",
-        "body": "Setiap permukaan informasi adalah rambu: panel `panel`, jarak 0.7vmin, lalu garis `line` 0.5vmin dengan sudut lebih kecil dari panel. Tidak ada kartu tanpa garis dalam.",
+        "body": "Di layar publik setiap permukaan informasi adalah rambu: panel `panel`, jarak 0.7vmin, lalu garis `line` 0.5vmin dengan sudut lebih kecil dari panel. Tidak ada kartu tanpa garis dalam.",
         "section": "shapes"
       },
       {
@@ -342,29 +689,43 @@
       },
       {
         "name": "The Baseline Optis Rule",
-        "body": "Overpass duduk tinggi di dalam kotaknya, jadi pil, label, pelat, dan tombol memakai padding atas lebih besar dari bawah (misalnya 0.6vmin / 0.3vmin) agar huruf terlihat tepat di tengah.",
+        "body": "Overpass duduk tinggi di dalam kotaknya, jadi pil, label, pelat, dan tombol memakai padding atas lebih besar dari bawah (misalnya 0.6vmin / 0.3vmin) agar huruf terlihat tepat di tengah. Di `app.html` aturan yang sama dipakai dalam px: tautan rail 10px / 8px, pelat prefix 2px / 0, tombol Keluar 6px / 4px.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Tanpa Bentuk Rambu Rule",
+        "body": "`app.html` tidak meniru rambu: tanpa panel bergaris dalam, tanpa sudut ganda, tanpa panah rambu sebagai hiasan, tanpa kode raksasa. Satu-satunya bentuk yang dipinjam dari layar TV adalah pelat prefix. Navigasi aktif adalah isian `panel` datar.",
         "section": "shapes"
       }
     ],
     "dos": [
       "**Do** bungkus setiap blok informasi publik sebagai rambu: panel `panel` (#0a6a42) sudut 2.4vmin, jarak 0.7vmin, garis putih 0.5vmin sudut 1.8vmin.",
       "**Do** simpan `warn` (#ffc72c) untuk status dipanggil saja, dengan huruf `ground` (#062a1b) di atasnya.",
-      "**Do** pakai Overpass 600/800 dari file woff2 statis lokal dan angka tabular di semua angka.",
+      "**Do** pakai Overpass 600/800 dari file woff2 statis lokal dan angka tabular di semua angka di layar publik.",
       "**Do** buat kode antrian sebesar mungkin: 30–40% tinggi layar, di-fit ke lebar rambu.",
       "**Do** gambar panah sebagai path SVG panah rambu dengan `fill: currentColor`.",
       "**Do** ukur dengan `vmin` (dan `vh` untuk kode utama), susun dengan flexbox + `margin`, dan uji landscape, portrait, serta monitor kecil (1024×600).",
       "**Do** tampilkan setiap panggilan dua kali sekaligus: kedipan kuning bertahap dan chime + TTS.",
-      "**Do** tampilkan nama dan logo usaha pelanggan sebagai identitas; Kyu hanya kredit kecil."
+      "**Do** tampilkan nama dan logo usaha pelanggan sebagai identitas; Kyu hanya kredit kecil.",
+      "**Do** ambil semua warna dan huruf `app.html` dari tema `web/src/app/theme.js` (skala `kyu` dengan shade 7 = `panel`, abu-abu bertint hijau, Overpass 400/600/800), lewat token Mantine (`kyu`, `gray`, `red.9`, `dimmed`), bukan hex baru.",
+      "**Do** tampilkan pelat prefix (`panel`, huruf putih 800 14px, sudut 5px) di setiap tempat admin menyebut layanan; pelat `hairline` untuk layanan nonaktif.",
+      "**Do** batasi tombol primary `panel` pada satu aksi utama per tempat; aksi lain memakai varian default.",
+      "**Do** tandai masalah di `app.html` dengan `attention` (#c92a2a) plus ikon SVG atau teks, bukan dengan kuning.",
+      "**Do** tumpuk tabel admin di bawah 48em dengan `data-label`, dan beri tombol aksi tinggi minimal 44px."
     ],
     "donts": [
       "**Don't** kembali ke bentuk mesin antrian standar: grid kartu navy berisi angka dan label kecil.",
       "**Don't** pakai CSS Grid, `gap`, `clamp()`, `min()`/`max()`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, satuan `dvh`/`svh`/`lvh`, atau container query di TV, kiosk, dan halaman QR.",
       "**Don't** pakai animasi geser atau fade untuk panggilan; kedipan bertahap (`steps`) adalah satu-satunya gerak, dan mati saat reduced motion.",
       "**Don't** pakai karakter \"→\" atau ikon font untuk arah.",
-      "**Don't** tambahkan warna permukaan atau aksen baru di luar dua hijau, putih, dan kuning.",
+      "**Don't** tambahkan warna permukaan atau aksen baru di layar publik di luar dua hijau, putih, dan kuning.",
       "**Don't** pakai `warn` untuk dekorasi, tombol, atau peringatan non-panggilan (status koneksi memakai rambu mini hijau).",
       "**Don't** pakai `ink-faint` (#8fb8a0) untuk teks kecil di atas `panel`; kontrasnya hanya 3,02:1.",
-      "**Don't** import Mantine di `src/pages/tv`, `kiosk`, atau `ticket`."
+      "**Don't** import Mantine di `src/pages/tv`, `kiosk`, atau `ticket`.",
+      "**Don't** tiru bentuk rambu di `app.html`: tanpa bingkai garis dalam di navigasi aktif atau kartu, tanpa panah rambu sebagai hiasan, tanpa kode raksasa. Navigasi aktif cukup isian `panel` datar.",
+      "**Don't** bawa aturan Chrome 49 dan ukuran `vmin` ke `app.html`; di sana `gap`, komponen Mantine, dan px dipakai biasa.",
+      "**Don't** pakai `warn` (kuning) di `app.html` untuk peringatan, error, atau halte bermasalah.",
+      "**Don't** render Overpass 500 atau 700 di `app.html`; hanya 400, 600, dan 800 yang dipasang."
     ]
   }
 }
