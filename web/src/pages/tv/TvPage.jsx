@@ -309,7 +309,7 @@ export default function TvPage() {
       <footer className={styles.foot}>
         {!soundOn && (
           <button type="button" className={styles.soundButton} onClick={enableSound}>
-            Tekan OK atau klik di sini untuk menyalakan suara panggilan
+            Tekan OK atau klik untuk menyalakan suara
           </button>
         )}
         <span className={styles.credit}>Antrian oleh Kyu</span>
