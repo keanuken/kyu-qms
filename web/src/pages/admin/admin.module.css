@@ -1,0 +1,465 @@
+/* Admin memakai palet rambu dari layar TV: rail hijau gelap (ground), aksi hijau rambu (panel).
+   Halaman ini tidak perlu jalan di Chrome 49, jadi gap dan sejenisnya boleh dipakai. */
+
+.rail {
+  background: #062a1b;
+  color: #fff;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 20px;
+}
+
+.railBrand {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 24px;
+}
+
+.railName {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.railRole {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #cfe6d8;
+}
+
+.railNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.railLink {
+  display: block;
+  padding: 10px 12px 8px;
+  border-radius: 8px;
+  color: #cfe6d8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.railLink:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.railLinkActive,
+.railLinkActive:hover {
+  background: #0a6a42;
+  color: #fff;
+}
+
+.railLink:focus-visible,
+.railSignOut:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.railFoot {
+  margin-top: auto;
+  padding: 16px 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.railUser {
+  font-size: 14px;
+  color: #cfe6d8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.railSignOut {
+  flex: none;
+  padding: 6px 10px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.railSignOut:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mobileHeader {
+  background: #062a1b;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.mobileName {
+  color: #fff;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main {
+  min-height: 100vh;
+  background: var(--mantine-color-gray-0);
+  font-variant-numeric: tabular-nums;
+}
+
+.content {
+  max-width: 1080px;
+  padding: 40px 48px 72px;
+}
+
+.pageTitle {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.drawerTitle {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Pelat prefix: sama dengan pelat di layar TV, dibalik warnanya untuk latar terang. */
+.plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 2px 6px 0;
+  border-radius: 5px;
+  background: #0a6a42;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.plateMuted {
+  background: var(--mantine-color-gray-2);
+  color: var(--mantine-color-gray-7);
+}
+
+.plateRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.serviceCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.serviceChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.attention {
+  color: var(--mantine-color-red-9);
+}
+
+/* Jalur persiapan: halte bulat dihubungkan garis, garis berubah hijau setelah halte selesai. */
+.route {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-width: 760px;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  padding-bottom: 32px;
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mantine-color-gray-3);
+}
+
+.stopDone::before {
+  background: #0a6a42;
+}
+
+.stopLast {
+  padding-bottom: 0;
+}
+
+.stopLast::before {
+  display: none;
+}
+
+.stopMarker {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  margin-right: 20px;
+  border: 3px solid var(--mantine-color-gray-4);
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+}
+
+.stopDone .stopMarker {
+  border-color: #0a6a42;
+  background: #0a6a42;
+}
+
+.stopCurrent .stopMarker {
+  border-color: #0a6a42;
+  box-shadow: 0 0 0 5px var(--mantine-color-kyu-1);
+}
+
+/* Halte bermasalah: bukan centang, bukan cincin kosong. Merah, bukan kuning, karena kuning milik "dipanggil". */
+.stopAttention .stopMarker {
+  border-color: var(--mantine-color-red-9);
+  background: var(--mantine-color-red-9);
+  box-shadow: 0 0 0 5px var(--mantine-color-red-1);
+}
+
+.stopBody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+/* Halte yang sedang dituju diangkat jadi panel putih supaya langkah berikutnya jelas. */
+.stopCurrent .stopBody {
+  margin-top: -16px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.stopTitle {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.stopAction {
+  margin-top: 14px;
+}
+
+.screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.screen {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.address {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.tableCard {
+  overflow: hidden;
+  background: #fff;
+}
+
+.tableCard th {
+  color: var(--mantine-color-gray-7);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.numeric {
+  white-space: nowrap;
+}
+
+.actionCell {
+  white-space: nowrap;
+}
+
+.prefixInput {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #fff;
+}
+
+.mono {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+}
+
+.url {
+  max-width: 340px;
+  overflow-wrap: anywhere;
+}
+
+.eventKey {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  color: var(--mantine-color-dimmed);
+}
+
+.secret {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--mantine-color-gray-1);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.settingsForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+}
+
+/* Pratinjau di atas hijau gelap karena logo paling sering terlihat di layar TV. */
+.logoPreview {
+  align-self: flex-start;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #062a1b;
+}
+
+.alignStart {
+  align-self: flex-start;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 48em) {
+  .content {
+    padding: 24px 16px 56px;
+  }
+
+  /* Di HP tabel ditumpuk per baris: nama di atas, rincian berlabel di bawahnya, tombol di kanan. */
+  .tableCard thead {
+    display: none;
+  }
+
+  .tableCard table,
+  .tableCard tbody {
+    display: block;
+  }
+
+  .tableCard tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 14px 16px;
+  }
+
+  .tableCard td {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .tableCard td:first-child {
+    flex: 1 1 60%;
+  }
+
+  .tableCard td[data-label] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    flex: 1 1 100%;
+    order: 2;
+    font-size: 14px;
+  }
+
+  .tableCard td[data-label]::before {
+    content: attr(data-label) ':';
+    color: var(--mantine-color-dimmed);
+    font-family: var(--mantine-font-family);
+    font-size: 14px;
+  }
+
+  .actionCell {
+    flex: none;
+  }
+
+  /* Sasaran sentuh minimal 44px di HP. */
+  .actionCell button {
+    min-height: 44px;
+  }
+
+  .url {
+    max-width: none;
+  }
+
+  .pageTitle {
+    font-size: 26px;
+  }
+}

@@ -6,7 +6,7 @@ Kyu (dibaca *"kyu"*) diambil dari kata *queue* (antrian), ditulis sesuai cara or
 
 Kyu dibuat untuk usaha yang butuh antrian rapi tapi tidak mau keluar jutaan rupiah untuk mesin antrian: klinik, apotek, bengkel, barbershop, cuci motor, restoran, kantor layanan, sampai loket pembayaran.
 
-> **Status:** v0.1, backend API sudah bisa dipakai. Tampilan layar TV, halaman petugas, dan halaman ambil tiket sedang dikerjakan.
+> **Status:** v0.1, backend API sudah bisa dipakai. Layar TV dan halaman admin sudah bisa dipakai. Halaman petugas dan halaman ambil tiket sedang dikerjakan.
 
 ## Kenapa Kyu?
 
@@ -135,10 +135,10 @@ Saat mengerjakan tampilan, jalankan `npm run dev` dan `npm run dev:web` bersamaa
 ## Roadmap
 
 - [x] REST API antrian, webhook, realtime, Swagger
-- [ ] Layar TV dengan suara panggilan (TTS bahasa Indonesia)
+- [x] Layar TV dengan suara panggilan (TTS bahasa Indonesia)
 - [ ] Halaman petugas dengan shortcut keyboard
 - [ ] Halaman ambil tiket via QR + lacak posisi antrian
-- [ ] Halaman admin
+- [x] Halaman admin (jalur persiapan, layanan, loket, petugas, pengaturan, webhook)
 - [ ] Cetak tiket ke printer thermal (ESC/POS)
 - [ ] Installer satu klik untuk Windows
 

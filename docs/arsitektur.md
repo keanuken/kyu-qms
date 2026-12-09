@@ -25,7 +25,8 @@ web/                    V: tampilan (React + Vite), punya package.json sendiri
 ├── app.html            Entry petugas + admin   → /petugas, /admin
 ├── vite.config.js
 └── src/
-    ├── app/            Router + MantineProvider untuk petugas dan admin
+    ├── app/            Router, tema Mantine, login, dan klien API untuk petugas dan admin
+    ├── fonts/          Overpass woff2 statis, dipakai semua halaman
     └── pages/
         ├── tv/         CSS Modules sendiri
         ├── kiosk/      CSS Modules sendiri
