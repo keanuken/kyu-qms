@@ -180,7 +180,7 @@ Palet rambu jalan: dua hijau untuk ruang dan papan, putih untuk garis dan huruf,
 
 **Character:** Satu keluarga, dua ketebalan. Overpass adalah turunan Highway Gothic, huruf rambu jalan Amerika, jadi kode dan nama loket langsung terbaca sebagai papan jalan. 800 untuk semua yang harus dibaca dari jauh, 600 untuk sisanya.
 
-Font dipasang lokal dari `web/src/pages/tv/fonts/` sebagai dua file woff2 statis subset latin (600 dan 800, OFL 1.1, sumber dicatat di `SUMBER.md`), karena Chrome 49 belum mendukung variable font. Seluruh halaman memakai `font-variant-numeric: tabular-nums` plus `font-feature-settings: 'tnum' 1` sebagai cadangan untuk browser lama.
+Font dipasang lokal dari `web/src/fonts/` sebagai file woff2 statis subset latin (TV memakai 600 dan 800, OFL 1.1, sumber dicatat di `SUMBER.md`), karena Chrome 49 belum mendukung variable font. Seluruh halaman memakai `font-variant-numeric: tabular-nums` plus `font-feature-settings: 'tnum' 1` sebagai cadangan untuk browser lama.
 
 ### Hierarchy
 - **Display** (800, 34vh, 0.86, -0.015em): kode antrian terakhir dipanggil di rambu utama. Ukurannya adalah batas atas; skrip `useFitText` mengecilkannya sampai pas di lebar rambu tanpa pernah melebihi 34% tinggi layar.
