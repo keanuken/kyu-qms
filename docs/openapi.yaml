@@ -1,0 +1,778 @@
+openapi: 3.0.3
+info:
+  title: Kyu API
+  version: 0.1.0
+  description: |
+    REST API sistem antrian Kyu.
+
+    - Endpoint bertanda gembok butuh header `Authorization: Bearer <token>` dari `POST /auth/login`.
+    - Semua error memakai format `{ "error": { "code": "...", "message": "..." } }`.
+    - Penjelasan lengkap tiap endpoint ada di `docs/api.md`, webhook di `docs/webhook.md`.
+  license:
+    name: AGPL-3.0
+servers:
+  - url: /api/v1
+tags:
+  - name: Auth
+  - name: Users
+    description: Kelola akun admin dan petugas (khusus admin)
+  - name: Services
+    description: Layanan yang bisa diantrikan (Pendaftaran, Pembayaran, Reservasi meja, dsb.)
+  - name: Service points
+    description: Titik layanan (loket, meja, bay, kursi, ruang) dan pemanggilan antrian
+  - name: Tickets
+    description: Tiket antrian dan perubahan statusnya
+  - name: Display
+    description: Data untuk layar TV
+  - name: Webhooks
+    description: Kirim event ke sistem lain (khusus admin)
+  - name: Settings
+  - name: System
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, example: TICKET_IN_PROGRESS }
+            message: { type: string, example: Selesaikan tiket A-001 terlebih dahulu }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  path: { type: string }
+                  message: { type: string }
+
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string, example: Budi }
+        username: { type: string, example: budi }
+        role: { type: string, enum: [admin, operator] }
+        isActive: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    FormField:
+      type: object
+      required: [key, label, type]
+      properties:
+        key: { type: string, example: pax, description: 'huruf kecil, angka, underscore' }
+        label: { type: string, example: Jumlah orang }
+        type: { type: string, enum: [text, number, select] }
+        required: { type: boolean, default: false }
+        options:
+          type: array
+          items: { type: string }
+          description: Wajib untuk type select
+
+    Service:
+      type: object
+      properties:
+        id: { type: integer }
+        prefix: { type: string, example: A, description: '1-3 huruf A-Z, tanpa O dan I' }
+        name: { type: string, example: Pendaftaran }
+        isActive: { type: boolean }
+        openAt: { type: string, nullable: true, example: '08:00' }
+        closeAt: { type: string, nullable: true, example: '16:00' }
+        dailyQuota: { type: integer, nullable: true, example: 100 }
+        formFields:
+          type: array
+          items: { $ref: '#/components/schemas/FormField' }
+        isOpenNow: { type: boolean, description: Hanya ada di GET /services }
+
+    ServiceInput:
+      type: object
+      required: [prefix, name]
+      properties:
+        prefix: { type: string, example: A }
+        name: { type: string, example: Pendaftaran }
+        isActive: { type: boolean, default: true }
+        openAt: { type: string, nullable: true, example: '08:00' }
+        closeAt: { type: string, nullable: true, example: '16:00' }
+        dailyQuota: { type: integer, nullable: true }
+        formFields:
+          type: array
+          items: { $ref: '#/components/schemas/FormField' }
+
+    ServicePoint:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string, example: Loket 1 }
+        type: { type: string, enum: [counter, table, bay, chair, room] }
+        capacity: { type: integer, nullable: true, example: 4 }
+        isActive: { type: boolean }
+        services:
+          type: array
+          items: { $ref: '#/components/schemas/Service' }
+
+    ServicePointInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, example: Meja 12 }
+        type: { type: string, enum: [counter, table, bay, chair, room], default: counter }
+        capacity: { type: integer, nullable: true, example: 4 }
+        isActive: { type: boolean, default: true }
+        serviceIds:
+          type: array
+          items: { type: integer }
+          example: [1, 2]
+
+    Ticket:
+      type: object
+      properties:
+        id: { type: integer }
+        publicId: { type: string, format: uuid, description: Untuk halaman lacak pelanggan }
+        serviceId: { type: integer }
+        queueDate: { type: string, format: date }
+        number: { type: integer, nullable: true, description: Null untuk tiket hasil transfer }
+        code: { type: string, example: A-012 }
+        status: { type: string, enum: [waiting, called, serving, done, skipped, transferred] }
+        source: { type: string, enum: [staff, card, qr, kiosk, api] }
+        customerName: { type: string, nullable: true }
+        customerPhone: { type: string, nullable: true, example: '6281234567890' }
+        attributes: { type: object, additionalProperties: true, example: { pax: 4 } }
+        servicePointId: { type: integer, nullable: true }
+        servedBy: { type: integer, nullable: true }
+        transferredFromId: { type: integer, nullable: true }
+        recallCount: { type: integer }
+        calledAt: { type: string, format: date-time, nullable: true }
+        servingAt: { type: string, format: date-time, nullable: true }
+        finishedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+        service: { $ref: '#/components/schemas/Service' }
+        servicePoint:
+          allOf: [{ $ref: '#/components/schemas/ServicePoint' }]
+          nullable: true
+
+    TicketInput:
+      type: object
+      required: [serviceId]
+      properties:
+        serviceId: { type: integer, example: 1 }
+        source:
+          type: string
+          enum: [staff, card, qr, kiosk, api]
+          description: 'Tanpa login hanya qr/kiosk (default qr). Dengan login default staff.'
+        number: { type: integer, description: Wajib jika source = card }
+        customerName: { type: string, example: Siti }
+        customerPhone: { type: string, example: 0812-3456-7890, description: Disimpan sebagai 62812... }
+        attributes: { type: object, additionalProperties: true, example: { pax: 4 } }
+
+    Webhook:
+      type: object
+      properties:
+        id: { type: integer }
+        url: { type: string, format: uri }
+        secret: { type: string, description: Dipakai untuk verifikasi X-Kyu-Signature }
+        events:
+          type: array
+          items: { type: string }
+          example: ['ticket.called', 'ticket.done']
+        isActive: { type: boolean }
+        lastStatusCode: { type: integer, nullable: true }
+        lastError: { type: string, nullable: true }
+        lastDeliveredAt: { type: string, format: date-time, nullable: true }
+
+    WebhookInput:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, format: uri, example: https://contoh.com/kyu-webhook }
+        events:
+          type: array
+          default: ['*']
+          items:
+            type: string
+            enum: ['*', ticket.created, ticket.called, ticket.recalled, ticket.serving, ticket.done, ticket.skipped, ticket.transferred]
+        isActive: { type: boolean, default: true }
+
+    Settings:
+      type: object
+      properties:
+        businessName: { type: string, example: Klinik Sehat }
+        logoUrl: { type: string, nullable: true }
+        ttsVoice: { type: string, example: id-ID }
+        ttsTemplate: { type: string, example: 'Nomor antrian {code}, silakan ke {servicePoint}' }
+        printerWidth: { type: integer, enum: [58, 80] }
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Cek server hidup
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { status: ok }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login dan dapatkan token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, example: admin }
+                password: { type: string, example: admin123 }
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  user: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Data user yang sedang login
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /users:
+    get:
+      tags: [Users]
+      summary: Daftar user
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/User' } }
+    post:
+      tags: [Users]
+      summary: Tambah user
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, username, password]
+              properties:
+                name: { type: string }
+                username: { type: string }
+                password: { type: string, minLength: 6 }
+                role: { type: string, enum: [admin, operator], default: operator }
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /users/{id}:
+    patch:
+      tags: [Users]
+      summary: Ubah user (termasuk reset password dan nonaktifkan)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                username: { type: string }
+                password: { type: string }
+                role: { type: string, enum: [admin, operator] }
+                isActive: { type: boolean }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /services:
+    get:
+      tags: [Services]
+      summary: Daftar layanan aktif (publik, dipakai halaman QR/kiosk)
+      parameters:
+        - name: includeInactive
+          in: query
+          schema: { type: boolean }
+          description: Hanya berlaku untuk admin yang login
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Service' } }
+    post:
+      tags: [Services]
+      summary: Tambah layanan
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ServiceInput' }
+            example:
+              prefix: R
+              name: Reservasi meja
+              formFields: [{ key: pax, label: Jumlah orang, type: number, required: true }]
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Service' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /services/{id}:
+    patch:
+      tags: [Services]
+      summary: Ubah layanan
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ServiceInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Service' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /service-points:
+    get:
+      tags: [Service points]
+      summary: Daftar titik layanan beserta layanannya
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/ServicePoint' } }
+    post:
+      tags: [Service points]
+      summary: Tambah titik layanan
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ServicePointInput' }
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/ServicePoint' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /service-points/{id}:
+    patch:
+      tags: [Service points]
+      summary: Ubah titik layanan. serviceIds menggantikan daftar layanan lama.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ServicePointInput' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/ServicePoint' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /service-points/{id}/call-next:
+    post:
+      tags: [Service points]
+      summary: Panggil tiket waiting paling lama untuk titik layanan ini
+      description: Mengirim event ticket.called. data bernilai null kalau antrian kosong.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf: [{ $ref: '#/components/schemas/Ticket' }]
+                    nullable: true
+                  message: { type: string, example: Tidak ada antrian yang menunggu }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /tickets:
+    post:
+      tags: [Tickets]
+      summary: Ambil tiket antrian
+      description: Bisa tanpa login (QR/kiosk) atau dengan login petugas (staff/card/api). Mengirim event ticket.created.
+      security: [{}, { bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TicketInput' }
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    allOf:
+                      - $ref: '#/components/schemas/Ticket'
+                      - type: object
+                        properties:
+                          position: { type: integer, example: 3 }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    get:
+      tags: [Tickets]
+      summary: Daftar tiket (default hari ini)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: date, in: query, schema: { type: string, format: date } }
+        - { name: status, in: query, schema: { type: string, enum: [waiting, called, serving, done, skipped, transferred] } }
+        - { name: serviceId, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer, default: 100, maximum: 500 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Ticket' } }
+
+  /tickets/track/{publicId}:
+    get:
+      tags: [Tickets]
+      summary: Lacak tiket untuk pelanggan (publik, tanpa data pribadi)
+      parameters:
+        - { name: publicId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      code: { type: string }
+                      status: { type: string }
+                      serviceName: { type: string }
+                      servicePointName: { type: string, nullable: true }
+                      position: { type: integer, description: 0 jika sudah tidak menunggu }
+                      createdAt: { type: string, format: date-time }
+                      calledAt: { type: string, format: date-time, nullable: true }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}:
+    get:
+      tags: [Tickets]
+      summary: Detail tiket
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Ticket' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}/recall:
+    post:
+      tags: [Tickets]
+      summary: Panggil ulang (status called, maksimal 3x)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: 'OK, event ticket.recalled' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}/serve:
+    post:
+      tags: [Tickets]
+      summary: Pelanggan datang, mulai dilayani (called → serving)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: 'OK, event ticket.serving' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}/finish:
+    post:
+      tags: [Tickets]
+      summary: Selesai dilayani (serving → done)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: 'OK, event ticket.done' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}/skip:
+    post:
+      tags: [Tickets]
+      summary: Pelanggan tidak datang (called → skipped)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200': { description: 'OK, event ticket.skipped' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /tickets/{id}/transfer:
+    post:
+      tags: [Tickets]
+      summary: Pindahkan ke layanan lain dengan kode yang sama
+      description: Tiket lama menjadi transferred, tiket baru dibuat (waiting) di layanan tujuan. Event ticket.transferred lalu ticket.created.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serviceId]
+              properties:
+                serviceId: { type: integer, example: 2 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      from: { $ref: '#/components/schemas/Ticket' }
+                      to: { $ref: '#/components/schemas/Ticket' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /display:
+    get:
+      tags: [Display]
+      summary: Data layar TV (publik)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example:
+                data:
+                  date: '2026-12-10'
+                  businessName: Klinik Sehat
+                  ttsTemplate: 'Nomor antrian {code}, silakan ke {servicePoint}'
+                  servicePoints:
+                    - { id: 1, name: Loket 1, type: counter, ticket: { code: A-012, status: called, serviceName: Pendaftaran } }
+                    - { id: 2, name: Loket 2, type: counter, ticket: null }
+                  services:
+                    - { id: 1, prefix: A, name: Pendaftaran, waiting: 7 }
+                  recentCalls:
+                    - { code: A-012, servicePoint: Loket 1, calledAt: '2026-12-10T02:15:00.000Z' }
+
+  /webhooks:
+    get:
+      tags: [Webhooks]
+      summary: Daftar webhook
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Webhook' } }
+    post:
+      tags: [Webhooks]
+      summary: Daftarkan webhook (secret dibuat otomatis)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WebhookInput' }
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Webhook' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /webhooks/{id}:
+    patch:
+      tags: [Webhooks]
+      summary: Ubah webhook
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WebhookInput' }
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Webhooks]
+      summary: Hapus webhook
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: Dihapus }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /webhooks/{id}/test:
+    post:
+      tags: [Webhooks]
+      summary: Kirim event percobaan (webhook.test) dan tunggu hasilnya
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: Hasil pengiriman
+          content:
+            application/json:
+              example: { data: { deliveryId: 2f1c..., statusCode: 200, error: null } }
+
+  /settings:
+    get:
+      tags: [Settings]
+      summary: Baca pengaturan (publik)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Settings' }
+    put:
+      tags: [Settings]
+      summary: Ubah sebagian pengaturan
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Settings' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Settings' }
+        '400': { $ref: '#/components/responses/Error' }
