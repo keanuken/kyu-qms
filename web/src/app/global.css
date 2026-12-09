@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/overpass-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/overpass-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/overpass-latin-800-normal.woff2') format('woff2');
+}
+
+::selection {
+  background: #a6d5ba;
+  color: #17231c;
+}
+
+html {
+  scrollbar-color: #a9b8af transparent;
+}
