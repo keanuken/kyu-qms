@@ -293,7 +293,7 @@ export default function TvPage() {
       <div className={styles.body}>
         <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} />
         {(showPoints || display.services.length > 0) && (
-          <div className={styles.side}>
+          <div className={`${styles.side} ${showPoints ? '' : styles.sideSolo}`}>
             {showPoints && (
               <div className={`${styles.points} ${compactPoints ? styles.pointsCompact : ''}`}>
                 {display.servicePoints.map((point) => (

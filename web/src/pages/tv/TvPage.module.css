@@ -412,6 +412,11 @@
   font-size: 1.8vmin;
 }
 
+/* Tanpa kolom loket, rambu menunggu cukup setinggi isinya */
+.sideSolo .waiting {
+  flex: none;
+}
+
 /* Rambu jumlah menunggu, seperti baris jarak di rambu jurusan */
 
 .waiting {
