@@ -276,7 +276,7 @@
 
 .previousLabel {
   margin-right: 2.4vmin;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: 2.4vmin;
 }
 
@@ -369,7 +369,7 @@
 }
 
 .pointIdle {
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: 3.6vmin;
 }
 
