@@ -24,8 +24,11 @@ function Arrow({ className }) {
   )
 }
 
-// Kode dibuat sebesar mungkin (maks. 34% tinggi layar) tanpa melebihi lebar panel.
-function useFitText(text) {
+const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100
+
+// Teks dibuat sebesar mungkin (sampai maxSize) tanpa melebihi lebar kotaknya.
+// Kalau tetap tidak muat di minSize, teks boleh turun ke baris berikutnya.
+function useFitText(text, maxSize, minSize = () => 0) {
   const boxRef = useRef(null)
   const textRef = useRef(null)
 
@@ -34,21 +37,27 @@ function useFitText(text) {
       const box = boxRef.current
       const node = textRef.current
       if (!box || !node) return
+      node.style.whiteSpace = 'nowrap'
       node.style.fontSize = '100px'
-      const widthAt100 = node.scrollWidth
-      const byHeight = window.innerHeight * 0.34
-      const byWidth = (box.clientWidth / widthAt100) * 100
-      node.style.fontSize = `${Math.floor(Math.min(byHeight, byWidth))}px`
+      const fitted = (box.clientWidth / node.scrollWidth) * 100
+      const size = Math.min(maxSize(), fitted)
+      const floor = minSize()
+      node.style.whiteSpace = size < floor ? 'normal' : 'nowrap'
+      node.style.fontSize = `${Math.floor(Math.max(size, floor))}px`
     }
     fit()
     // Ukuran ulang setelah font selesai dimuat, karena lebar huruf berubah.
     if (document.fonts) document.fonts.ready.then(fit)
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
-  }, [text])
+  }, [text, maxSize, minSize])
 
   return { boxRef, textRef }
 }
+
+const codeMax = () => window.innerHeight * 0.34
+const pointMax = () => vmin() * 10.5
+const pointMin = () => vmin() * 6
 
 function useClock() {
   const [now, setNow] = useState(() => new Date())
@@ -67,30 +76,38 @@ function Sign({ className, calling, children }) {
   )
 }
 
-function HeroSign({ call, flashing, previous, businessName }) {
-  const { boxRef, textRef } = useFitText(call?.code ?? '')
+function HeroSign({ call, calling, flashId, previous }) {
+  const code = useFitText(call?.code ?? '', codeMax)
+  const destination = useFitText(call?.servicePointName ?? '', pointMax, pointMin)
 
   if (!call) {
     return (
       <Sign className={styles.hero}>
         <div className={styles.heroEmpty}>
           <p className={styles.emptyTitle}>Belum ada panggilan</p>
-          <p className={styles.emptyText}>Silakan ambil nomor antrian di {businessName}.</p>
+          <p className={styles.emptyText}>Silakan ambil nomor antrian.</p>
         </div>
       </Sign>
     )
   }
 
+  // Dua nama animasi yang sama isinya dipakai bergantian supaya kedipan mulai ulang di setiap panggilan.
+  const flashClass = flashId ? (flashId % 2 ? styles.flashOdd : styles.flashEven) : ''
+
   return (
-    <Sign className={styles.hero} calling={flashing}>
-      <div className={styles.heroCodeBox} ref={boxRef}>
-        <span className={styles.heroCode} ref={textRef}>
+    <Sign className={`${styles.hero} ${flashClass}`} calling={calling}>
+      <div className={styles.heroCodeBox} ref={code.boxRef}>
+        <span className={styles.heroCode} ref={code.textRef}>
           {call.code}
         </span>
       </div>
       <div className={styles.heroDirection}>
         <Arrow className={styles.heroArrow} />
-        <span className={styles.heroPoint}>{call.servicePointName ?? 'Loket'}</span>
+        <div className={styles.heroPointBox} ref={destination.boxRef}>
+          <span className={styles.heroPoint} ref={destination.textRef}>
+            {call.servicePointName ?? 'Loket'}
+          </span>
+        </div>
       </div>
       {call.serviceName && <p className={styles.heroService}>{call.serviceName}</p>}
       {previous.length > 0 && (
@@ -155,6 +172,7 @@ export default function TvPage() {
   const [soundOn, setSoundOn] = useState(false)
   const settingsRef = useRef(null)
   const soundOnRef = useRef(false)
+  const flashCountRef = useRef(0)
   const now = useClock()
 
   const load = useCallback(async () => {
@@ -194,7 +212,13 @@ export default function TvPage() {
 
       if (!CALL_EVENTS.includes(event) || !payload?.ticket) return
       const { ticket } = payload
-      setFlash({ code: ticket.code, servicePointName: ticket.servicePointName, serviceName: ticket.serviceName })
+      flashCountRef.current += 1
+      setFlash({
+        id: flashCountRef.current,
+        code: ticket.code,
+        servicePointName: ticket.servicePointName,
+        serviceName: ticket.serviceName,
+      })
       clearTimeout(flashTimer)
       flashTimer = setTimeout(() => setFlash(null), FLASH_MS)
 
@@ -243,13 +267,17 @@ export default function TvPage() {
   }
 
   const latest = display.recentCalls[0]
-  const activeTicket = latest && display.servicePoints.find((point) => point.ticket?.code === latest.code)?.ticket
-  const heroCall = flash ?? (latest && { code: latest.code, servicePointName: latest.servicePoint, serviceName: activeTicket?.serviceName })
-  const previous = display.recentCalls.filter((item) => item.code !== heroCall?.code).slice(0, 4)
-  const manyPoints = display.servicePoints.length > 4
+  const heroBase = flash ?? (latest && { code: latest.code, servicePointName: latest.servicePoint })
+  const heroTicket = heroBase && display.servicePoints.find((point) => point.ticket?.code === heroBase.code)?.ticket
+  const heroCall = heroBase && { ...heroBase, serviceName: heroBase.serviceName ?? heroTicket?.serviceName }
+  const heroCalling = Boolean(flash) || heroTicket?.status === 'called'
+  const previous = display.recentCalls.filter((item) => item.code !== heroCall?.code).slice(0, 3)
+  // Satu loket saja: rambu loket hanya mengulang rambu utama, jadi tidak ditampilkan.
+  const showPoints = display.servicePoints.length > 1
+  const compactPoints = display.servicePoints.length > 2
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${soundOn ? styles.hideCursor : ''}`}>
       <header className={styles.top}>
         <div className={styles.brand}>
           {settings.logoUrl && <img className={styles.logo} src={settings.logoUrl} alt="" />}
@@ -263,15 +291,19 @@ export default function TvPage() {
       </header>
 
       <div className={styles.body}>
-        <HeroSign call={heroCall} flashing={Boolean(flash)} previous={previous} businessName={settings.businessName} />
-        <div className={styles.side}>
-          <div className={`${styles.points} ${manyPoints ? styles.pointsMany : ''}`}>
-            {display.servicePoints.map((point) => (
-              <PointSign key={point.id} point={point} />
-            ))}
+        <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} />
+        {(showPoints || display.services.length > 0) && (
+          <div className={styles.side}>
+            {showPoints && (
+              <div className={`${styles.points} ${compactPoints ? styles.pointsCompact : ''}`}>
+                {display.servicePoints.map((point) => (
+                  <PointSign key={point.id} point={point} />
+                ))}
+              </div>
+            )}
+            {display.services.length > 0 && <WaitingSign services={display.services} />}
           </div>
-          {display.services.length > 0 && <WaitingSign services={display.services} />}
-        </div>
+        )}
       </div>
 
       <footer className={styles.foot}>
