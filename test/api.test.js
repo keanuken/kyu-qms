@@ -187,3 +187,22 @@ test('pengaturan bisa diubah admin dan dibaca publik', async () => {
   const publicRead = await request(app).get('/api/v1/settings')
   assert.equal(publicRead.body.data.businessName, 'Klinik Sehat')
 })
+
+test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () => {
+  const built = fs.existsSync(path.join(__dirname, '../web/dist/tv.html'))
+  for (const url of ['/tv', '/kiosk', '/ambil', '/lacak/abc123', '/petugas', '/admin/layanan']) {
+    const res = await request(app).get(url)
+    assert.equal(res.status, built ? 200 : 503, url)
+    assert.equal(res.headers['cache-control'], 'no-cache')
+  }
+
+  const root = await request(app).get('/')
+  assert.equal(root.status, 302)
+  assert.equal(root.headers.location, '/petugas')
+
+  for (const url of ['/api/v1/tidak-ada', '/api/tidak-ada', '/halaman-tidak-ada']) {
+    const res = await request(app).get(url)
+    assert.equal(res.status, 404, url)
+    assert.equal(res.body.error.code, 'NOT_FOUND')
+  }
+})

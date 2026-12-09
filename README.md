@@ -39,7 +39,7 @@ Semua cara masuk ke antrian yang sama. Pelanggan yang scan QR bisa melihat posis
 
 ### Kebutuhan
 
-- [Node.js](https://nodejs.org) versi 20 atau lebih baru
+- [Node.js](https://nodejs.org) versi 20.19 atau lebih baru
 - Git
 
 Tidak perlu install database. Kyu membuat file SQLite sendiri di folder `data/`.
@@ -50,8 +50,11 @@ Tidak perlu install database. Kyu membuat file SQLite sendiri di folder `data/`.
 git clone https://github.com/keanuken/kyu-qms.git
 cd kyu-qms
 npm install
+npm run build
 cp .env.example .env
 ```
+
+`npm run build` menyiapkan tampilan (layar TV, kiosk, halaman ambil tiket, petugas, admin). Cukup dijalankan sekali, dan diulang setiap kali update Kyu.
 
 Buka file `.env`, lalu **ganti** `JWT_SECRET` dan `ADMIN_PASSWORD`.
 
@@ -61,7 +64,18 @@ Jalankan:
 npm start
 ```
 
-Kyu berjalan di `http://localhost:3000`. Saat pertama kali jalan, akun admin dibuat otomatis dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env`.
+Kyu berjalan di `http://localhost:3000`. Semua tampilan dan API ada di satu port yang sama:
+
+| Halaman | Alamat |
+|---|---|
+| Layar TV | `/tv` |
+| Kiosk | `/kiosk` |
+| Ambil tiket (QR) | `/ambil` |
+| Lacak tiket | `/lacak/<publicId>` |
+| Petugas | `/petugas` |
+| Admin | `/admin` |
+
+Saat pertama kali jalan, akun admin dibuat otomatis dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env`.
 
 ### Mau coba dengan data contoh?
 
@@ -106,12 +120,17 @@ Semua data ada di satu file `data/kyu.sqlite`. Untuk backup, salin file tersebut
 - [Panduan kontribusi dan format commit](CONTRIBUTING.md)
 
 ```bash
-npm run dev    # jalan dengan auto-reload
-npm test       # jalankan tes
-npm run lint   # cek gaya kode
+npm run dev       # backend dengan auto-reload (port 3000)
+npm run dev:web   # tampilan dengan hot reload (port 5173), API diteruskan ke port 3000
+npm test          # jalankan tes
+npm run lint      # cek gaya kode
 ```
 
-**Stack:** Node.js, Express 5, Sequelize, SQLite, zod, Socket.IO, Swagger UI. Struktur kode memakai pola MVC.
+Saat mengerjakan tampilan, jalankan `npm run dev` dan `npm run dev:web` bersamaan, lalu buka `http://localhost:5173/tv` (atau halaman lain). Di produksi cukup `npm run build` lalu `npm start`: Express menyajikan hasil build dari `web/dist`, tetap satu proses dan satu port.
+
+**Stack backend:** Node.js, Express 5, Sequelize, SQLite, zod, Socket.IO, Swagger UI. Struktur kode memakai pola MVC.
+
+**Stack tampilan:** React, Vite, React Router, Mantine (petugas dan admin), CSS Modules (layar TV, kiosk, halaman QR), socket.io-client. Browser lama di Smart TV / Android TV box didukung lewat `@vitejs/plugin-legacy`.
 
 ## Roadmap
 

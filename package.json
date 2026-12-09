@@ -6,11 +6,13 @@
   "type": "commonjs",
   "main": "src/server.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "start": "node src/server.js",
+    "build": "npm --prefix web ci && npm --prefix web run build",
     "dev": "node --watch src/server.js",
+    "dev:web": "npm --prefix web run dev",
     "seed": "node src/seeders/demo.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",

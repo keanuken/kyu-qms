@@ -41,7 +41,7 @@ src/
   validators/    skema zod untuk body/query
   middlewares/   auth, validasi, error handler
   services/      infrastruktur saja: webhook, realtime (Socket.IO), waktu
-  views/         V: (nanti) halaman TV, kiosk, petugas, admin
+web/             V: tampilan React + Vite (package.json sendiri), lihat bagian UI
 ```
 
 - Controller tipis. Logika antrian (generate nomor, panggil, transfer) ada di model `Ticket`.
@@ -69,6 +69,24 @@ src/
 - Ubah tabel: perbarui ERD di `docs/arsitektur.md`.
 
 ## UI
+
+### Stack dan struktur
+
+- React + Vite + React Router, ada di `web/` dengan `package.json` sendiri. Dependency tampilan dipasang di `web/`, bukan di root.
+- Multi-page: `tv.html`, `kiosk.html`, `ticket.html` (`/ambil`, `/lacak/:publicId`), `app.html` (`/petugas`, `/admin`). Peta URL ada di `web/pages.json`. Tambah halaman baru = tambah entri di sana.
+- Mantine **hanya** untuk petugas dan admin (lewat `app.html`). Jangan import Mantine dari `src/pages/tv`, `kiosk`, atau `ticket`.
+- Layar TV, kiosk, dan halaman QR pakai CSS Modules sendiri.
+- Realtime pakai `socket.io-client`. Ambil data pakai `fetch`, jangan tambah library data fetching dulu.
+
+### Browser lama (layar TV, kiosk, halaman QR)
+
+Batas bawah: **Chrome 49** (di bawah itu CSS custom properties belum ada). Bundle JS sudah diturunkan oleh `@vitejs/plugin-legacy`, tapi CSS tidak bisa ditambal dengan polyfill. Di CSS ketiga halaman ini:
+
+- Layout pakai flexbox dengan `margin` untuk jarak. CSS Grid dan `gap` belum ada di Chrome 49.
+- Jangan pakai `aspect-ratio`, `:is()`, `:where()`, `:has()`, `min()`/`max()`/`clamp()`, satuan `dvh`/`svh`/`lvh`, dan container queries.
+- Ukuran yang mengikuti layar pakai `vh`/`vw` biasa.
+
+### Desain
 
 - Untuk UI aplikasi (admin, petugas, layar TV, kiosk), pakai skill **impeccable**.
 - Skill **hallmark** hanya untuk landing page/halaman promosi produk.

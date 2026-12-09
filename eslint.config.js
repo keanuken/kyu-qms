@@ -3,7 +3,7 @@ const globals = require('globals')
 
 module.exports = [
   {
-    ignores: ['node_modules/', '.claude/', 'data/'],
+    ignores: ['**/node_modules/', '.claude/', 'data/', 'web/dist/'],
   },
   js.configs.recommended,
   {
@@ -29,6 +29,14 @@ module.exports = [
           message: 'Hindari RegExp. Pakai fungsi bawaan JS/library.',
         },
       ],
+    },
+  },
+  {
+    files: ['web/**/*.{js,jsx}'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: { ...globals.browser },
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
 ]

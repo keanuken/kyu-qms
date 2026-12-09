@@ -4,7 +4,7 @@
 
 ```
 src/
-├── app.js              Express app: middleware, Swagger, routes, error handler
+├── app.js              Express app: middleware, Swagger, routes, tampilan (web/dist), error handler
 ├── server.js           Titik masuk: siapkan database, buat admin, jalankan HTTP + Socket.IO
 ├── config/
 │   ├── index.js        Baca .env
@@ -15,9 +15,34 @@ src/
 ├── validators/         Skema zod untuk body/query
 ├── middlewares/        auth, validasi, error handler
 ├── services/           Infrastruktur: webhook, realtime, event, waktu
-├── seeders/            Data demo
-└── views/              V: (belum ada) layar TV, kiosk, petugas, admin
+└── seeders/            Data demo
+
+web/                    V: tampilan (React + Vite), punya package.json sendiri
+├── pages.json          Peta URL → file HTML, dipakai Express dan Vite
+├── tv.html             Entry layar TV          → /tv
+├── kiosk.html          Entry kiosk             → /kiosk
+├── ticket.html         Entry halaman pelanggan → /ambil, /lacak/:publicId
+├── app.html            Entry petugas + admin   → /petugas, /admin
+├── vite.config.js
+└── src/
+    ├── app/            Router + MantineProvider untuk petugas dan admin
+    └── pages/
+        ├── tv/         CSS Modules sendiri
+        ├── kiosk/      CSS Modules sendiri
+        ├── ticket/     CSS Modules sendiri, mobile-first
+        ├── operator/   Mantine
+        └── admin/      Mantine
 ```
+
+### Tampilan
+
+`vite build` menghasilkan `web/dist`. Express menyajikannya lewat `express.static`, jadi produksi tetap satu proses dan satu port.
+
+- **Multi-page, bukan satu SPA.** Tiap kelompok halaman punya entry HTML sendiri, supaya halaman QR di HP pelanggan tidak ikut mengunduh Mantine dan CSS Mantine tidak bocor ke layar TV.
+- **Pemetaan URL** ada di `web/pages.json` berdasarkan segmen pertama path (`/lacak/abc` → `ticket.html`). Path yang tidak ada di peta, termasuk `/api/...` yang salah, tetap dijawab 404 JSON.
+- **Cache:** file di `web/dist/assets` namanya mengandung hash, jadi di-cache satu tahun. HTML selalu `no-cache` supaya update langsung terpakai.
+- **Browser lama:** `@vitejs/plugin-legacy` membuat bundle kedua untuk browser Smart TV / Android TV box lama (batas bawah Chrome 49). Browser modern tidak mengunduhnya. CSS diturunkan lewat `build.cssTarget`.
+- Kalau `web/dist` belum ada, halaman tampilan dijawab 503 dengan petunjuk menjalankan `npm run build`. API tetap jalan.
 
 Alur satu request:
 
