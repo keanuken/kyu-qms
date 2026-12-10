@@ -73,6 +73,13 @@ function statusAction(method, eventType) {
   }
 }
 
+async function recall(req, res) {
+  const ticket = await findOrFail(req.params.id)
+  const { ticket: updated, repeated } = await ticket.recall(req.user.id)
+  if (!repeated) events.publish('ticket.recalled', updated)
+  res.json({ data: updated })
+}
+
 async function transfer(req, res) {
   const ticket = await findOrFail(req.params.id)
   const result = await ticket.transfer({ serviceId: req.body.serviceId, userId: req.user.id })
@@ -87,7 +94,7 @@ module.exports = {
   show,
   track,
   transfer,
-  recall: statusAction('recall', 'ticket.recalled'),
+  recall,
   serve: statusAction('serve', 'ticket.serving'),
   finish: statusAction('finish', 'ticket.done'),
   skip: statusAction('skip', 'ticket.skipped'),

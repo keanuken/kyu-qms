@@ -22,7 +22,7 @@ process.env.VOICE_CLIPS_DIR = path.join(ttsDir, 'clips')
 
 const request = require('supertest')
 const app = require('../src/app')
-const { prepareDatabase, sequelize, User } = require('../src/models')
+const { prepareDatabase, sequelize, TicketEvent, User } = require('../src/models')
 const { sign } = require('../src/services/webhook')
 
 let adminToken
@@ -125,8 +125,12 @@ test('alur panggil, panggil ulang, layani, selesai', async () => {
   const busy = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
   assert.equal(busy.status, 409)
 
-  const recalled = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/recall`))
-  assert.equal(recalled.body.data.recallCount, 1)
+  // Dua panggil ulang bersamaan dihitung sekali dan hanya menghasilkan satu event.
+  const recalls = await Promise.all(
+    [1, 2].map(() => asOperator(request(app).post(`/api/v1/tickets/${ticketId}/recall`))),
+  )
+  assert.deepEqual(recalls.map((res) => [res.status, res.body.data.recallCount]), [[200, 1], [200, 1]])
+  assert.equal(await TicketEvent.count({ where: { ticketId, type: 'ticket.recalled' } }), 1)
 
   const finishTooEarly = await asOperator(request(app).post(`/api/v1/tickets/${ticketId}/finish`))
   assert.equal(finishTooEarly.status, 409)

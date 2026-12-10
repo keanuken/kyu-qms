@@ -194,7 +194,7 @@ Publik. Dipakai halaman di HP pelanggan setelah scan QR. Hanya mengembalikan kod
 
 | Endpoint | Dari | Ke | Event |
 |---|---|---|---|
-| `POST /tickets/:id/recall` | `called` | `called` (recallCount +1, maks 3) | `ticket.recalled` |
+| `POST /tickets/:id/recall` | `called` | `called` (recallCount +1, maks 3; dua permintaan bersamaan dihitung sekali, keduanya dapat `200`) | `ticket.recalled` (sekali) |
 | `POST /tickets/:id/serve` | `called` | `serving` | `ticket.serving` |
 | `POST /tickets/:id/finish` | `serving` | `done` | `ticket.done` |
 | `POST /tickets/:id/skip` | `called` | `skipped` | `ticket.skipped` |

@@ -593,7 +593,7 @@ paths:
       security: [{ bearerAuth: [] }]
       parameters: [{ $ref: '#/components/parameters/Id' }]
       responses:
-        '200': { description: 'OK, event ticket.recalled' }
+        '200': { description: 'OK, event ticket.recalled. Dua permintaan bersamaan dihitung sekali: keduanya 200 dengan recallCount sama dan event hanya dikirim sekali.' }
         '409': { $ref: '#/components/responses/Error' }
 
   /tickets/{id}/serve:

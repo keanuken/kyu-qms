@@ -156,7 +156,7 @@ class Ticket extends Model {
     return ahead + 1
   }
 
-  async changeStatus({ from, to, eventType, userId, changes = {} }) {
+  async changeStatus({ from, to, eventType, userId, changes = {}, guard = {} }) {
     if (!from.includes(this.status)) {
       throw new AppError(409, `Tiket berstatus "${this.status}" tidak bisa diubah ke "${to}"`, 'INVALID_STATUS')
     }
@@ -164,7 +164,7 @@ class Ticket extends Model {
     await writeTransaction(async (transaction) => {
       const [affected] = await Ticket.update(
         { status: to, ...changes },
-        { where: { id: this.id, status: this.status }, transaction },
+        { where: { id: this.id, status: this.status, ...guard }, transaction },
       )
       if (affected === 0) {
         throw new AppError(409, 'Tiket sudah diubah petugas lain, muat ulang data', 'TICKET_CHANGED')
@@ -178,17 +178,28 @@ class Ticket extends Model {
     return Ticket.findDetailed(this.id)
   }
 
-  recall(userId) {
+  // repeated = true kalau permintaan ini kalah cepat dari panggil ulang lain yang datang bersamaan
+  // (dua tab, dua petugas). Hasilnya dianggap sama, jadi tidak dihitung dan tidak diumumkan dua kali.
+  async recall(userId) {
     if (this.recallCount >= MAX_RECALL) {
       throw new AppError(409, `Tiket sudah dipanggil ulang ${MAX_RECALL}x, silakan lewati`, 'RECALL_LIMIT')
     }
-    return this.changeStatus({
-      from: ['called'],
-      to: 'called',
-      eventType: 'ticket.recalled',
-      userId,
-      changes: { recallCount: this.recallCount + 1, calledAt: new Date() },
-    })
+    try {
+      const ticket = await this.changeStatus({
+        from: ['called'],
+        to: 'called',
+        eventType: 'ticket.recalled',
+        userId,
+        changes: { recallCount: this.recallCount + 1, calledAt: new Date() },
+        guard: { recallCount: this.recallCount },
+      })
+      return { ticket, repeated: false }
+    } catch (error) {
+      if (error.code !== 'TICKET_CHANGED') throw error
+      const current = await Ticket.findDetailed(this.id)
+      if (current?.status !== 'called' || current.recallCount <= this.recallCount) throw error
+      return { ticket: current, repeated: true }
+    }
   }
 
   serve(userId) {
