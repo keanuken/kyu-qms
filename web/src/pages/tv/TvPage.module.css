@@ -412,6 +412,145 @@
   font-size: 1.8vmin;
 }
 
+/* Papan loket: satu rambu berisi baris per loket, dipakai saat rambu per loket tidak muat */
+
+.board {
+  flex: none;
+  margin-bottom: 1.8vmin;
+}
+
+.board .signFace {
+  padding: 1.4vmin 2.4vmin 1vmin;
+}
+
+.boardList {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boardRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 5.8vmin;
+  padding: 0.8vmin 0 0.6vmin;
+  border-top: 0.2vmin solid var(--rule);
+}
+
+.boardRow:first-child {
+  border-top: 0;
+}
+
+.boardName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 3.2vmin;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boardCode {
+  flex: none;
+  margin: 0 1.6vmin 0 2vmin;
+  font-size: 4.2vmin;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Lebar label sama, supaya kode antrian di semua baris rata kanan di posisi yang sama. */
+.boardRow .tagCalling,
+.boardRow .tagServing {
+  min-width: 13vmin;
+  font-size: 1.9vmin;
+  text-align: center;
+}
+
+.boardIdle {
+  flex: none;
+  margin-left: 2vmin;
+  color: var(--ink-faint);
+  font-size: 2.8vmin;
+}
+
+/* Tingkat 2: papan loket dan daftar menunggu lebih rapat */
+
+.sideTight .boardRow {
+  min-height: 4.6vmin;
+  padding: 0.5vmin 0 0.3vmin;
+}
+
+.sideTight .boardName {
+  font-size: 2.7vmin;
+}
+
+.sideTight .boardCode {
+  font-size: 3.4vmin;
+}
+
+.sideTight .boardIdle {
+  font-size: 2.4vmin;
+}
+
+.sideTight .waitingRow {
+  padding: 0.6vmin 0 0.4vmin;
+}
+
+.sideTight .waitingName {
+  font-size: 2.8vmin;
+}
+
+.sideTight .waitingCount {
+  font-size: 3.4vmin;
+}
+
+.sideTight .prefix {
+  min-width: 4.6vmin;
+  font-size: 2.4vmin;
+}
+
+/* Tingkat 3: papan loket dua kolom */
+
+.boardTwo .boardRow {
+  width: calc(50% - 1.2vmin);
+}
+
+.boardTwo .boardRow:nth-child(odd) {
+  margin-right: 2.4vmin;
+}
+
+.boardTwo .boardRow:nth-child(2) {
+  border-top: 0;
+}
+
+/* Dua kolom terlalu sempit untuk label status. Status dipanggil tetap terbaca dari kode berlatar kuning,
+   jadi label disembunyikan dan nama loket mendapat ruangnya. */
+.boardTwo {
+  flex-grow: 48;
+}
+
+.boardTwo .boardRow .tagCalling,
+.boardTwo .boardRow .tagServing {
+  display: none;
+}
+
+.boardTwo .boardCode {
+  margin-right: 0;
+  padding: 0.5vmin 0.8vmin 0.1vmin;
+  border-radius: 0.6vmin;
+}
+
+.boardTwo .boardCodeCalling {
+  background: var(--warn);
+  color: var(--ground);
+}
+
 /* Tanpa kolom loket, rambu menunggu cukup setinggi isinya */
 .sideSolo .waiting {
   flex: none;

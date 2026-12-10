@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import { announce, isAudioAllowed, unlockAudio } from './announce.js'
 import { useFitText } from '../../shared/useFitText.js'
@@ -111,6 +111,70 @@ function PointSign({ point }) {
   )
 }
 
+// Papan loket: dipakai saat rambu per loket tidak muat, misalnya bengkel dengan banyak bay.
+function PointBoard({ points }) {
+  return (
+    <Sign className={styles.board}>
+      <h2 className={styles.waitingTitle}>Loket</h2>
+      <ul className={styles.boardList}>
+        {points.map((point) => {
+          const ticket = point.ticket
+          const calling = ticket?.status === 'called'
+          return (
+            <li key={point.id} className={styles.boardRow}>
+              <span className={styles.boardName}>{point.name}</span>
+              {ticket ? (
+                <>
+                  <span className={`${styles.boardCode} ${calling ? styles.boardCodeCalling : ''}`}>{ticket.code}</span>
+                  <span className={calling ? styles.tagCalling : styles.tagServing}>{calling ? 'Dipanggil' : 'Dilayani'}</span>
+                </>
+              ) : (
+                <span className={styles.boardIdle}>Belum ada</span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </Sign>
+  )
+}
+
+const MAX_FIT_LEVEL = 3
+
+function overflows(side) {
+  // Layar berdiri: kolom samping tidak boleh memakan lebih dari separuh layar, supaya nomor utama tetap besar.
+  if (window.innerHeight > window.innerWidth) return side.offsetHeight > window.innerHeight * 0.45
+  if (side.scrollHeight > side.clientHeight + 1) return true
+  return Array.prototype.some.call(side.children, (child) => child.scrollHeight > child.clientHeight + 1)
+}
+
+// Jumlah loket dan layanan berbeda di tiap usaha, jadi kolom samping dipadatkan bertahap sampai muat:
+// 0 rambu per loket, 1 papan loket, 2 papan dan daftar menunggu lebih rapat, 3 papan loket dua kolom.
+function useSideFit(layoutKey, startLevel) {
+  const sideRef = useRef(null)
+  const [fit, setFit] = useState({ key: '', level: 0 })
+  const [viewport, setViewport] = useState(() => `${window.innerWidth}x${window.innerHeight}`)
+  const [fontsReady, setFontsReady] = useState(false)
+  const key = `${layoutKey}|${viewport}|${fontsReady}`
+  const level = Math.max(startLevel, fit.key === key ? fit.level : 0)
+
+  useEffect(() => {
+    const onResize = () => setViewport(`${window.innerWidth}x${window.innerHeight}`)
+    window.addEventListener('resize', onResize)
+    if (document.fonts) document.fonts.ready.then(() => setFontsReady(true))
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // Diukur sebelum layar digambar, jadi tingkat yang tidak muat tidak pernah terlihat.
+  useLayoutEffect(() => {
+    const side = sideRef.current
+    if (!side || level >= MAX_FIT_LEVEL) return
+    if (overflows(side)) setFit({ key, level: level + 1 })
+  })
+
+  return { sideRef, level }
+}
+
 function WaitingSign({ services }) {
   return (
     <Sign className={styles.waiting}>
@@ -140,6 +204,10 @@ export default function TvPage() {
   const soundOnRef = useRef(false)
   const flashCountRef = useRef(0)
   const now = useClock()
+  const pointCount = display?.servicePoints.length ?? 0
+  // Mulai 5 loket langsung pakai papan: rambu per loket memanjang saat loket mulai melayani,
+  // dan layar TV tidak boleh berganti bentuk di tengah hari hanya karena loket mulai sibuk.
+  const { sideRef, level } = useSideFit(`${pointCount}-${display?.services.length ?? 0}`, pointCount > 4 ? 1 : 0)
 
   const load = useCallback(async () => {
     try {
@@ -247,6 +315,12 @@ export default function TvPage() {
   // Satu loket saja: rambu loket hanya mengulang rambu utama, jadi tidak ditampilkan.
   const showPoints = display.servicePoints.length > 1
   const compactPoints = display.servicePoints.length > 2
+  const sideClass = [
+    styles.side,
+    showPoints ? '' : styles.sideSolo,
+    level >= 2 ? styles.sideTight : '',
+    level >= 3 ? styles.boardTwo : '',
+  ].join(' ')
 
   return (
     <main className={`${styles.page} ${soundOn ? styles.hideCursor : ''}`}>
@@ -265,8 +339,9 @@ export default function TvPage() {
       <div className={styles.body}>
         <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} />
         {(showPoints || display.services.length > 0) && (
-          <div className={`${styles.side} ${showPoints ? '' : styles.sideSolo}`}>
-            {showPoints && (
+          <div className={sideClass} ref={sideRef}>
+            {showPoints && level >= 1 && <PointBoard points={display.servicePoints} />}
+            {showPoints && level === 0 && (
               <div className={`${styles.points} ${compactPoints ? styles.pointsCompact : ''}`}>
                 {display.servicePoints.map((point) => (
                   <PointSign key={point.id} point={point} />

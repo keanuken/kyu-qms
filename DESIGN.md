@@ -513,6 +513,13 @@ Kode terakhir dipanggil (Display) di bagian atas, lalu baris panah + nama loket 
 ### Rambu Loket
 Nama loket (Body Large, maksimal dua baris) di atas, lalu kode aktif (Title Code) dan label status; jika tidak ada tiket, "Belum ada" dalam `ink-soft`.
 
+### Papan Loket
+Kolom samping TV memadat sendiri sampai muat, diukur sebelum layar digambar, supaya rambu menunggu tidak pernah terpotong. Bentuknya tidak berganti hanya karena loket mulai sibuk: mulai 5 loket papan langsung dipakai.
+- **Tingkat 0** (sampai 4 loket): rambu per loket seperti di atas; 3–4 loket dua kolom.
+- **Tingkat 1, papan loket:** satu rambu berjudul "Loket" (gaya judul rambu menunggu) berisi satu baris per loket, dipisah garis `rule` seperti baris jarak: nama loket 3.2vmin (elipsis), kode 800 4.2vmin, label status selebar 13vmin supaya kode rata di semua baris. Loket kosong: "Belum ada" `ink-faint`.
+- **Tingkat 2:** baris papan dan daftar menunggu dirapatkan (nama 2.7–2.8vmin, kode 3.4vmin).
+- **Tingkat 3:** papan dua kolom dan kolom samping dilebarkan. Label status disembunyikan; kode yang dipanggil diberi latar `warn` berhuruf `ground`, jadi kuning tetap berarti dipanggil.
+
 ### Label Status (Chips)
 - **`DIPANGGIL`:** latar `warn`, huruf `ground`, Label Tag kapital, sudut 0.7vmin.
 - **`DILAYANI`:** tanpa latar, garis 0.25vmin `ink-soft`, huruf `ink-soft`.
