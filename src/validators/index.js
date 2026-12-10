@@ -2,7 +2,7 @@ const { z } = require('zod')
 const { SERVICE_POINT_TYPES } = require('../models/servicePoint')
 const { USER_ROLES } = require('../models/user')
 const { TICKET_SOURCES } = require('../models/ticket')
-const { EVENT_TYPES } = require('../models/ticketEvent')
+const { EVENT_TYPES } = require('../models/webhook')
 const { NUMBER_STYLES, TTS_ENGINES } = require('../models/setting')
 
 const isDigit = (char) => char >= '0' && char <= '9'

@@ -1,6 +1,11 @@
 const crypto = require('node:crypto')
 const { DataTypes, Model } = require('sequelize')
 const { sequelize } = require('../config/database')
+const { EVENT_TYPES: TICKET_EVENT_TYPES } = require('./ticketEvent')
+
+// queue.reset bukan perubahan satu tiket, jadi tidak dicatat di ticket_events,
+// tapi tetap perlu dikirim ke sistem lain (misalnya untuk menutup sesi shift).
+const EVENT_TYPES = [...TICKET_EVENT_TYPES, 'queue.reset']
 
 class Webhook extends Model {
   listensTo(eventType) {
@@ -26,3 +31,4 @@ Webhook.init(
 )
 
 module.exports = Webhook
+module.exports.EVENT_TYPES = EVENT_TYPES

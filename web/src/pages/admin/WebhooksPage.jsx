@@ -25,6 +25,7 @@ const EVENTS = [
   { value: 'ticket.done', label: 'Selesai' },
   { value: 'ticket.skipped', label: 'Dilewati' },
   { value: 'ticket.transferred', label: 'Dipindah layanan' },
+  { value: 'queue.reset', label: 'Antrean direset' },
 ]
 
 const ALL_EVENTS = '*'

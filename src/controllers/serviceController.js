@@ -1,7 +1,6 @@
 const { AppError } = require('../errors')
 const { Service, Ticket } = require('../models')
 const events = require('../services/events')
-const realtime = require('../services/realtime')
 
 async function list(req, res) {
   const showAll = req.user?.role === 'admin' && req.query.includeInactive === 'true'
@@ -27,10 +26,10 @@ async function update(req, res) {
 
 // Boleh oleh petugas juga: pergantian shift terjadi di loket, tidak selalu ada admin.
 async function resetQueue(req, res) {
-  const closed = await Ticket.resetQueue({ serviceId: Number(req.params.id), userId: req.user.id })
-  for (const ticket of closed) events.publish('ticket.skipped', ticket)
-  realtime.emit('queue.reset', { serviceId: Number(req.params.id) })
-  res.json({ data: { serviceId: Number(req.params.id), closed: closed.map((ticket) => ticket.code) } })
+  const result = await Ticket.resetQueue({ serviceId: Number(req.params.id), userId: req.user.id })
+  for (const ticket of result.closed) events.publish('ticket.skipped', ticket)
+  events.publishQueueReset(result)
+  res.json({ data: { serviceId: result.service.id, closed: result.closed.map((ticket) => ticket.code) } })
 }
 
 module.exports = { list, create, update, resetQueue }

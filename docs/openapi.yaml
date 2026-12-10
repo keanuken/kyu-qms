@@ -25,7 +25,11 @@ tags:
   - name: Display
     description: Data untuk layar TV
   - name: Webhooks
-    description: Kirim event ke sistem lain (khusus admin)
+    description: |
+      Kirim event ke sistem lain (khusus admin). Kyu mengirim `POST` ke URL webhook dengan body
+      `WebhookDelivery`, header `X-Kyu-Event`, `X-Kyu-Delivery`, dan `X-Kyu-Signature`
+      (`sha256=` + HMAC SHA-256 raw body dengan `secret`). Isi `data` per event: `ticket.*` memakai
+      `TicketEventData`, `queue.reset` memakai `QueueResetData`. Panduan lengkap di `docs/webhook.md`.
   - name: Settings
   - name: TTS
     description: Suara panggilan dari klip rekaman atau Piper di server
@@ -154,8 +158,8 @@ components:
         publicId: { type: string, format: uuid, description: Untuk halaman lacak pelanggan }
         serviceId: { type: integer }
         queueDate: { type: string, format: date }
-        number: { type: integer, nullable: true, description: Null untuk tiket hasil transfer }
-        code: { type: string, example: A-012 }
+        number: { type: integer, nullable: true, description: 'Urutan dalam satu hari, unik per layanan dan terus naik walau antrian direset. Null untuk tiket hasil transfer.' }
+        code: { type: string, example: A-012, description: 'Kode yang dipanggil. Bisa terulang di hari yang sama setelah reset antrian, jadi pakai id atau publicId sebagai kunci.' }
         status: { type: string, enum: [waiting, called, serving, done, skipped, transferred] }
         source: { type: string, enum: [staff, card, qr, kiosk, api] }
         customerName: { type: string, nullable: true }
@@ -203,6 +207,53 @@ components:
         lastError: { type: string, nullable: true }
         lastDeliveredAt: { type: string, format: date-time, nullable: true }
 
+    WebhookDelivery:
+      type: object
+      description: Body request yang dikirim Kyu ke URL webhook.
+      properties:
+        id: { type: string, format: uuid, description: Sama dengan header X-Kyu-Delivery; tetap sama di setiap retry }
+        event:
+          type: string
+          enum: [ticket.created, ticket.called, ticket.recalled, ticket.serving, ticket.done, ticket.skipped, ticket.transferred, queue.reset, webhook.test]
+        createdAt: { type: string, format: date-time }
+        data:
+          oneOf:
+            - { $ref: '#/components/schemas/TicketEventData' }
+            - { $ref: '#/components/schemas/QueueResetData' }
+
+    TicketEventData:
+      type: object
+      description: data untuk semua event ticket.*. Berisi data pribadi pelanggan.
+      properties:
+        ticket: { $ref: '#/components/schemas/Ticket' }
+
+    QueueResetData:
+      type: object
+      description: |
+        data untuk queue.reset. Dikirim sekali per layanan setelah reset antrian, sesudah event
+        ticket.skipped untuk tiap tiket yang ditutup.
+      properties:
+        service:
+          type: object
+          properties:
+            id: { type: integer, example: 3 }
+            prefix: { type: string, example: SP }
+            name: { type: string, example: Poli Saraf }
+        queueDate: { type: string, format: date, example: '2026-12-10' }
+        afterNumber: { type: integer, example: 14, description: Nilai number terakhir sebelum reset. Tiket berikutnya memakai number afterNumber + 1 dengan kode 001. }
+        nextCode: { type: string, example: SP-001, description: Kode tiket pertama di antrian baru }
+        closedTickets:
+          type: array
+          description: Tiket menunggu yang ditutup menjadi skipped
+          items:
+            type: object
+            properties:
+              id: { type: integer, example: 120 }
+              publicId: { type: string, format: uuid }
+              code: { type: string, example: SP-013 }
+        userId: { type: integer, description: Petugas atau admin yang mereset }
+        resetAt: { type: string, format: date-time }
+
     WebhookInput:
       type: object
       required: [url]
@@ -213,7 +264,7 @@ components:
           default: ['*']
           items:
             type: string
-            enum: ['*', ticket.created, ticket.called, ticket.recalled, ticket.serving, ticket.done, ticket.skipped, ticket.transferred]
+            enum: ['*', ticket.created, ticket.called, ticket.recalled, ticket.serving, ticket.done, ticket.skipped, ticket.transferred, queue.reset]
         isActive: { type: boolean, default: true }
 
     Settings:
@@ -424,7 +475,8 @@ paths:
       description: |
         Mulai antrian baru di tengah hari, misalnya ganti shift. Kode tiket berikutnya mulai lagi dari 001,
         tiket yang masih menunggu ditutup menjadi skipped (event ticket.skipped per tiket), dan riwayat
-        sebelum reset tidak ditampilkan lagi di layar. Realtime: queue.reset { serviceId }.
+        sebelum reset tidak ditampilkan lagi di layar. Realtime dan webhook: queue.reset dengan payload
+        QueueResetData.
       security: [{ bearerAuth: [] }]
       parameters: [{ $ref: '#/components/parameters/Id' }]
       responses:

@@ -126,7 +126,7 @@ Mulai antrian baru untuk layanan ini di tengah hari, misalnya saat ganti shift. 
 - Riwayat sebelum reset tidak ditampilkan lagi di `GET /display` (`recentCalls`, `recentDone`) dan di `GET /tickets?session=current`.
 - Kuota harian (`dailyQuota`) tetap dihitung per hari, bukan per antrian.
 
-Response: `{ "data": { "serviceId": 3, "closed": ["SP-005", "SP-006"] } }`. Realtime: `queue.reset` dengan payload `{ serviceId }`.
+Response: `{ "data": { "serviceId": 3, "closed": ["SP-005", "SP-006"] } }`. Setelah itu dikirim event `queue.reset` (realtime dan webhook) dengan payload `{ service, queueDate, afterNumber, nextCode, closedTickets, userId, resetAt }`, lihat [webhook.md](webhook.md#queuereset).
 
 ---
 
@@ -308,7 +308,7 @@ socket.on('ticket.called', ({ ticket }) => {
 
 Isi `ticket` di realtime: `id`, `publicId`, `code`, `status`, `serviceId`, `serviceName`, `servicePointId`, `servicePointName`, `recallCount`.
 
-Selain event tiket, ada `settings.updated` dengan payload `{ settings }` (isi sama dengan `GET /settings`) setiap kali admin menyimpan pengaturan. Layar TV, kiosk, dan halaman lacak memakainya supaya sumber suara, kalimat panggilan, nama, dan logo usaha langsung berlaku tanpa memuat ulang layar. Event ini tidak dikirim ke webhook. Setelah reset antrian ada `queue.reset` dengan payload `{ serviceId }`; tiket yang ditutup tetap dikirim satu per satu sebagai `ticket.skipped`.
+Selain event tiket, ada `settings.updated` dengan payload `{ settings }` (isi sama dengan `GET /settings`) setiap kali admin menyimpan pengaturan. Layar TV, kiosk, dan halaman lacak memakainya supaya sumber suara, kalimat panggilan, nama, dan logo usaha langsung berlaku tanpa memuat ulang layar. Event ini tidak dikirim ke webhook. Setelah reset antrian ada `queue.reset` (payload sama dengan webhook, lihat [webhook.md](webhook.md#queuereset)); tiket yang ditutup tetap dikirim satu per satu sebagai `ticket.skipped`.
 
 ---
 

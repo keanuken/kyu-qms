@@ -1,6 +1,6 @@
 # Webhook
 
-Webhook dipakai untuk memberi tahu sistem lain (POS, SIMRS, bot WhatsApp, Google Sheets lewat Apps Script, dsb.) setiap kali ada perubahan tiket di Kyu.
+Webhook dipakai untuk memberi tahu sistem lain (POS, SIMRS, bot WhatsApp, Google Sheets lewat Apps Script, dsb.) setiap kali ada perubahan tiket atau antrian direset di Kyu.
 
 ## Mendaftarkan webhook
 
@@ -26,6 +26,7 @@ Simpan nilai `secret` dari response. Secret ini dipakai untuk memastikan request
 | `ticket.done` | Pelayanan selesai |
 | `ticket.skipped` | Pelanggan tidak datang, tiket dilewati. Juga dikirim untuk tiap tiket menunggu yang ditutup saat antrian layanan direset |
 | `ticket.transferred` | Tiket dipindah ke layanan lain (tiket lama) |
+| `queue.reset` | Antrian satu layanan direset oleh petugas atau admin (misalnya ganti shift), kode berikutnya mulai lagi dari 001. Payload berbeda, lihat [di bawah](#queuereset) |
 | `webhook.test` | Hanya dari `POST /webhooks/:id/test` |
 
 ## Request yang dikirim Kyu
@@ -75,7 +76,39 @@ Body:
 }
 ```
 
-Berbeda dengan event realtime (Socket.IO), payload webhook **berisi data pribadi** (nama dan nomor HP). Pastikan URL webhook memakai HTTPS di produksi.
+Body di atas berlaku untuk semua event `ticket.*`: `data.ticket` berisi tiket lengkap.
+
+Berbeda dengan event realtime (Socket.IO), payload webhook `ticket.*` **berisi data pribadi** (nama dan nomor HP). Pastikan URL webhook memakai HTTPS di produksi.
+
+### `queue.reset`
+
+Dikirim sekali setelah antrian sebuah layanan direset (`POST /services/:id/reset-queue`). Sebelum event ini, setiap tiket yang masih menunggu sudah dikirim sebagai `ticket.skipped`, jadi penerima yang hanya peduli tiket tidak perlu mendengarkan `queue.reset`.
+
+```json
+{
+  "id": "8d0e5b7a-3f2c-4d8e-a1b9-6c4f2e7d9a10",
+  "event": "queue.reset",
+  "createdAt": "2026-12-10T04:00:02.000Z",
+  "data": {
+    "service": { "id": 3, "prefix": "SP", "name": "Poli Saraf" },
+    "queueDate": "2026-12-10",
+    "afterNumber": 14,
+    "nextCode": "SP-001",
+    "closedTickets": [
+      { "id": 120, "publicId": "4c7c9a3e-...", "code": "SP-013" },
+      { "id": 121, "publicId": "9e1b2f0d-...", "code": "SP-014" }
+    ],
+    "userId": 3,
+    "resetAt": "2026-12-10T04:00:01.000Z"
+  }
+}
+```
+
+- `afterNumber`: nilai `number` terakhir sebelum reset. Tiket berikutnya memakai `number` = `afterNumber + 1` dengan kode `nextCode`.
+- `closedTickets`: tiket `waiting` yang ditutup menjadi `skipped`. Kosong kalau tidak ada yang menunggu.
+- `userId`: petugas atau admin yang mereset.
+
+**Kode bisa terulang dalam satu hari.** Setelah reset, `SP-001` dipakai lagi untuk pelanggan yang berbeda. Simpan dan cocokkan tiket memakai `data.ticket.id` atau `publicId`, jangan memakai `code`.
 
 ## Verifikasi signature
 
@@ -156,7 +189,8 @@ def kyu_webhook():
         abort(401)
 
     payload = request.get_json()
-    print(payload["event"], payload["data"]["ticket"]["code"])
+    if payload["event"].startswith("ticket."):
+        print(payload["event"], payload["data"]["ticket"]["code"])
     return "", 200
 ```
 
@@ -171,6 +205,7 @@ def kyu_webhook():
 
 - **Balas secepatnya** dengan `200`. Kalau prosesnya berat, simpan dulu payload-nya lalu proses di belakang (queue/job).
 - **Idempoten.** Karena ada retry, event yang sama bisa diterima lebih dari sekali. Pakai `X-Kyu-Delivery` (sama dengan `id` di body) untuk mengabaikan duplikat.
+- **Pakai `id`/`publicId` tiket sebagai kunci**, bukan `code`, karena kode bisa dipakai lagi setelah reset antrian.
 - **Jangan andalkan urutan.** Event bisa datang tidak berurutan kalau ada retry. Gunakan `data.ticket.status` dan `updatedAt` sebagai kondisi terbaru.
 - **Uji dulu** dengan `POST /webhooks/:id/test` sebelum dipakai di produksi.
 
@@ -178,4 +213,5 @@ def kyu_webhook():
 
 - **Kirim WhatsApp saat giliran hampir tiba:** dengarkan `ticket.called`, cari tiket `waiting` di urutan ke-3 lewat `GET /tickets?status=waiting&serviceId=...`, lalu kirim pesan ke `customerPhone`.
 - **Sinkron ke POS:** dengarkan `ticket.done` untuk membuka transaksi kasir otomatis atas nama pelanggan tersebut.
+- **Rekap per shift:** dengarkan `queue.reset` untuk menutup rekap shift lama (jumlah dilayani, jumlah `closedTickets` yang tidak datang) dan membuka rekap shift baru.
 - **Laporan di Google Sheets:** arahkan webhook ke Google Apps Script `doPost`, lalu tulis setiap `ticket.done` sebagai baris baru.

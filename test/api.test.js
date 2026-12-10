@@ -370,9 +370,36 @@ test('reset antrian: kode mulai lagi dari 001, sisa antrian lama ditutup', async
   await asOperator(request(app).post(`/api/v1/tickets/${called.body.data.id}/skip`))
 
   assert.equal((await request(app).post(`/api/v1/services/${registrationId}/reset-queue`)).status, 401)
-  const reset = await resetQueue()
-  assert.equal(reset.status, 200)
-  assert.ok(reset.body.data.closed.includes(old.code))
+
+  let resolveReceived
+  const received = new Promise((resolve) => (resolveReceived = resolve))
+  const server = http.createServer((req, res) => {
+    let body = ''
+    req.on('data', (chunk) => (body += chunk))
+    req.on('end', () => {
+      res.end('ok')
+      resolveReceived({ headers: req.headers, body: JSON.parse(body) })
+    })
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const url = `http://127.0.0.1:${server.address().port}/hook`
+  const hook = await asAdmin(request(app).post('/api/v1/webhooks')).send({ url, events: ['queue.reset'] })
+  assert.equal(hook.status, 201)
+
+  try {
+    const reset = await resetQueue()
+    assert.equal(reset.status, 200)
+    assert.ok(reset.body.data.closed.includes(old.code))
+
+    const { headers, body } = await received
+    assert.equal(headers['x-kyu-event'], 'queue.reset')
+    assert.equal(body.data.service.id, registrationId)
+    assert.equal(body.data.nextCode, 'A-001')
+    assert.ok(body.data.closedTickets.some((ticket) => ticket.id === old.id && ticket.code === old.code))
+  } finally {
+    server.close()
+    await asAdmin(request(app).delete(`/api/v1/webhooks/${hook.body.data.id}`))
+  }
 
   const fresh = (await take()).body.data
   assert.equal(fresh.code, 'A-001')

@@ -21,9 +21,28 @@ function publicView(ticket) {
 // Webhook tidak ditunggu supaya response API tetap cepat.
 function publish(eventType, ticket) {
   realtime.emit(eventType, { ticket: publicView(ticket) })
-  webhook.dispatch(eventType, { ticket: ticket.toJSON() }).catch((error) => {
+  sendWebhook(eventType, { ticket: ticket.toJSON() })
+}
+
+// Reset antrean tidak membawa data pribadi, jadi layar dan webhook menerima payload yang sama.
+function publishQueueReset({ service, reset, closed }) {
+  const data = {
+    service: { id: service.id, prefix: service.prefix, name: service.name },
+    queueDate: reset.queueDate,
+    afterNumber: reset.afterNumber,
+    nextCode: `${service.prefix}-001`,
+    closedTickets: closed.map((ticket) => ({ id: ticket.id, publicId: ticket.publicId, code: ticket.code })),
+    userId: reset.userId,
+    resetAt: reset.createdAt,
+  }
+  realtime.emit('queue.reset', data)
+  sendWebhook('queue.reset', data)
+}
+
+function sendWebhook(eventType, data) {
+  webhook.dispatch(eventType, data).catch((error) => {
     console.error(`Gagal mengirim webhook ${eventType}:`, error.message)
   })
 }
 
-module.exports = { publish }
+module.exports = { publish, publishQueueReset }

@@ -120,7 +120,7 @@ class Ticket extends Model {
   // ditutup sebagai dilewati, dan nomor berikutnya kembali dari 001. Ditolak selama masih ada
   // nomor layanan ini di loket, supaya tidak ada dua kode sama yang aktif bersamaan.
   static async resetQueue({ serviceId, userId }) {
-    const closedIds = await writeTransaction(async (transaction) => {
+    const { service, reset, closedIds } = await writeTransaction(async (transaction) => {
       const service = await Service.findByPk(serviceId, { transaction })
       if (!service) throw new AppError(404, 'Layanan tidak ditemukan', 'SERVICE_NOT_FOUND')
 
@@ -143,7 +143,7 @@ class Ticket extends Model {
       }
 
       const sequence = await QueueSequence.findOne({ where: { serviceId, queueDate }, transaction })
-      await QueueReset.create(
+      const reset = await QueueReset.create(
         {
           serviceId,
           queueDate,
@@ -153,10 +153,11 @@ class Ticket extends Model {
         },
         { transaction },
       )
-      return waiting.map((ticket) => ticket.id)
+      return { service, reset, closedIds: waiting.map((ticket) => ticket.id) }
     })
 
-    return Ticket.findAll({ where: { id: closedIds }, include: ['service', 'servicePoint'] })
+    const closed = await Ticket.findAll({ where: { id: closedIds }, include: ['service', 'servicePoint'] })
+    return { service, reset, closed }
   }
 
   static async board() {
