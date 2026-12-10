@@ -48,43 +48,61 @@ function Sign({ className, calling, children }) {
   )
 }
 
+function PreviousCalls({ items }) {
+  if (items.length === 0) return null
+  return (
+    <div className={styles.previous}>
+      <span className={styles.previousLabel}>Sebelumnya</span>
+      {items.map((item) => (
+        <span key={`${item.code}-${item.calledAt}`} className={styles.previousItem}>
+          <span className={styles.previousCode}>{item.code}</span>
+          <Arrow className={styles.previousArrow} />
+          {item.servicePoint}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function HeroSign({ call, calling, flashId, previous, waiting }) {
-  // Tanpa panggilan aktif rambu tetap berbentuk sama, hanya kodenya "–", supaya layar tidak berganti bentuk.
-  const code = useFitText(call?.code ?? '–', codeMax)
-  const destination = useFitText(call ? (call.servicePointName ?? 'Loket') : 'Belum ada panggilan', pointMax, pointMin)
+  const code = useFitText(call?.code ?? '', codeMax)
+  const destination = useFitText(call?.servicePointName ?? '', pointMax, pointMin)
+
+  if (!call) {
+    return (
+      <Sign className={styles.hero}>
+        <div className={styles.heroIdle}>
+          <span className={styles.heroDash} />
+          <p className={styles.heroIdleTitle}>Belum ada panggilan</p>
+          <p className={styles.heroIdleNote}>
+            {waiting > 0 ? 'Mohon tunggu, nomor Anda akan dipanggil.' : 'Silakan ambil nomor antrian.'}
+          </p>
+        </div>
+        <PreviousCalls items={previous} />
+      </Sign>
+    )
+  }
 
   // Dua nama animasi yang sama isinya dipakai bergantian supaya kedipan mulai ulang di setiap panggilan.
   const flashClass = flashId ? (flashId % 2 ? styles.flashOdd : styles.flashEven) : ''
-  const idleNote = waiting > 0 ? 'Mohon tunggu, nomor Anda akan dipanggil.' : 'Silakan ambil nomor antrian.'
 
   return (
-    <Sign className={`${styles.hero} ${call ? flashClass : ''}`} calling={Boolean(call) && calling}>
+    <Sign className={`${styles.hero} ${flashClass}`} calling={calling}>
       <div className={styles.heroCodeBox} ref={code.boxRef}>
-        <span className={`${styles.heroCode} ${call ? '' : styles.heroIdle}`} ref={code.textRef}>
-          {call ? call.code : '–'}
+        <span className={styles.heroCode} ref={code.textRef}>
+          {call.code}
         </span>
       </div>
       <div className={styles.heroDirection}>
-        {call && <Arrow className={styles.heroArrow} />}
+        <Arrow className={styles.heroArrow} />
         <div className={styles.heroPointBox} ref={destination.boxRef}>
-          <span className={`${styles.heroPoint} ${call ? '' : styles.heroIdle}`} ref={destination.textRef}>
-            {call ? (call.servicePointName ?? 'Loket') : 'Belum ada panggilan'}
+          <span className={styles.heroPoint} ref={destination.textRef}>
+            {call.servicePointName ?? 'Loket'}
           </span>
         </div>
       </div>
-      {call ? call.serviceName && <p className={styles.heroService}>{call.serviceName}</p> : <p className={styles.heroService}>{idleNote}</p>}
-      {previous.length > 0 && (
-        <div className={styles.previous}>
-          <span className={styles.previousLabel}>Sebelumnya</span>
-          {previous.map((item) => (
-            <span key={`${item.code}-${item.calledAt}`} className={styles.previousItem}>
-              <span className={styles.previousCode}>{item.code}</span>
-              <Arrow className={styles.previousArrow} />
-              {item.servicePoint}
-            </span>
-          ))}
-        </div>
-      )}
+      {call.serviceName && <p className={styles.heroService}>{call.serviceName}</p>}
+      <PreviousCalls items={previous} />
     </Sign>
   )
 }

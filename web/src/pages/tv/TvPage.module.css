@@ -298,9 +298,36 @@
   margin: 0 1vmin;
 }
 
-/* Tidak ada tiket di loket: bentuk rambu tetap, isi diredupkan seperti "Belum ada" di rambu loket. */
+/* Tidak ada tiket di loket: garis "–" dan keterangan di tengah rambu, nomor terakhir tetap di "Sebelumnya". */
 .heroIdle {
-  color: var(--ink-faint);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Digambar sebagai batang, bukan glyph "–", supaya tebal dan posisinya pas di tengah di semua font TV. */
+.heroDash {
+  display: block;
+  width: 18vmin;
+  height: 3vmin;
+  border-radius: 0.5vmin;
+  background: var(--ink);
+}
+
+.heroIdleTitle {
+  margin: 6vmin 0 0;
+  font-size: 7.5vmin;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.heroIdleNote {
+  margin: 1.6vmin 0 0;
+  color: var(--ink-soft);
+  font-size: 3.8vmin;
 }
 
 /* Rambu per loket */
