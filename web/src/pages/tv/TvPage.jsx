@@ -269,6 +269,7 @@ export default function TvPage() {
           template: setting.ttsTemplate,
           lang: setting.ttsVoice,
           engine: setting.ttsEngine,
+          numberStyle: setting.ttsNumberStyle,
         })
       }
     })

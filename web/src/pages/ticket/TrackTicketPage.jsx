@@ -79,6 +79,7 @@ export default function TrackTicketPage() {
         template: setting.ttsTemplate,
         lang: setting.ttsVoice,
         engine: setting.ttsEngine,
+        numberStyle: setting.ttsNumberStyle,
       })
     }
   }, [ticket])

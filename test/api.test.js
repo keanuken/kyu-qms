@@ -233,7 +233,8 @@ test('suara panggilan dibuat Piper sekali lalu diambil dari cache', async () => 
     assert.equal(res.status, 200)
     assert.equal(res.headers['content-type'], 'audio/wav')
   }
-  assert.equal(fs.readFileSync(piperLog, 'utf8'), 'Nomor antrian A 12, silakan ke Loket 1\n')
+  // Bawaan dibaca per angka, sama seperti tulisan di layar: SB-001 tidak terdengar seperti loket "SB 1".
+  assert.equal(fs.readFileSync(piperLog, 'utf8'), 'Nomor antrian A nol satu dua, silakan ke Loket 1\n')
 
   const unknownPoint = await request(app).get('/api/v1/tts/announcement').query({ code: 'A-012', servicePoint: 'Ruang Rahasia' })
   assert.equal(unknownPoint.status, 404)
@@ -245,6 +246,13 @@ test('suara panggilan dibuat Piper sekali lalu diambil dari cache', async () => 
   assert.equal(preview.status, 200)
   const previewAnonymous = await request(app).post('/api/v1/tts/preview').send(sample)
   assert.equal(previewAnonymous.status, 401)
+
+  const beforeNumber = fs.readFileSync(piperLog, 'utf8')
+  const asNumber = await asAdmin(request(app).post('/api/v1/tts/preview')).send({ ...sample, numberStyle: 'number' })
+  assert.equal(asNumber.status, 200)
+  assert.equal(fs.readFileSync(piperLog, 'utf8').slice(beforeNumber.length), 'Tes A satu ke Loket 1\n')
+  const badStyle = await asAdmin(request(app).post('/api/v1/tts/preview')).send({ ...sample, numberStyle: 'romawi' })
+  assert.equal(badStyle.status, 400)
 })
 
 // WAV PCM 16-bit mono berisi nada, dengan sunyi di kedua ujung untuk menguji pemotongan.
@@ -273,14 +281,14 @@ test('suara panggilan disambung dari klip rekaman, Piper hanya cadangan', async 
   const before = await asAdmin(request(app).get('/api/v1/tts/clips'))
   assert.equal(before.status, 200)
   const names = before.body.data.map((clip) => clip.name)
-  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'b', 'dua', 'belas', 'loket-1']) assert.ok(names.includes(name), name)
+  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'b', 'nol', 'dua', 'sembilan', 'loket-1']) assert.ok(names.includes(name), name)
   assert.ok(before.body.data.every((clip) => !clip.ready))
 
   const upload = (name, body) =>
     asAdmin(request(app).put(`/api/v1/tts/clips/${name}`)).set('Content-Type', 'audio/wav').send(body)
   assert.equal((await upload('bukan-wav', Buffer.from('halo'))).status, 400)
   assert.equal((await upload('Nama Salah', toneWav(100))).status, 400)
-  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'dua', 'belas', 'loket', 'satu']) {
+  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'nol', 'dua', 'loket', 'satu']) {
     assert.equal((await upload(name, toneWav(300))).status, 204, name)
   }
 
@@ -300,9 +308,9 @@ test('suara panggilan disambung dari klip rekaman, Piper hanya cadangan', async 
       response.on('end', () => done(null, Buffer.concat(chunks)))
     })
   assert.equal(res.status, 200)
-  // 7 klip x 300 ms (sunyi 200 ms di tiap ujung dipotong) ditambah jeda: jauh di bawah 7 x 700 ms.
+  // 8 klip x 300 ms (sunyi 200 ms di tiap ujung dipotong) ditambah jeda: jauh di bawah 8 x 700 ms.
   const seconds = (res.body.length - 44) / 2 / 16000
-  assert.ok(seconds > 2.1 && seconds < 3.5, `durasi ${seconds}`)
+  assert.ok(seconds > 2.4 && seconds < 4.5, `durasi ${seconds}`)
   assert.equal(fs.readFileSync(piperLog, 'utf8'), piperCalls, 'Piper tidak dipanggil')
 
   const missing = await asAdmin(request(app).post('/api/v1/tts/preview')).send({

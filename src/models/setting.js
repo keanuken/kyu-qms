@@ -10,8 +10,13 @@ const DEFAULT_SETTINGS = {
   ttsPiperVoice: null,
   ttsVoice: 'id-ID',
   ttsTemplate: 'Nomor antrian {code}, silakan ke {servicePoint}',
+  ttsNumberStyle: 'digits',
   printerWidth: 58,
 }
+
+// digits: "SB-001" dibaca "S B nol nol satu", sama persis dengan yang tertulis di layar, dan tidak
+// tertukar dengan nama loket seperti "SB-1". number: dibaca sebagai bilangan, "S B satu".
+const NUMBER_STYLES = ['digits', 'number']
 
 const DIGIT_WORDS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan']
 
@@ -84,14 +89,25 @@ class Setting extends Model {
     return { ...DEFAULT_SETTINGS, ...stored }
   }
 
-  // "A-012" dibaca "A 12" supaya TTS mengucapkan "A dua belas", bukan "A strip nol satu dua".
-  static spokenCode(code) {
-    const [prefix, number] = code.split('-')
-    return `${prefix.split('').join(' ')} ${Number(number)}`
+  // Kata untuk bagian angka kode tiket. Huruf prefix dieja terpisah, tanda strip tidak dibaca.
+  static numberClips(number, numberStyle = 'digits') {
+    if (numberStyle === 'number') return numberWords(Number(number))
+    return [...number].map((digit) => DIGIT_WORDS[Number(digit)])
   }
 
-  static announcementText(template, code, servicePointName) {
-    return template.split('{code}').join(Setting.spokenCode(code)).split('{servicePoint}').join(servicePointName ?? '').trim()
+  // Untuk Piper: angka ditulis sebagai kata supaya cara bacanya pasti, tidak bergantung model suara.
+  static spokenCode(code, numberStyle = 'digits') {
+    const [prefix, number] = code.split('-')
+    return [...prefix.split(''), ...Setting.numberClips(number, numberStyle)].join(' ')
+  }
+
+  static announcementText(template, code, servicePointName, numberStyle) {
+    return template
+      .split('{code}')
+      .join(Setting.spokenCode(code, numberStyle))
+      .split('{servicePoint}')
+      .join(servicePointName ?? '')
+      .trim()
   }
 
   // Template dipecah menjadi teks tetap dan tempat {code} / {servicePoint}.
@@ -115,12 +131,12 @@ class Setting extends Model {
   // Kalimat panggilan sebagai daftar frasa untuk disambung dari klip rekaman. Setiap frasa punya
   // beberapa pilihan susunan klip: satu klip utuh ("loket-1") atau kata per kata ("loket", "satu").
   // pauseAfter memberi jeda seperti penyiar: lebih panjang di tempat koma.
-  static announcementPhrases(template, code, servicePointName) {
+  static announcementPhrases(template, code, servicePointName, numberStyle) {
     const [prefix, number] = code.split('-')
     const phrases = []
     for (const part of Setting.templateParts(template)) {
       if (part.type === 'code') {
-        const clips = [...[...prefix].map((letter) => letter.toLowerCase()), ...numberWords(Number(number))]
+        const clips = [...[...prefix].map((letter) => letter.toLowerCase()), ...Setting.numberClips(number, numberStyle)]
         phrases.push({ alternatives: [clips], pauseAfter: 150 })
       } else if (part.type === 'servicePoint') {
         phrases.push({ alternatives: phraseFor(servicePointName ?? ''), pauseAfter: 150 })
@@ -136,7 +152,7 @@ class Setting extends Model {
   }
 
   // Daftar klip yang perlu direkam untuk template ini, huruf prefix layanan, angka, dan nama loket.
-  static requiredClips({ template, prefixes, servicePointNames }) {
+  static requiredClips({ template, prefixes, servicePointNames, numberStyle = 'digits' }) {
     const label = (text) => {
       let trimmed = text.trim()
       if (trimmed.startsWith(',')) trimmed = trimmed.slice(1).trim()
@@ -150,7 +166,7 @@ class Setting extends Model {
     return [
       ...sentence,
       ...letters.map((letter) => ({ group: 'letter', name: letter, label: letter.toUpperCase(), alternatives: [[letter]] })),
-      ...NUMBER_WORDS.map((word) => ({ group: 'number', name: word, label: word, alternatives: [[word]] })),
+      ...(numberStyle === 'number' ? NUMBER_WORDS : DIGIT_WORDS).map((word) => ({ group: 'number', name: word, label: word, alternatives: [[word]] })),
       ...servicePointNames.map((name) => ({ group: 'servicePoint', name: clipName(name), label: name, alternatives: phraseFor(name) })),
     ]
   }
@@ -176,6 +192,7 @@ Setting.init(
 
 module.exports = Setting
 module.exports.TTS_ENGINES = TTS_ENGINES
+module.exports.NUMBER_STYLES = NUMBER_STYLES
 module.exports.NUMBER_WORDS = NUMBER_WORDS
 module.exports.clipName = clipName
 module.exports.wordClips = wordClips

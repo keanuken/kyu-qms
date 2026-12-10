@@ -33,6 +33,19 @@ export default function SettingsPage({ settings }) {
   )
 }
 
+const NUMBER_STYLES = [
+  { value: 'digits', label: 'Per angka' },
+  { value: 'number', label: 'Sebagai bilangan' },
+]
+
+function numberStyleHint(style, code) {
+  const prefix = code.split('-')[0].split('').join(' ')
+  if (style === 'number') {
+    return `${code} dibaca “${prefix} dua belas”. Hindari nama loket yang mirip kode, misalnya SB-1, karena nomor SB-001 akan terdengar sama dengan loketnya.`
+  }
+  return `${code} dibaca “${prefix} nol satu dua”, sama persis dengan yang tertulis di layar.`
+}
+
 function SettingsForm({ settings }) {
   const [form, setForm] = useState(() => ({ ...settings.data, logoUrl: settings.data.logoUrl ?? '' }))
   const [status, setStatus] = useState({ saving: false, error: null, savedAt: null })
@@ -74,6 +87,7 @@ function SettingsForm({ settings }) {
           ttsPiperVoice: form.ttsPiperVoice || null,
           ttsVoice: form.ttsVoice,
           ttsTemplate: form.ttsTemplate,
+          ttsNumberStyle: form.ttsNumberStyle,
           printerWidth: Number(form.printerWidth),
         },
       })
@@ -97,13 +111,21 @@ function SettingsForm({ settings }) {
           code: sampleCall.code,
           servicePoint: sampleCall.servicePointName,
           voice: form.ttsPiperVoice || null,
+          numberStyle: form.ttsNumberStyle,
         },
         raw: true,
       })
       audio.catch((error) => setPreviewError(`${error.message} Contoh ini memakai suara browser.`))
       fetchAudio = () => audio
     }
-    announce({ ...sampleCall, template: form.ttsTemplate, lang: form.ttsVoice, engine: form.ttsEngine, fetchAudio })
+    announce({
+      ...sampleCall,
+      template: form.ttsTemplate,
+      lang: form.ttsVoice,
+      engine: form.ttsEngine,
+      numberStyle: form.ttsNumberStyle,
+      fetchAudio,
+    })
   }
 
   const savedTime =
@@ -156,6 +178,21 @@ function SettingsForm({ settings }) {
             required
           />
           <Stack gap={6}>
+            <Text size="sm" fw={600} id="tts-number-label">
+              Cara membaca nomor
+            </Text>
+            <SegmentedControl
+              data={NUMBER_STYLES}
+              value={form.ttsNumberStyle}
+              onChange={update('ttsNumberStyle')}
+              aria-labelledby="tts-number-label"
+              className={classes.alignStart}
+            />
+            <Text size="sm" c="dimmed">
+              {numberStyleHint(form.ttsNumberStyle, sampleCall.code)}
+            </Text>
+          </Stack>
+          <Stack gap={6}>
             <Text size="sm" fw={600} id="tts-engine-label">
               Sumber suara
             </Text>
@@ -206,7 +243,9 @@ function SettingsForm({ settings }) {
               {previewError}
             </Text>
           )}
-          {form.ttsEngine === 'clips' && <VoiceClips template={settings.data.ttsTemplate} />}
+          {form.ttsEngine === 'clips' && (
+            <VoiceClips template={settings.data.ttsTemplate} numberStyle={settings.data.ttsNumberStyle} />
+          )}
         </Stack>
       </Paper>
 

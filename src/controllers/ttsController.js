@@ -1,7 +1,7 @@
 const path = require('node:path')
 const { AppError } = require('../errors')
 const { Service, ServicePoint, Setting } = require('../models')
-const { clipName } = require('../models/setting')
+const { NUMBER_STYLES, clipName } = require('../models/setting')
 const tts = require('../services/tts')
 const voiceClips = require('../services/voiceClips')
 const validators = require('../validators')
@@ -28,13 +28,13 @@ async function piperFile(text, voice) {
 
 // Urutan: rekaman (kalau dipilih dan lengkap), lalu Piper. Kalau keduanya tidak bisa,
 // balas 503 dan layar memakai suara browser.
-async function speak(res, { engine, template, code, servicePointName, voice }) {
+async function speak(res, { engine, template, code, servicePointName, voice, numberStyle }) {
   if (engine === 'browser') throw new AppError(503, 'Sumber suara diatur ke suara browser.', UNAVAILABLE)
   if (engine === 'clips') {
-    const result = await voiceClips.compose(Setting.announcementPhrases(template, code, servicePointName))
+    const result = await voiceClips.compose(Setting.announcementPhrases(template, code, servicePointName, numberStyle))
     if (result.audio) return sendAudio(res, result.audio)
   }
-  const file = await piperFile(Setting.announcementText(template, code, servicePointName), voice)
+  const file = await piperFile(Setting.announcementText(template, code, servicePointName, numberStyle), voice)
   res.set('Cache-Control', 'no-cache')
   res.type('audio/wav').sendFile(file)
 }
@@ -51,21 +51,22 @@ async function announcement(req, res) {
     code,
     servicePointName: point.name,
     voice: settings.ttsPiperVoice,
+    numberStyle: settings.ttsNumberStyle,
   })
 }
 
 // Coba suara dari halaman Pengaturan dengan isian yang belum disimpan. Untuk rekaman,
 // klip yang kurang dilaporkan, bukan diam-diam diganti Piper.
 async function preview(req, res) {
-  const { engine, template, code, servicePoint, voice } = req.body
+  const { engine, template, code, servicePoint, voice, numberStyle } = req.body
   if (engine === 'clips') {
-    const result = await voiceClips.compose(Setting.announcementPhrases(template, code, servicePoint))
+    const result = await voiceClips.compose(Setting.announcementPhrases(template, code, servicePoint, numberStyle))
     if (!result.audio) {
       throw new AppError(422, `Klip belum lengkap: ${result.missing.join(', ')}`, 'CLIPS_MISSING')
     }
     return sendAudio(res, result.audio)
   }
-  await speak(res, { engine, template, code, servicePointName: servicePoint, voice })
+  await speak(res, { engine, template, code, servicePointName: servicePoint, voice, numberStyle })
 }
 
 async function voices(_req, res) {
@@ -75,6 +76,7 @@ async function voices(_req, res) {
 async function clips(req, res) {
   const settings = await Setting.getAll()
   const template = typeof req.query.template === 'string' && req.query.template.trim() ? req.query.template : settings.ttsTemplate
+  const numberStyle = NUMBER_STYLES.includes(req.query.numberStyle) ? req.query.numberStyle : settings.ttsNumberStyle
   const [services, points] = await Promise.all([
     Service.findAll({ where: { isActive: true }, attributes: ['prefix'] }),
     ServicePoint.findAll({ where: { isActive: true }, attributes: ['name'], order: [['id', 'ASC']] }),
@@ -83,6 +85,7 @@ async function clips(req, res) {
     template,
     prefixes: services.map((service) => service.prefix),
     servicePointNames: points.map((point) => point.name),
+    numberStyle,
   })
   const found = await voiceClips.existing(required.flatMap((clip) => clip.alternatives.flat()))
   res.json({

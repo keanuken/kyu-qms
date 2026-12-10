@@ -225,6 +225,7 @@ components:
         ttsPiperVoice: { type: string, nullable: true, example: id_ID-news_tts-medium, description: 'Nama model Piper tanpa .onnx. null = model pertama di folder suara.' }
         ttsVoice: { type: string, example: id-ID, description: Kode bahasa untuk suara browser }
         ttsTemplate: { type: string, example: 'Nomor antrian {code}, silakan ke {servicePoint}' }
+        ttsNumberStyle: { type: string, enum: [digits, number], default: digits, description: 'Cara membaca nomor. digits = per angka (A-012 dibaca "A nol satu dua", sama dengan tulisan di layar), number = sebagai bilangan ("A dua belas").' }
         printerWidth: { type: integer, enum: [58, 80] }
 
 paths:
@@ -837,6 +838,7 @@ paths:
                 code: { type: string, example: A-012 }
                 servicePoint: { type: string, example: Loket 1 }
                 voice: { type: string, nullable: true, example: id_ID-news_tts-medium }
+                numberStyle: { type: string, enum: [digits, number], description: Default pengaturan tersimpan }
       responses:
         '200':
           description: File WAV
@@ -858,6 +860,7 @@ paths:
       security: [{ bearerAuth: [] }]
       parameters:
         - { name: template, in: query, required: false, schema: { type: string }, description: Default template yang tersimpan }
+        - { name: numberStyle, in: query, required: false, schema: { type: string, enum: [digits, number] }, description: Default pengaturan tersimpan }
       responses:
         '200':
           description: OK
@@ -867,7 +870,7 @@ paths:
                 data:
                   - { group: sentence, name: nomor-antrian, label: Nomor antrian, recorded: true, ready: true }
                   - { group: letter, name: a, label: A, recorded: true, ready: true }
-                  - { group: number, name: belas, label: belas, recorded: false, ready: false }
+                  - { group: number, name: nol, label: nol, recorded: false, ready: false }
                   - { group: servicePoint, name: loket-1, label: Loket 1, recorded: false, ready: true }
 
   /tts/clips/{name}:

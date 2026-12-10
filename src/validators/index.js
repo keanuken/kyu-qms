@@ -3,7 +3,7 @@ const { SERVICE_POINT_TYPES } = require('../models/servicePoint')
 const { USER_ROLES } = require('../models/user')
 const { TICKET_SOURCES } = require('../models/ticket')
 const { EVENT_TYPES } = require('../models/ticketEvent')
-const { TTS_ENGINES } = require('../models/setting')
+const { NUMBER_STYLES, TTS_ENGINES } = require('../models/setting')
 
 const isDigit = (char) => char >= '0' && char <= '9'
 const isLowerLetter = (char) => char >= 'a' && char <= 'z'
@@ -150,6 +150,7 @@ const updateSettings = z
     ttsPiperVoice: z.string().trim().min(1).nullable(),
     ttsVoice: z.string().trim().min(2),
     ttsTemplate: z.string().trim().min(1),
+    ttsNumberStyle: z.enum(NUMBER_STYLES),
     printerWidth: z.union([z.literal(58), z.literal(80)]),
   })
   .partial()
@@ -175,6 +176,7 @@ const ttsPreview = z
     code: announcementQuery.shape.code,
     servicePoint: announcementQuery.shape.servicePoint,
     voice: z.string().trim().min(1).nullable().optional(),
+    numberStyle: z.enum(NUMBER_STYLES).optional(),
   })
   .strict()
 

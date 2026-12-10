@@ -119,9 +119,11 @@ curl -X POST http://localhost:3000/api/v1/tickets \
 
 Kyu bisa memanggil dengan tiga sumber suara, diatur di **Admin → Pengaturan → Suara panggilan**:
 
-1. **Rekaman (disarankan).** Seperti mesin antrian di bank: suara penyiar direkam sekali per kata atau frasa, lalu Kyu menyambungnya untuk setiap panggilan. Daftar klip yang dibutuhkan (kalimat, huruf prefix, 18 kata angka, dan nama loket) tampil di halaman Pengaturan lengkap dengan statusnya. Unggah satu per satu, atau sekaligus dengan nama file sesuai nama klip, misalnya `nomor-antrian.mp3`, `silakan-ke.mp3`, `a.mp3`, `dua.mp3`, `belas.mp3`, `loket-1.mp3`. Format apa pun yang bisa diputar browser diterima (mp3, m4a, wav) dan diseragamkan otomatis. Klip disimpan di `data/suara`.
+1. **Rekaman (disarankan).** Seperti mesin antrian di bank: suara penyiar direkam sekali per kata atau frasa, lalu Kyu menyambungnya untuk setiap panggilan. Daftar klip yang dibutuhkan (kalimat, huruf prefix, kata angka, dan nama loket) tampil di halaman Pengaturan lengkap dengan statusnya. Unggah satu per satu, atau sekaligus dengan nama file sesuai nama klip, misalnya `nomor-antrian.mp3`, `silakan-ke.mp3`, `a.mp3`, `nol.mp3`, `dua.mp3`, `loket-1.mp3`. Format apa pun yang bisa diputar browser diterima (mp3, m4a, wav) dan diseragamkan otomatis. Klip disimpan di `data/suara`.
 2. **Piper.** TTS gratis yang jalan offline di komputer server. Lebih natural dari suara browser, tapi tidak terdengar seperti penyiar. Juga dipakai sebagai cadangan kalau ada klip rekaman yang belum lengkap.
 3. **Suara browser.** Bawaan perangkat TV, biasanya terdengar seperti robot. Dipakai otomatis kalau dua sumber di atas gagal.
+
+**Cara membaca nomor** (di halaman yang sama): bawaannya **per angka**, jadi `SB-001` dibaca "S B nol nol satu", persis seperti tulisan di layar, dan cukup merekam angka `nol` sampai `sembilan`. Pilihan **sebagai bilangan** membaca "S B satu" (perlu klip seperti `belas`, `puluh`, `ratus`); hindari pilihan ini kalau nama loket mirip kode tiket, misalnya `SB-1`.
 
 Tips merekam: satu kata atau frasa per file, nada datar dan tempo sama di semua klip, tanpa jeda panjang di awal dan akhir (sunyi di ujung dipotong otomatis).
 

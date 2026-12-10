@@ -248,7 +248,7 @@ Detail payload dan cara verifikasi ada di [webhook.md](webhook.md).
 | `GET` | `/settings` | publik |
 | `PUT` | `/settings` | admin, kirim hanya field yang ingin diubah |
 
-Field: `businessName`, `logoUrl`, `ttsEngine` (`piper` atau `browser`), `ttsPiperVoice` (nama model Piper tanpa `.onnx`, `null` = model pertama), `ttsVoice` (kode bahasa suara browser), `ttsTemplate` (placeholder `{code}` dan `{servicePoint}`), `printerWidth` (`58` atau `80`). Key di luar daftar ini ditolak.
+Field: `businessName`, `logoUrl`, `ttsEngine` (`piper` atau `browser`), `ttsPiperVoice` (nama model Piper tanpa `.onnx`, `null` = model pertama), `ttsVoice` (kode bahasa suara browser), `ttsTemplate` (placeholder `{code}` dan `{servicePoint}`), `ttsNumberStyle` (`digits` = per angka, `A-012` dibaca "A nol satu dua", bawaan; `number` = sebagai bilangan, "A dua belas"), `printerWidth` (`58` atau `80`). Key di luar daftar ini ditolak.
 
 ---
 
@@ -257,15 +257,15 @@ Field: `businessName`, `logoUrl`, `ttsEngine` (`piper` atau `browser`), `ttsPipe
 | Method | Endpoint | Akses |
 |---|---|---|
 | `GET` | `/tts/announcement?code=A-012&servicePoint=Loket%201` | publik, balasan `audio/wav` |
-| `POST` | `/tts/preview` | admin, body `{ "engine": "clips", "template": "...", "code": "A-012", "servicePoint": "Loket 1" }`, balasan `audio/wav` |
-| `GET` | `/tts/clips` | admin, daftar klip yang dibutuhkan (`recorded`, `ready`) |
+| `POST` | `/tts/preview` | admin, body `{ "engine": "clips", "template": "...", "code": "A-012", "servicePoint": "Loket 1", "numberStyle": "digits" }` (`numberStyle` opsional, default pengaturan tersimpan), balasan `audio/wav` |
+| `GET` | `/tts/clips?numberStyle=digits` | admin, daftar klip yang dibutuhkan (`recorded`, `ready`); `numberStyle` opsional, default pengaturan tersimpan |
 | `GET` | `/tts/clips/:name` | admin, file WAV satu klip |
 | `PUT` | `/tts/clips/:name` | admin, body file WAV PCM 16-bit (`Content-Type: audio/wav`), maks 5 MB |
 | `GET` | `/tts/voices` | admin, model suara Piper |
 
 Endpoint publik tidak menerima teks bebas: kalimatnya disusun server dari `ttsTemplate`, kode tiket, dan nama loket yang terdaftar.
 
-- **`ttsEngine: clips`** (default): klip rekaman di `VOICE_CLIPS_DIR` disambung. Nama klip = teks dalam huruf kecil dengan tanda hubung (`nomor-antrian`, `silakan-ke`, `a`, `dua`, `belas`, `loket-1`). Nomor dibaca per kata (`12` = `dua` + `belas`), dan nama loket boleh berupa satu klip utuh atau kata per kata (`loket` + `satu`). Sunyi di awal dan akhir klip dipotong. Kalau ada klip yang kurang, kalimat diucapkan Piper.
+- **`ttsEngine: clips`** (default): klip rekaman di `VOICE_CLIPS_DIR` disambung. Nama klip = teks dalam huruf kecil dengan tanda hubung (`nomor-antrian`, `silakan-ke`, `a`, `nol`, `dua`, `loket-1`). Dengan `ttsNumberStyle: digits` nomor dibaca per angka (`012` = `nol` + `satu` + `dua`), jadi cukup klip `nol` sampai `sembilan`; dengan `number` dibaca sebagai bilangan (`12` = `dua` + `belas`), dan nama loket boleh berupa satu klip utuh atau kata per kata (`loket` + `satu`). Sunyi di awal dan akhir klip dipotong. Kalau ada klip yang kurang, kalimat diucapkan Piper.
 - **`ttsEngine: piper`**: kalimat diucapkan [Piper](https://github.com/rhasspy/piper) di server dan disimpan di `PIPER_CACHE_DIR`.
 - Kalau keduanya tidak bisa (atau `ttsEngine: browser`), balasannya `503 TTS_UNAVAILABLE` dan layar memakai suara browser.
 

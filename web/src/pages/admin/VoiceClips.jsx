@@ -3,10 +3,15 @@ import { Badge, Button, FileButton, Group, Progress, Stack, Text } from '@mantin
 import { getToken, request, useResource } from '../../app/api.js'
 import classes from './admin.module.css'
 
+const NUMBER_HINTS = {
+  digits: 'Nomor dibaca per angka, jadi cukup nol sampai sembilan.',
+  number: 'Cukup 18 kata ini untuk membaca nomor 0 sampai 9999.',
+}
+
 const GROUPS = [
   { key: 'sentence', title: 'Kalimat', hint: 'Bagian tetap dari kalimat panggilan.' },
   { key: 'letter', title: 'Huruf', hint: 'Huruf prefix layanan yang aktif.' },
-  { key: 'number', title: 'Angka', hint: 'Cukup 18 kata ini untuk membaca nomor 0 sampai 9999.' },
+  { key: 'number', title: 'Angka' },
   { key: 'servicePoint', title: 'Loket', hint: 'Satu klip per loket, atau kata per kata (misalnya "loket" + "satu").' },
 ]
 
@@ -78,8 +83,8 @@ async function uploadClip(name, file) {
   }
 }
 
-export function VoiceClips({ template }) {
-  const clips = useResource(`/tts/clips?template=${encodeURIComponent(template)}`)
+export function VoiceClips({ template, numberStyle }) {
+  const clips = useResource(`/tts/clips?template=${encodeURIComponent(template)}&numberStyle=${numberStyle}`)
   const [busy, setBusy] = useState(null)
   const [message, setMessage] = useState(null)
 
@@ -169,7 +174,7 @@ export function VoiceClips({ template }) {
           <div key={group.key}>
             <Text fw={800}>{group.title}</Text>
             <Text size="sm" c="dimmed" mb={6}>
-              {group.hint}
+              {group.hint ?? NUMBER_HINTS[numberStyle]}
             </Text>
             <ul className={classes.clipList}>
               {items.map((clip) => (

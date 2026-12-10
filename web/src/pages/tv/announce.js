@@ -45,10 +45,12 @@ function playChime() {
   return new Promise((resolve) => setTimeout(resolve, 1300))
 }
 
-// "A-012" dibaca "A 12" supaya TTS mengucapkan "A dua belas", bukan "A strip nol satu dua".
-function spokenCode(code) {
+// Sama dengan Setting.spokenCode di server. digits: "SB-001" dibaca "S B 0 0 1" (nol nol satu), persis
+// seperti tertulis di layar. number: dibaca bilangan, "S B 1". Tanda strip tidak dibaca.
+function spokenCode(code, numberStyle) {
   const [prefix, number] = code.split('-')
-  return `${prefix.split('').join(' ')} ${Number(number)}`
+  const digits = numberStyle === 'number' ? String(Number(number)) : number.split('').join(' ')
+  return `${prefix.split('').join(' ')} ${digits}`
 }
 
 function speak(text, lang) {
@@ -104,17 +106,17 @@ function playBuffer(arrayBuffer) {
 }
 
 // fetchAudio bisa diganti, misalnya oleh halaman admin untuk mencoba kalimat yang belum disimpan.
-export function announcementText(template, code, servicePointName) {
+export function announcementText(template, code, servicePointName, numberStyle = 'digits') {
   return template
     .split('{code}')
-    .join(spokenCode(code))
+    .join(spokenCode(code, numberStyle))
     .split('{servicePoint}')
     .join(servicePointName ?? '')
     .trim()
 }
 
-export function announce({ code, servicePointName, template, lang, engine = 'clips', fetchAudio }) {
-  const text = announcementText(template, code, servicePointName)
+export function announce({ code, servicePointName, template, lang, engine = 'clips', numberStyle, fetchAudio }) {
+  const text = announcementText(template, code, servicePointName, numberStyle)
   const speakWithBrowser = () => speak(text, lang)
   // Unduh suara bersamaan dengan chime supaya jeda setelah chime tidak terasa.
   const audio = engine === 'browser' ? null : (fetchAudio ?? (() => fetchAnnouncement(code, servicePointName)))()
