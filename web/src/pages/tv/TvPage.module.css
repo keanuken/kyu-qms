@@ -298,8 +298,9 @@
   margin: 0 1vmin;
 }
 
-.heroEmpty {
-  margin: auto 0;
+/* Tidak ada tiket di loket: bentuk rambu tetap, isi diredupkan seperti "Belum ada" di rambu loket. */
+.heroIdle {
+  color: var(--ink-faint);
 }
 
 /* Rambu per loket */

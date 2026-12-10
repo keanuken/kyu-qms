@@ -48,40 +48,31 @@ function Sign({ className, calling, children }) {
   )
 }
 
-function HeroSign({ call, calling, flashId, previous }) {
-  const code = useFitText(call?.code ?? '', codeMax)
-  const destination = useFitText(call?.servicePointName ?? '', pointMax, pointMin)
-
-  if (!call) {
-    return (
-      <Sign className={styles.hero}>
-        <div className={styles.heroEmpty}>
-          <p className={styles.emptyTitle}>Belum ada panggilan</p>
-          <p className={styles.emptyText}>Silakan ambil nomor antrian.</p>
-        </div>
-      </Sign>
-    )
-  }
+function HeroSign({ call, calling, flashId, previous, waiting }) {
+  // Tanpa panggilan aktif rambu tetap berbentuk sama, hanya kodenya "–", supaya layar tidak berganti bentuk.
+  const code = useFitText(call?.code ?? '–', codeMax)
+  const destination = useFitText(call ? (call.servicePointName ?? 'Loket') : 'Belum ada panggilan', pointMax, pointMin)
 
   // Dua nama animasi yang sama isinya dipakai bergantian supaya kedipan mulai ulang di setiap panggilan.
   const flashClass = flashId ? (flashId % 2 ? styles.flashOdd : styles.flashEven) : ''
+  const idleNote = waiting > 0 ? 'Mohon tunggu, nomor Anda akan dipanggil.' : 'Silakan ambil nomor antrian.'
 
   return (
-    <Sign className={`${styles.hero} ${flashClass}`} calling={calling}>
+    <Sign className={`${styles.hero} ${call ? flashClass : ''}`} calling={Boolean(call) && calling}>
       <div className={styles.heroCodeBox} ref={code.boxRef}>
-        <span className={styles.heroCode} ref={code.textRef}>
-          {call.code}
+        <span className={`${styles.heroCode} ${call ? '' : styles.heroIdle}`} ref={code.textRef}>
+          {call ? call.code : '–'}
         </span>
       </div>
       <div className={styles.heroDirection}>
-        <Arrow className={styles.heroArrow} />
+        {call && <Arrow className={styles.heroArrow} />}
         <div className={styles.heroPointBox} ref={destination.boxRef}>
-          <span className={styles.heroPoint} ref={destination.textRef}>
-            {call.servicePointName ?? 'Loket'}
+          <span className={`${styles.heroPoint} ${call ? '' : styles.heroIdle}`} ref={destination.textRef}>
+            {call ? (call.servicePointName ?? 'Loket') : 'Belum ada panggilan'}
           </span>
         </div>
       </div>
-      {call.serviceName && <p className={styles.heroService}>{call.serviceName}</p>}
+      {call ? call.serviceName && <p className={styles.heroService}>{call.serviceName}</p> : <p className={styles.heroService}>{idleNote}</p>}
       {previous.length > 0 && (
         <div className={styles.previous}>
           <span className={styles.previousLabel}>Sebelumnya</span>
@@ -350,8 +341,12 @@ export default function TvPage() {
     )
   }
 
-  const latest = display.recentCalls[0]
+  // Rambu utama hanya menampilkan tiket yang masih di loket (dipanggil atau dilayani). Setelah selesai
+  // atau dilewati, rambu kembali kosong walau masih ada yang menunggu.
+  const activeCodes = display.servicePoints.filter((point) => point.ticket).map((point) => point.ticket.code)
+  const latest = display.recentCalls.find((item) => activeCodes.includes(item.code))
   const heroBase = flash ?? (latest && { code: latest.code, servicePointName: latest.servicePoint })
+  const waitingTotal = display.services.reduce((sum, service) => sum + service.waiting, 0)
   const heroTicket = heroBase && display.servicePoints.find((point) => point.ticket?.code === heroBase.code)?.ticket
   const heroCall = heroBase && { ...heroBase, serviceName: heroBase.serviceName ?? heroTicket?.serviceName }
   const heroCalling = Boolean(flash) || heroTicket?.status === 'called'
@@ -384,7 +379,7 @@ export default function TvPage() {
       </header>
 
       <div className={styles.body}>
-        <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} />
+        <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} waiting={waitingTotal} />
         {(showPoints || display.services.length > 0) && (
           <div className={sideClass} ref={sideRef}>
             {showPoints && level >= 1 && <PointBoard points={display.servicePoints} />}
