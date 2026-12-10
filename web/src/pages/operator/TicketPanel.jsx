@@ -87,6 +87,14 @@ function TransferDrawer({ opened, onClose, ticket, services, onTransfer, busy })
   )
 }
 
+// Tiket transfer memakai kode asalnya (lihat Ticket.transfer), jadi nomor SB-004 bisa antri di layanan lain.
+// Layanan asal terbaca dari prefix kode supaya petugas tidak mengira nomornya salah masuk.
+export function transferOrigin(ticket, services) {
+  if (!ticket.transferredFromId) return null
+  const prefix = ticket.code.split('-')[0]
+  return services.find((service) => service.prefix === prefix)?.name ?? 'layanan lain'
+}
+
 export function TicketPanel({ active = true, point, ticket, waitingCount, services, onChanged }) {
   const [busy, setBusy] = useState(null)
   const [message, setMessage] = useState(null)
@@ -197,6 +205,7 @@ export function TicketPanel({ active = true, point, ticket, waitingCount, servic
           </div>
           <Text fw={600} c="dimmed">
             {ticket.service?.name}
+            {transferOrigin(ticket, services) && `, pindahan dari ${transferOrigin(ticket, services)}`}
           </Text>
           <CustomerDetails ticket={ticket} />
         </div>

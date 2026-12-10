@@ -6,7 +6,7 @@ import { io } from 'socket.io-client'
 import { request } from '../../app/api.js'
 import { lastOpenedPoint } from '../../app/AppFrame.jsx'
 import { PrefixPlate } from '../../app/PrefixPlate.jsx'
-import { TicketPanel } from './TicketPanel.jsx'
+import { TicketPanel, transferOrigin } from './TicketPanel.jsx'
 import { NewTicketDrawer } from './NewTicketDrawer.jsx'
 import classes from './operator.module.css'
 
@@ -254,10 +254,17 @@ function Desk({ point, services, active }) {
           services={services}
           {...callProps}
         />
-        <SkippedList tickets={desk.skipped} showService={point.services.length > 1} {...callProps} />
+        <SkippedList tickets={desk.skipped} showService={point.services.length > 1} services={services} {...callProps} />
       </div>
     </div>
   )
+}
+
+function TicketNote({ ticket, showService, services }) {
+  const origin = transferOrigin(ticket, services)
+  const parts = [showService && ticket.service?.name, origin && `pindahan dari ${origin}`].filter(Boolean)
+  if (parts.length === 0) return null
+  return <span className={classes.waitingService}>{parts.join(', ')}</span>
 }
 
 const BUSY_HINT = 'Selesaikan nomor yang sedang di loket dulu'
@@ -280,7 +287,7 @@ function CallButton({ ticket, label, canCall, calling, onCall }) {
 
 const skippedTime = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' })
 
-function SkippedList({ tickets, showService, ...callProps }) {
+function SkippedList({ tickets, showService, services, ...callProps }) {
   if (tickets.length === 0) return null
   return (
     <section className={`${classes.waiting} ${classes.skipped}`}>
@@ -298,7 +305,7 @@ function SkippedList({ tickets, showService, ...callProps }) {
             <span className={classes.waitingCode}>{ticket.code}</span>
             <span className={classes.waitingWho}>
               <span className={classes.waitingName}>{ticket.customerName ?? SOURCE_LABELS[ticket.source] ?? 'Tanpa nama'}</span>
-              {showService && <span className={classes.waitingService}>{ticket.service?.name}</span>}
+              <TicketNote ticket={ticket} showService={showService} services={services} />
             </span>
             <span className={classes.waitingTime}>{skippedTime.format(new Date(ticket.finishedAt))}</span>
             <CallButton ticket={ticket} label="Panggil lagi" {...callProps} />
@@ -336,7 +343,7 @@ function WaitingList({ tickets, showService, now, services, ...callProps }) {
               <span className={classes.waitingCode}>{ticket.code}</span>
               <span className={classes.waitingWho}>
                 <span className={classes.waitingName}>{ticket.customerName ?? SOURCE_LABELS[ticket.source] ?? 'Tanpa nama'}</span>
-                {showService && <span className={classes.waitingService}>{ticket.service?.name}</span>}
+                <TicketNote ticket={ticket} showService={showService} services={services} />
               </span>
               {index === 0 && <span className={classes.nextTag}>Berikutnya</span>}
               <span className={classes.waitingTime}>{minutes(ticket)} mnt</span>
