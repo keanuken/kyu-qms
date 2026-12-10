@@ -169,7 +169,10 @@ const announcementQuery = z.object({
 
 const ttsPreview = z
   .object({
-    text: z.string().trim().min(1).max(300),
+    engine: z.enum(TTS_ENGINES),
+    template: z.string().trim().min(1).max(300),
+    code: announcementQuery.shape.code,
+    servicePoint: announcementQuery.shape.servicePoint,
     voice: z.string().trim().min(1).nullable().optional(),
   })
   .strict()

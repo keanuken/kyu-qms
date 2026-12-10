@@ -28,7 +28,7 @@ tags:
     description: Kirim event ke sistem lain (khusus admin)
   - name: Settings
   - name: TTS
-    description: Suara panggilan yang dibuat Piper di server
+    description: Suara panggilan dari klip rekaman atau Piper di server
   - name: System
 
 components:
@@ -221,7 +221,7 @@ components:
       properties:
         businessName: { type: string, example: Klinik Sehat }
         logoUrl: { type: string, nullable: true }
-        ttsEngine: { type: string, enum: [piper, browser], default: piper, description: 'piper = suara dari server, browser = speechSynthesis di perangkat. Piper gagal otomatis pindah ke browser.' }
+        ttsEngine: { type: string, enum: [clips, piper, browser], default: clips, description: 'clips = sambungan klip rekaman (klip kurang -> Piper), piper = suara Piper, browser = speechSynthesis di perangkat. Kalau server gagal, layar memakai suara browser.' }
         ttsPiperVoice: { type: string, nullable: true, example: id_ID-news_tts-medium, description: 'Nama model Piper tanpa .onnx. null = model pertama di folder suara.' }
         ttsVoice: { type: string, example: id-ID, description: Kode bahasa untuk suara browser }
         ttsTemplate: { type: string, example: 'Nomor antrian {code}, silakan ke {servicePoint}' }
@@ -786,8 +786,9 @@ paths:
       tags: [TTS]
       summary: Suara panggilan untuk layar TV dan HP (publik)
       description: >
-        Kalimat dibuat server dari `ttsTemplate` dan nama loket yang terdaftar, lalu diucapkan
-        Piper dengan `ttsPiperVoice`. Hasil disimpan di cache per kalimat.
+        Kalimat dibuat server dari `ttsTemplate` dan nama loket yang terdaftar. Dengan `ttsEngine: clips`
+        klip rekaman disambung; kalau ada klip yang kurang, kalimat diucapkan Piper dengan `ttsPiperVoice`
+        (hasil Piper disimpan di cache per kalimat).
       parameters:
         - { name: code, in: query, required: true, schema: { type: string, example: A-012 } }
         - { name: servicePoint, in: query, required: true, schema: { type: string, example: Loket 1 } }
@@ -800,7 +801,7 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '503':
-          description: Piper atau model suara belum terpasang (kode `TTS_UNAVAILABLE`)
+          description: Klip belum lengkap dan Piper atau model suara belum terpasang, atau sumber suara = browser (kode `TTS_UNAVAILABLE`)
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
@@ -820,7 +821,7 @@ paths:
   /tts/preview:
     post:
       tags: [TTS]
-      summary: Coba suara Piper dengan kalimat bebas (admin)
+      summary: Coba suara panggilan dengan pengaturan yang belum disimpan (admin)
       security: [{ bearerAuth: [] }]
       requestBody:
         required: true
@@ -828,9 +829,12 @@ paths:
           application/json:
             schema:
               type: object
-              required: [text]
+              required: [engine, template, code, servicePoint]
               properties:
-                text: { type: string, maxLength: 300, example: 'Nomor antrian A 12, silakan ke Loket 1' }
+                engine: { type: string, enum: [clips, piper, browser] }
+                template: { type: string, maxLength: 300, example: 'Nomor antrian {code}, silakan ke {servicePoint}' }
+                code: { type: string, example: A-012 }
+                servicePoint: { type: string, example: Loket 1 }
                 voice: { type: string, nullable: true, example: id_ID-news_tts-medium }
       responses:
         '200':
@@ -839,4 +843,56 @@ paths:
             audio/wav:
               schema: { type: string, format: binary }
         '400': { $ref: '#/components/responses/Error' }
+        '422':
+          description: Klip rekaman belum lengkap (kode `CLIPS_MISSING`, pesan menyebut klip yang kurang)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
         '503': { $ref: '#/components/responses/Error' }
+
+  /tts/clips:
+    get:
+      tags: [TTS]
+      summary: Daftar klip rekaman yang dibutuhkan beserta statusnya (admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: template, in: query, required: false, schema: { type: string }, description: Default template yang tersimpan }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example:
+                data:
+                  - { group: sentence, name: nomor-antrian, label: Nomor antrian, recorded: true, ready: true }
+                  - { group: letter, name: a, label: A, recorded: true, ready: true }
+                  - { group: number, name: belas, label: belas, recorded: false, ready: false }
+                  - { group: servicePoint, name: loket-1, label: Loket 1, recorded: false, ready: true }
+
+  /tts/clips/{name}:
+    parameters:
+      - { name: name, in: path, required: true, schema: { type: string, example: nomor-antrian }, description: 'Huruf kecil, angka, dan tanda hubung' }
+    get:
+      tags: [TTS]
+      summary: Dengar satu klip (admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: File WAV
+          content:
+            audio/wav:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      tags: [TTS]
+      summary: Simpan atau ganti satu klip (admin)
+      description: Body berupa file WAV PCM 16-bit, maksimal 5 MB. Semua klip sebaiknya sama sample rate dan jumlah kanalnya; halaman admin menyeragamkannya ke mono 22,05 kHz.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          audio/wav:
+            schema: { type: string, format: binary }
+      responses:
+        '204': { description: Tersimpan }
+        '400': { $ref: '#/components/responses/Error' }

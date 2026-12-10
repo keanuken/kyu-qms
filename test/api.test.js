@@ -18,6 +18,7 @@ const piperLog = path.join(ttsDir, 'calls.log')
 process.env.PIPER_BIN = fakePiper
 process.env.PIPER_VOICES_DIR = path.join(ttsDir, 'voices')
 process.env.PIPER_CACHE_DIR = path.join(ttsDir, 'cache')
+process.env.VOICE_CLIPS_DIR = path.join(ttsDir, 'clips')
 
 const request = require('supertest')
 const app = require('../src/app')
@@ -239,10 +240,79 @@ test('suara panggilan dibuat Piper sekali lalu diambil dari cache', async () => 
   const badCode = await request(app).get('/api/v1/tts/announcement').query({ code: 'halo semua', servicePoint: 'Loket 1' })
   assert.equal(badCode.status, 400)
 
-  const preview = await asAdmin(request(app).post('/api/v1/tts/preview')).send({ text: 'Tes suara' })
+  const sample = { engine: 'piper', template: 'Tes {code} ke {servicePoint}', code: 'A-001', servicePoint: 'Loket 1' }
+  const preview = await asAdmin(request(app).post('/api/v1/tts/preview')).send(sample)
   assert.equal(preview.status, 200)
-  const previewAnonymous = await request(app).post('/api/v1/tts/preview').send({ text: 'Tes suara' })
+  const previewAnonymous = await request(app).post('/api/v1/tts/preview').send(sample)
   assert.equal(previewAnonymous.status, 401)
+})
+
+// WAV PCM 16-bit mono berisi nada, dengan sunyi di kedua ujung untuk menguji pemotongan.
+function toneWav(ms, sampleRate = 16000) {
+  const frames = Math.round((sampleRate * ms) / 1000)
+  const pad = Math.round(sampleRate * 0.2)
+  const data = Buffer.alloc((frames + pad * 2) * 2)
+  for (let i = 0; i < frames; i += 1) data.writeInt16LE(Math.round(8000 * Math.sin(i / 3)), (pad + i) * 2)
+  const header = Buffer.alloc(44)
+  header.write('RIFF', 0, 'ascii')
+  header.writeUInt32LE(36 + data.length, 4)
+  header.write('WAVEfmt ', 8, 'ascii')
+  header.writeUInt32LE(16, 16)
+  header.writeUInt16LE(1, 20)
+  header.writeUInt16LE(1, 22)
+  header.writeUInt32LE(sampleRate, 24)
+  header.writeUInt32LE(sampleRate * 2, 28)
+  header.writeUInt16LE(2, 32)
+  header.writeUInt16LE(16, 34)
+  header.write('data', 36, 'ascii')
+  header.writeUInt32LE(data.length, 40)
+  return Buffer.concat([header, data])
+}
+
+test('suara panggilan disambung dari klip rekaman, Piper hanya cadangan', async () => {
+  const before = await asAdmin(request(app).get('/api/v1/tts/clips'))
+  assert.equal(before.status, 200)
+  const names = before.body.data.map((clip) => clip.name)
+  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'b', 'dua', 'belas', 'loket-1']) assert.ok(names.includes(name), name)
+  assert.ok(before.body.data.every((clip) => !clip.ready))
+
+  const upload = (name, body) =>
+    asAdmin(request(app).put(`/api/v1/tts/clips/${name}`)).set('Content-Type', 'audio/wav').send(body)
+  assert.equal((await upload('bukan-wav', Buffer.from('halo'))).status, 400)
+  assert.equal((await upload('Nama Salah', toneWav(100))).status, 400)
+  for (const name of ['nomor-antrian', 'silakan-ke', 'a', 'dua', 'belas', 'loket', 'satu']) {
+    assert.equal((await upload(name, toneWav(300))).status, 204, name)
+  }
+
+  const after = await asAdmin(request(app).get('/api/v1/tts/clips'))
+  const loket = after.body.data.find((clip) => clip.name === 'loket-1')
+  assert.equal(loket.recorded, false)
+  assert.equal(loket.ready, true, 'loket-1 bisa disusun dari "loket" + "satu"')
+
+  const piperCalls = fs.readFileSync(piperLog, 'utf8')
+  const res = await request(app)
+    .get('/api/v1/tts/announcement')
+    .query({ code: 'A-012', servicePoint: 'Loket 1' })
+    .buffer(true)
+    .parse((response, done) => {
+      const chunks = []
+      response.on('data', (chunk) => chunks.push(chunk))
+      response.on('end', () => done(null, Buffer.concat(chunks)))
+    })
+  assert.equal(res.status, 200)
+  // 7 klip x 300 ms (sunyi 200 ms di tiap ujung dipotong) ditambah jeda: jauh di bawah 7 x 700 ms.
+  const seconds = (res.body.length - 44) / 2 / 16000
+  assert.ok(seconds > 2.1 && seconds < 3.5, `durasi ${seconds}`)
+  assert.equal(fs.readFileSync(piperLog, 'utf8'), piperCalls, 'Piper tidak dipanggil')
+
+  const missing = await asAdmin(request(app).post('/api/v1/tts/preview')).send({
+    engine: 'clips',
+    template: 'Nomor antrian {code}, silakan ke {servicePoint}',
+    code: 'B-003',
+    servicePoint: 'Loket 1',
+  })
+  assert.equal(missing.status, 422)
+  assert.ok(missing.body.error.message.includes('b, tiga'), missing.body.error.message)
 })
 
 test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () => {

@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Alert, Button, Group, Image, Paper, SegmentedControl, Select, Stack, Text, TextInput, Textarea } from '@mantine/core'
 import { request, useResource } from '../../app/api.js'
-import { announce, announcementText, unlockAudio } from '../tv/announce.js'
+import { announce, unlockAudio } from '../tv/announce.js'
 import { PageHeader, ResourceState } from './parts.jsx'
+import { VoiceClips } from './VoiceClips.jsx'
 import classes from './admin.module.css'
 
 const TTS_ENGINES = [
-  { value: 'piper', label: 'Piper di server' },
+  { value: 'clips', label: 'Rekaman' },
+  { value: 'piper', label: 'Piper' },
   { value: 'browser', label: 'Suara browser' },
 ]
 
-const SAMPLE_CALL = { code: 'A-012', servicePointName: 'Loket 1' }
+const ENGINE_HINTS = {
+  clips: 'Klip suara penyiar yang direkam disambung menjadi kalimat panggilan, seperti mesin antrian di bank.',
+  piper: 'Suara dibuat di komputer server dengan Piper, sama di semua TV dan HP. Kalau Piper gagal, TV memakai suara browser.',
+  browser: 'Suara bawaan browser di perangkat TV. Mutunya bergantung perangkat, di TV box biasanya terdengar seperti robot.',
+}
+
 
 const PRINTER_WIDTHS = [
   { value: '58', label: '58 mm' },
@@ -32,6 +39,13 @@ function SettingsForm({ settings }) {
   const [logoBroken, setLogoBroken] = useState(false)
   const [previewError, setPreviewError] = useState(null)
   const voices = useResource('/tts/voices')
+  const services = useResource('/services')
+  const points = useResource('/service-points')
+  // Contoh panggilan memakai layanan dan loket yang benar-benar ada, supaya klip yang dicoba sama dengan klip yang dipakai.
+  const sampleCall = {
+    code: `${services.data?.find((service) => service.isActive)?.prefix ?? 'A'}-012`,
+    servicePointName: points.data?.find((point) => point.isActive)?.name ?? 'Loket 1',
+  }
   const voiceOptions = (voices.data ?? []).map((voice) => ({
     value: voice.id,
     label: [voice.language, voice.quality].some(Boolean)
@@ -74,13 +88,22 @@ function SettingsForm({ settings }) {
     unlockAudio()
     setPreviewError(null)
     let fetchAudio
-    if (form.ttsEngine === 'piper') {
-      const text = announcementText(form.ttsTemplate, SAMPLE_CALL.code, SAMPLE_CALL.servicePointName)
-      const audio = request('/tts/preview', { method: 'POST', body: { text, voice: form.ttsPiperVoice || null }, raw: true })
-      audio.catch((error) => setPreviewError(`${error.message} Layar TV akan memakai suara browser.`))
+    if (form.ttsEngine !== 'browser') {
+      const audio = request('/tts/preview', {
+        method: 'POST',
+        body: {
+          engine: form.ttsEngine,
+          template: form.ttsTemplate,
+          code: sampleCall.code,
+          servicePoint: sampleCall.servicePointName,
+          voice: form.ttsPiperVoice || null,
+        },
+        raw: true,
+      })
+      audio.catch((error) => setPreviewError(`${error.message} Contoh ini memakai suara browser.`))
       fetchAudio = () => audio
     }
-    announce({ ...SAMPLE_CALL, template: form.ttsTemplate, lang: form.ttsVoice, engine: form.ttsEngine, fetchAudio })
+    announce({ ...sampleCall, template: form.ttsTemplate, lang: form.ttsVoice, engine: form.ttsEngine, fetchAudio })
   }
 
   const savedTime =
@@ -144,9 +167,7 @@ function SettingsForm({ settings }) {
               className={classes.alignStart}
             />
             <Text size="sm" c="dimmed">
-              {form.ttsEngine === 'piper'
-                ? 'Suara dibuat di komputer server dengan Piper, sama di semua TV dan HP. Kalau Piper gagal, TV memakai suara browser.'
-                : 'Suara bawaan browser di perangkat TV. Mutunya bergantung perangkat, di TV box biasanya terdengar seperti robot.'}
+              {ENGINE_HINTS[form.ttsEngine]}
             </Text>
           </Stack>
           {form.ttsEngine === 'piper' && voices.data?.length === 0 && (
@@ -156,18 +177,17 @@ function SettingsForm({ settings }) {
             </Alert>
           )}
           <Group align="flex-end" wrap="wrap">
-            {form.ttsEngine === 'piper' ? (
-              voices.data?.length > 0 && (
-                <Select
-                  label="Suara Piper"
-                  data={voiceOptions}
-                  value={form.ttsPiperVoice ?? voiceOptions[0]?.value ?? null}
-                  onChange={update('ttsPiperVoice')}
-                  allowDeselect={false}
-                  w={320}
-                />
-              )
-            ) : (
+            {form.ttsEngine === 'piper' && voices.data?.length > 0 && (
+              <Select
+                label="Suara Piper"
+                data={voiceOptions}
+                value={form.ttsPiperVoice ?? voiceOptions[0]?.value ?? null}
+                onChange={update('ttsPiperVoice')}
+                allowDeselect={false}
+                w={320}
+              />
+            )}
+            {form.ttsEngine === 'browser' && (
               <TextInput
                 label="Bahasa suara"
                 description="Kode bahasa untuk suara browser, misalnya id-ID."
@@ -186,6 +206,7 @@ function SettingsForm({ settings }) {
               {previewError}
             </Text>
           )}
+          {form.ttsEngine === 'clips' && <VoiceClips template={settings.data.ttsTemplate} />}
         </Stack>
       </Paper>
 

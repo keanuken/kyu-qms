@@ -111,11 +111,11 @@ export function announcementText(template, code, servicePointName) {
     .trim()
 }
 
-export function announce({ code, servicePointName, template, lang, engine = 'piper', fetchAudio }) {
+export function announce({ code, servicePointName, template, lang, engine = 'clips', fetchAudio }) {
   const text = announcementText(template, code, servicePointName)
   const speakWithBrowser = () => speak(text, lang)
   // Unduh suara bersamaan dengan chime supaya jeda setelah chime tidak terasa.
-  const audio = engine === 'piper' ? (fetchAudio ?? (() => fetchAnnouncement(code, servicePointName)))() : null
+  const audio = engine === 'browser' ? null : (fetchAudio ?? (() => fetchAnnouncement(code, servicePointName)))()
   if (audio) audio.catch(() => {})
 
   queue = queue

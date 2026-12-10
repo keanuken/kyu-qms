@@ -3,6 +3,7 @@ node_modules/
 data/*.sqlite
 data/*.sqlite-journal
 data/piper/
+data/suara/
 data/tts-cache/
 web/dist/
 coverage/

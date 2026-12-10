@@ -105,24 +105,30 @@ curl -X POST http://localhost:3000/api/v1/tickets \
 | `JWT_EXPIRES_IN` | `12h` | Masa berlaku login |
 | `ADMIN_USERNAME` | `admin` | Akun admin pertama |
 | `ADMIN_PASSWORD` | `admin123` | **Wajib diganti** |
+| `VOICE_CLIPS_DIR` | `./data/suara` | Folder klip rekaman suara panggilan |
 | `PIPER_BIN` | `piper` | Lokasi program Piper, misalnya `C:\piper\piper.exe` |
 | `PIPER_VOICES_DIR` | `./data/piper` | Folder model suara Piper (`*.onnx` dan `*.onnx.json`) |
 | `PIPER_CACHE_DIR` | `./data/tts-cache` | Folder cache file suara panggilan |
 
-### Suara panggilan (Piper)
+### Suara panggilan
 
-Bawaan browser TV biasanya terdengar seperti robot. Kyu bisa membuat suara panggilan di komputer server dengan [Piper](https://github.com/rhasspy/piper), TTS gratis yang jalan offline, lalu TV dan HP tinggal memutar file suaranya (jalan juga di TV box lama).
+Kyu bisa memanggil dengan tiga sumber suara, diatur di **Admin → Pengaturan → Suara panggilan**:
+
+1. **Rekaman (disarankan).** Seperti mesin antrian di bank: suara penyiar direkam sekali per kata atau frasa, lalu Kyu menyambungnya untuk setiap panggilan. Daftar klip yang dibutuhkan (kalimat, huruf prefix, 18 kata angka, dan nama loket) tampil di halaman Pengaturan lengkap dengan statusnya. Unggah satu per satu, atau sekaligus dengan nama file sesuai nama klip, misalnya `nomor-antrian.mp3`, `silakan-ke.mp3`, `a.mp3`, `dua.mp3`, `belas.mp3`, `loket-1.mp3`. Format apa pun yang bisa diputar browser diterima (mp3, m4a, wav) dan diseragamkan otomatis. Klip disimpan di `data/suara`.
+2. **Piper.** TTS gratis yang jalan offline di komputer server. Lebih natural dari suara browser, tapi tidak terdengar seperti penyiar. Juga dipakai sebagai cadangan kalau ada klip rekaman yang belum lengkap.
+3. **Suara browser.** Bawaan perangkat TV, biasanya terdengar seperti robot. Dipakai otomatis kalau dua sumber di atas gagal.
+
+Tips merekam: satu kata atau frasa per file, nada datar dan tempo sama di semua klip, tanpa jeda panjang di awal dan akhir (sunyi di ujung dipotong otomatis).
+
+**Memasang Piper (opsional):**
 
 1. Unduh Piper untuk sistem operasi Anda dari [halaman rilis Piper](https://github.com/rhasspy/piper/releases) (Windows: `piper_windows_amd64.zip`), lalu ekstrak, misalnya ke `C:\piper`.
-2. Unduh model suara Bahasa Indonesia dari [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium): file `id_ID-news_tts-medium.onnx` **dan** `id_ID-news_tts-medium.onnx.json`. Taruh keduanya di folder `data/piper` di dalam folder Kyu.
+2. Unduh model suara Bahasa Indonesia dari [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium): file `id_ID-news_tts-medium.onnx` **dan** `id_ID-news_tts-medium.onnx.json`. Taruh keduanya di folder `data/piper`.
 3. Isi `.env`, misalnya `PIPER_BIN=C:\piper\piper.exe`, lalu jalankan ulang Kyu.
-4. Buka **Admin → Pengaturan → Suara panggilan**, pilih **Piper di server**, lalu tekan **Coba suara**.
-
-Model lain (bahasa atau suara berbeda) cukup ditaruh di folder yang sama dan dipilih di Pengaturan. Kalau Piper belum terpasang atau gagal, layar TV otomatis memakai suara browser.
 
 ### Backup
 
-Semua data ada di satu file `data/kyu.sqlite` (folder `data/tts-cache` hanya cache suara dan boleh dihapus). Untuk backup, salin file tersebut saat Kyu dimatikan.
+Semua data ada di file `data/kyu.sqlite` dan klip rekaman di folder `data/suara`. Untuk backup, salin keduanya saat Kyu dimatikan. Folder `data/tts-cache` hanya cache suara Piper dan boleh dihapus.
 
 ## Untuk developer
 

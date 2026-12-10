@@ -508,7 +508,7 @@ Komponen dasar semua permukaan.
 ### Rambu Utama (signature)
 Kode terakhir dipanggil (Display) di bagian atas, lalu baris panah + nama loket (Headline), nama layanan (`ink-soft`), dan di dasar rambu daftar "Sebelumnya" (maksimal tiga panggilan: kode tebal, panah kecil, nama loket `ink-soft`) di atas garis pemisah `rule`. Saat kosong: "Belum ada panggilan" dan ajakan mengambil nomor.
 - **Kedipan panggilan baru:** garis dan cincin bergantian kuning ↔ putih/biru setiap 0.5 detik dengan `steps(1, end)`, 8 kali (4 detik). Dua nama keyframe identik dipakai bergantian supaya kedipan mulai ulang di setiap panggilan. Status "memanggil" bertahan 10 detik setelah event. Dimatikan saat `prefers-reduced-motion: reduce`. Tidak ada animasi geser atau fade.
-- **Suara:** chime dua nada sinus (659,25 Hz lalu 523,25 Hz, jeda 0,45 detik) diikuti kalimat panggilan. Kalimat diucapkan file suara Piper dari server (`/api/v1/tts/announcement`), diunduh bersamaan dengan chime; kalau gagal, suara browser bahasa Indonesia dengan kecepatan 0,9. Kode "A-012" diucapkan "A 12". Panggilan diantrikan, tidak saling memotong.
+- **Suara:** chime dua nada sinus (659,25 Hz lalu 523,25 Hz, jeda 0,45 detik) diikuti kalimat panggilan. Kalimat diambil sebagai file WAV dari server (`/api/v1/tts/announcement`: sambungan klip rekaman penyiar, atau Piper bila klip kurang), diunduh bersamaan dengan chime; kalau gagal, suara browser bahasa Indonesia dengan kecepatan 0,9. Kode "A-012" diucapkan "A 12". Panggilan diantrikan, tidak saling memotong.
 
 ### Rambu Loket
 Nama loket (Body Large, maksimal dua baris) di atas, lalu kode aktif (Title Code) dan label status; jika tidak ada tiket, "Belum ada" dalam `ink-soft`.

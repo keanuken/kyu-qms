@@ -13,6 +13,8 @@ module.exports = {
   timezone: process.env.TZ ?? 'Asia/Jakarta',
   jwtSecret: process.env.JWT_SECRET ?? 'kyu-dev-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '12h',
+  // Klip rekaman suara panggilan (WAV), satu file per kata atau frasa.
+  voiceClipsDir: process.env.VOICE_CLIPS_DIR ?? './data/suara',
   // Piper (TTS offline). Model suara *.onnx + *.onnx.json ditaruh di voicesDir.
   piper: {
     bin: process.env.PIPER_BIN ?? 'piper',
