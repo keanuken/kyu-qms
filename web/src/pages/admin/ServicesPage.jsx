@@ -15,6 +15,7 @@ import {
   TextInput,
 } from '@mantine/core'
 import { request, useResource } from '../../app/api.js'
+import { ResetQueueModal } from '../../app/ResetQueueModal.jsx'
 import { ActiveBadge, FormDrawer, PageHeader, PrefixPlate, ResourceState } from './parts.jsx'
 import classes from './admin.module.css'
 
@@ -84,6 +85,7 @@ export default function ServicesPage() {
   const services = useResource('/services?includeInactive=true')
   const [editing, setEditing] = useState(null)
   const [form, setForm] = useState(EMPTY_SERVICE)
+  const [resetting, setResetting] = useState(null)
 
   function open(service) {
     setEditing(service ?? 'new')
@@ -152,9 +154,14 @@ export default function ServicesPage() {
                           <ActiveBadge active={service.isActive} />
                         </Table.Td>
                         <Table.Td ta="right" className={classes.actionCell}>
-                          <Button variant="default" size="sm" onClick={() => open(service)}>
-                            Ubah
-                          </Button>
+                          <Group gap="xs" justify="flex-end" wrap="nowrap">
+                            <Button variant="subtle" color="gray" size="sm" onClick={() => setResetting(service)}>
+                              Reset antrean
+                            </Button>
+                            <Button variant="default" size="sm" onClick={() => open(service)}>
+                              Ubah
+                            </Button>
+                          </Group>
                         </Table.Td>
                       </Table.Tr>
                     ))}
@@ -164,6 +171,12 @@ export default function ServicesPage() {
           )
         }
       </ResourceState>
+
+      <ResetQueueModal
+        opened={resetting !== null}
+        onClose={() => setResetting(null)}
+        services={resetting ? [resetting] : []}
+      />
 
       <FormDrawer
         opened={editing !== null}

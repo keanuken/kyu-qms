@@ -123,6 +123,8 @@ const listTickets = z.object({
   status: z.enum(['waiting', 'called', 'serving', 'done', 'skipped', 'transferred']).optional(),
   serviceId: id.optional(),
   servicePointId: id.optional(),
+  // current = hanya tiket sejak reset antrian terakhir di layanannya.
+  session: z.enum(['current']).optional(),
   limit: z.coerce.number().int().min(1).max(500).default(100),
 })
 

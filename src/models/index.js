@@ -3,6 +3,7 @@ const Service = require('./service')
 const ServicePoint = require('./servicePoint')
 const User = require('./user')
 const QueueSequence = require('./queueSequence')
+const QueueReset = require('./queueReset')
 const Ticket = require('./ticket')
 const TicketEvent = require('./ticketEvent')
 const Webhook = require('./webhook')
@@ -38,6 +39,7 @@ module.exports = {
   ServicePoint,
   User,
   QueueSequence,
+  QueueReset,
   Ticket,
   TicketEvent,
   Webhook,

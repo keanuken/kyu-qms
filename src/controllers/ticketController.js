@@ -1,5 +1,5 @@
 const { AppError } = require('../errors')
-const { Ticket } = require('../models')
+const { QueueReset, Ticket } = require('../models')
 const validators = require('../validators')
 const clock = require('../services/clock')
 const events = require('../services/events')
@@ -39,7 +39,10 @@ async function list(req, res) {
     order: [['id', 'ASC']],
     limit: filters.limit,
   })
-  res.json({ data: tickets })
+  if (filters.session !== 'current') return res.json({ data: tickets })
+
+  const boundaries = await QueueReset.boundaries(where.queueDate)
+  res.json({ data: tickets.filter((ticket) => QueueReset.inCurrentQueue(ticket, boundaries)) })
 }
 
 async function show(req, res) {

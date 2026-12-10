@@ -6,6 +6,7 @@ const clock = require('../services/clock')
 const Service = require('./service')
 const ServicePoint = require('./servicePoint')
 const QueueSequence = require('./queueSequence')
+const QueueReset = require('./queueReset')
 const TicketEvent = require('./ticketEvent')
 
 const TICKET_STATUSES = ['waiting', 'called', 'serving', 'done', 'skipped', 'transferred']
@@ -39,12 +40,15 @@ class Ticket extends Model {
       }
 
       const ticketNumber = source === 'card' ? number : await QueueSequence.next(serviceId, queueDate, transaction)
+      // Setelah reset, kode mulai lagi dari 001 walau nomor internal tetap naik (lihat QueueReset).
+      const reset = source === 'card' ? null : await QueueReset.latest(serviceId, queueDate, transaction)
+      const shownNumber = ticketNumber - (reset?.afterNumber ?? 0)
       const ticket = await Ticket.create(
         {
           serviceId,
           queueDate,
           number: ticketNumber,
-          code: `${service.prefix}-${String(ticketNumber).padStart(3, '0')}`,
+          code: `${service.prefix}-${String(shownNumber).padStart(3, '0')}`,
           source,
           customerName,
           customerPhone,
@@ -112,9 +116,52 @@ class Ticket extends Model {
     return ticketId ? Ticket.findDetailed(ticketId) : null
   }
 
+  // Mulai antrian baru untuk satu layanan, misalnya saat ganti shift. Nomor yang masih menunggu
+  // ditutup sebagai dilewati, dan nomor berikutnya kembali dari 001. Ditolak selama masih ada
+  // nomor layanan ini di loket, supaya tidak ada dua kode sama yang aktif bersamaan.
+  static async resetQueue({ serviceId, userId }) {
+    const closedIds = await writeTransaction(async (transaction) => {
+      const service = await Service.findByPk(serviceId, { transaction })
+      if (!service) throw new AppError(404, 'Layanan tidak ditemukan', 'SERVICE_NOT_FOUND')
+
+      const queueDate = clock.today()
+      const ongoing = await Ticket.findOne({
+        where: { serviceId, queueDate, status: ['called', 'serving'] },
+        include: ['servicePoint'],
+        transaction,
+      })
+      if (ongoing) {
+        const where = ongoing.servicePoint ? ` di ${ongoing.servicePoint.name}` : ''
+        throw new AppError(409, `Selesaikan atau lewati ${ongoing.code}${where} dulu`, 'QUEUE_BUSY')
+      }
+
+      const waiting = await Ticket.findAll({ where: { serviceId, queueDate, status: 'waiting' }, transaction })
+      const finishedAt = new Date()
+      for (const ticket of waiting) {
+        await Ticket.update({ status: 'skipped', finishedAt }, { where: { id: ticket.id, status: 'waiting' }, transaction })
+        await TicketEvent.create({ ticketId: ticket.id, type: 'ticket.skipped', userId }, { transaction })
+      }
+
+      const sequence = await QueueSequence.findOne({ where: { serviceId, queueDate }, transaction })
+      await QueueReset.create(
+        {
+          serviceId,
+          queueDate,
+          afterNumber: sequence?.lastNumber ?? 0,
+          afterTicketId: (await Ticket.max('id', { transaction })) ?? 0,
+          userId,
+        },
+        { transaction },
+      )
+      return waiting.map((ticket) => ticket.id)
+    })
+
+    return Ticket.findAll({ where: { id: closedIds }, include: ['service', 'servicePoint'] })
+  }
+
   static async board() {
     const queueDate = clock.today()
-    const [servicePoints, services, activeTickets, waitingCounts, recentCalls, recentDone] = await Promise.all([
+    const [servicePoints, services, activeTickets, waitingCounts, recentCalls, recentDone, boundaries] = await Promise.all([
       ServicePoint.findAll({ where: { isActive: true }, order: [['id', 'ASC']] }),
       Service.findAll({ where: { isActive: true }, order: [['prefix', 'ASC']] }),
       Ticket.findAll({ where: { queueDate, status: ['called', 'serving'] }, include: ['service'] }),
@@ -123,15 +170,18 @@ class Ticket extends Model {
         where: { queueDate, calledAt: { [Op.ne]: null } },
         include: ['servicePoint'],
         order: [['calledAt', 'DESC']],
-        limit: 6,
+        limit: 40,
       }),
       // Cukup banyak untuk mengisi sisa kolom TV; yang tidak muat disembunyikan layar.
       Ticket.findAll({
         where: { queueDate, status: 'done' },
         order: [['finishedAt', 'DESC']],
-        limit: 30,
+        limit: 60,
       }),
+      QueueReset.boundaries(queueDate),
     ])
+    // Kode bisa berulang setelah reset, jadi riwayat dari antrian sebelumnya tidak ikut ditampilkan.
+    const current = (ticket) => QueueReset.inCurrentQueue(ticket, boundaries)
 
     const waitingByService = new Map(waitingCounts.map((row) => [row.serviceId, row.count]))
 
@@ -152,12 +202,15 @@ class Ticket extends Model {
         name: service.name,
         waiting: waitingByService.get(service.id) ?? 0,
       })),
-      recentCalls: recentCalls.map((ticket) => ({
+      recentCalls: recentCalls.filter(current).slice(0, 6).map((ticket) => ({
         code: ticket.code,
         servicePoint: ticket.servicePoint?.name ?? null,
         calledAt: ticket.calledAt,
       })),
-      recentDone: recentDone.map((ticket) => ({ code: ticket.code, finishedAt: ticket.finishedAt })),
+      recentDone: recentDone
+        .filter(current)
+        .slice(0, 30)
+        .map((ticket) => ({ code: ticket.code, finishedAt: ticket.finishedAt })),
     }
   }
 
@@ -223,6 +276,9 @@ class Ticket extends Model {
     }
     if (this.queueDate !== clock.today()) {
       throw new AppError(409, 'Tiket ini bukan antrian hari ini', 'TICKET_EXPIRED')
+    }
+    if (!QueueReset.inCurrentQueue(this, await QueueReset.boundaries(this.queueDate))) {
+      throw new AppError(409, 'Tiket ini dari antrian sebelum direset', 'TICKET_EXPIRED')
     }
 
     await writeTransaction(async (transaction) => {

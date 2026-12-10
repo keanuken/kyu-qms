@@ -357,6 +357,41 @@ test('suara panggilan disambung dari klip rekaman, Piper hanya cadangan', async 
   assert.ok(missing.body.error.message.includes('b, tiga'), missing.body.error.message)
 })
 
+test('reset antrian: kode mulai lagi dari 001, sisa antrian lama ditutup', async () => {
+  const take = () => request(app).post('/api/v1/tickets').send({ serviceId: registrationId })
+  const resetQueue = () => asOperator(request(app).post(`/api/v1/services/${registrationId}/reset-queue`))
+  const old = (await take()).body.data
+  assert.notEqual(old.code, 'A-001')
+
+  const called = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
+  const busy = await resetQueue()
+  assert.equal(busy.status, 409)
+  assert.equal(busy.body.error.code, 'QUEUE_BUSY')
+  await asOperator(request(app).post(`/api/v1/tickets/${called.body.data.id}/skip`))
+
+  assert.equal((await request(app).post(`/api/v1/services/${registrationId}/reset-queue`)).status, 401)
+  const reset = await resetQueue()
+  assert.equal(reset.status, 200)
+  assert.ok(reset.body.data.closed.includes(old.code))
+
+  const fresh = (await take()).body.data
+  assert.equal(fresh.code, 'A-001')
+  assert.equal((await take()).body.data.code, 'A-002')
+
+  const skipped = await asOperator(request(app).get('/api/v1/tickets').query({ status: 'skipped', session: 'current' }))
+  assert.deepEqual(skipped.body.data.filter((ticket) => ticket.serviceId === registrationId), [])
+  const oldCall = await asOperator(request(app).post(`/api/v1/tickets/${old.id}/call`)).send({ servicePointId: counterId })
+  assert.equal(oldCall.body.error.code, 'TICKET_EXPIRED')
+
+  const display = (await request(app).get('/api/v1/display')).body.data
+  assert.equal(display.services.find((service) => service.id === registrationId).waiting, 2)
+  assert.ok(display.recentCalls.every((item) => !item.code.startsWith('A-')), 'riwayat sebelum reset disembunyikan')
+  assert.ok(display.recentDone.every((item) => !item.code.startsWith('A-')))
+
+  const next = await asOperator(request(app).post(`/api/v1/service-points/${counterId}/call-next`))
+  assert.equal(next.body.data.code, 'A-001')
+})
+
 test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () => {
   const built = fs.existsSync(path.join(__dirname, '../web/dist/tv.html'))
   for (const url of ['/tv', '/kiosk', '/ambil', '/lacak/abc123', '/login', '/petugas', '/admin/layanan']) {

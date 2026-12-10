@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Alert, Button, Center, Loader, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core'
+import { Alert, Button, Center, Group, Loader, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import { Link, Navigate, useOutletContext } from 'react-router'
 import { io } from 'socket.io-client'
 import { request } from '../../app/api.js'
 import { lastOpenedPoint } from '../../app/AppFrame.jsx'
 import { PrefixPlate } from '../../app/PrefixPlate.jsx'
+import { ResetQueueModal } from '../../app/ResetQueueModal.jsx'
 import { TicketPanel, transferOrigin } from './TicketPanel.jsx'
 import { NewTicketDrawer } from './NewTicketDrawer.jsx'
 import classes from './operator.module.css'
@@ -130,8 +131,9 @@ function useDeskData(point) {
       const serviceIds = serviceKey.split(',').map(Number)
       const [mine, waiting, skipped] = await Promise.all([
         request(`/tickets?servicePointId=${point.id}&limit=500`),
-        request('/tickets?status=waiting&limit=500'),
-        request('/tickets?status=skipped&limit=500'),
+        request('/tickets?status=waiting&session=current&limit=500'),
+        // Nomor dari antrian sebelum reset tidak bisa dipanggil lagi, jadi tidak ditampilkan.
+        request('/tickets?status=skipped&session=current&limit=500'),
       ])
       const served = (ticket) => serviceIds.includes(ticket.serviceId)
       setState({
@@ -158,7 +160,7 @@ function useDeskData(point) {
     socket.on('disconnect', () => setConnected(false))
     // Event dari loket lain juga mengubah daftar menunggu, jadi semua event tiket memicu muat ulang.
     socket.onAny((event) => {
-      if (!event.startsWith('ticket.')) return
+      if (!event.startsWith('ticket.') && event !== 'queue.reset') return
       clearTimeout(timer)
       timer = setTimeout(load, 200)
     })
@@ -252,6 +254,8 @@ function Desk({ point, services, active }) {
           showService={point.services.length > 1}
           now={now}
           services={services}
+          pointServices={point.services}
+          onReset={desk.reload}
           {...callProps}
         />
         <SkippedList tickets={desk.skipped} showService={point.services.length > 1} services={services} {...callProps} />
@@ -316,8 +320,9 @@ function SkippedList({ tickets, showService, services, ...callProps }) {
   )
 }
 
-function WaitingList({ tickets, showService, now, services, ...callProps }) {
+function WaitingList({ tickets, showService, now, services, pointServices, onReset, ...callProps }) {
   const [drawerOpened, drawer] = useDisclosure(false)
+  const [resetOpened, resetModal] = useDisclosure(false)
   const minutes = (ticket) => Math.max(0, Math.floor((now - new Date(ticket.createdAt).getTime()) / 60000))
 
   return (
@@ -326,12 +331,19 @@ function WaitingList({ tickets, showService, now, services, ...callProps }) {
         <h2 className={classes.sectionTitle}>
           Menunggu <span className={classes.waitingCount}>{tickets.length}</span>
         </h2>
-        {/* Untuk pelanggan tanpa HP: nomor dibuatkan petugas dan langsung masuk daftar ini. */}
-        <Button variant="default" size="xs" onClick={drawer.open}>
-          Ambil nomor
-        </Button>
+        <Group gap="xs">
+          {/* Ganti shift: nomor mulai lagi dari 001. Jarang dipakai, jadi tidak menonjol. */}
+          <Button variant="subtle" color="gray" size="xs" onClick={resetModal.open}>
+            Reset antrean
+          </Button>
+          {/* Untuk pelanggan tanpa HP: nomor dibuatkan petugas dan langsung masuk daftar ini. */}
+          <Button variant="default" size="xs" onClick={drawer.open}>
+            Ambil nomor
+          </Button>
+        </Group>
       </div>
       <NewTicketDrawer opened={drawerOpened} onClose={drawer.close} services={services} />
+      <ResetQueueModal opened={resetOpened} onClose={resetModal.close} services={pointServices} onReset={onReset} />
       {tickets.length === 0 ? (
         <Text size="sm" c="dimmed" p="md">
           Belum ada yang menunggu. Nomor baru muncul di sini otomatis.

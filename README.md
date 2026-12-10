@@ -34,6 +34,7 @@ Semua cara masuk ke antrian yang sama. Pelanggan yang scan QR bisa melihat posis
 3. Layar TV menampilkan nomor dan nama loket, lalu suara memanggil: *"Nomor antrian A-012, silakan ke Loket 2"*.
 4. Petugas menandai pelanggan **dilayani**, lalu **selesai**. Kalau pelanggan tidak datang setelah dipanggil ulang, tiket bisa **dilewati**.
 5. Kalau pelanggan perlu pindah layanan (misalnya dari Pendaftaran ke Pembayaran), tiket bisa **ditransfer** dengan nomor yang sama.
+6. Nomor antrian kembali ke 001 otomatis setiap tengah malam. Untuk ganti shift di tengah hari, petugas atau admin bisa menekan **Reset antrean**: nomor berikutnya mulai lagi dari 001 dan nomor yang masih menunggu ditutup.
 
 ## Instalasi
 

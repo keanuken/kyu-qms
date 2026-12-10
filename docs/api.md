@@ -93,6 +93,7 @@ Layanan adalah jenis antrian, misalnya *Pendaftaran* (prefix `A`), *Pembayaran* 
 | `GET` | `/services` | publik | Layanan aktif + `isOpenNow`. Admin bisa tambah `?includeInactive=true` |
 | `POST` | `/services` | admin | Tambah layanan |
 | `PATCH` | `/services/:id` | admin | Ubah sebagian field |
+| `POST` | `/services/:id/reset-queue` | login (admin dan petugas) | Reset antrian layanan ini, lihat di bawah |
 
 Field penting:
 
@@ -114,6 +115,18 @@ Contoh layanan restoran yang meminta jumlah orang:
 ```
 
 Tipe field: `text`, `number`, `select` (wajib ada `options`).
+
+### `POST /services/:id/reset-queue` 🔒
+
+Mulai antrian baru untuk layanan ini di tengah hari, misalnya saat ganti shift. Nomor otomatis juga kembali ke 001 setiap tengah malam (zona waktu `TZ`) tanpa perlu reset.
+
+- Kode tiket berikutnya mulai lagi dari `001` (misalnya `SP-001`). Kolom `number` tetap naik karena unik per layanan per hari; yang dimulai ulang hanya `code`.
+- Tiket yang masih `waiting` ditutup menjadi `skipped` (event `ticket.skipped` untuk tiap tiket) dan tidak bisa dipanggil lagi (`POST /tickets/:id/call` membalas `409 TICKET_EXPIRED`).
+- Ditolak dengan `409 QUEUE_BUSY` selama masih ada tiket layanan ini yang `called` atau `serving`, supaya tidak ada dua kode sama yang aktif bersamaan.
+- Riwayat sebelum reset tidak ditampilkan lagi di `GET /display` (`recentCalls`, `recentDone`) dan di `GET /tickets?session=current`.
+- Kuota harian (`dailyQuota`) tetap dihitung per hari, bukan per antrian.
+
+Response: `{ "data": { "serviceId": 3, "closed": ["SP-005", "SP-006"] } }`. Realtime: `queue.reset` dengan payload `{ serviceId }`.
 
 ---
 
@@ -180,7 +193,7 @@ Event: `ticket.created`.
 
 ### `GET /tickets` 🔒
 
-Daftar tiket. Query opsional: `date` (`YYYY-MM-DD`, default hari ini), `status`, `serviceId`, `servicePointId`, `limit` (default 100, maks 500).
+Daftar tiket. Query opsional: `date` (`YYYY-MM-DD`, default hari ini), `status`, `serviceId`, `servicePointId`, `session` (`current` = hanya tiket sejak reset antrian terakhir layanannya), `limit` (default 100, maks 500).
 
 ### `GET /tickets/:id` 🔒
 
@@ -295,7 +308,7 @@ socket.on('ticket.called', ({ ticket }) => {
 
 Isi `ticket` di realtime: `id`, `publicId`, `code`, `status`, `serviceId`, `serviceName`, `servicePointId`, `servicePointName`, `recallCount`.
 
-Selain event tiket, ada `settings.updated` dengan payload `{ settings }` (isi sama dengan `GET /settings`) setiap kali admin menyimpan pengaturan. Layar TV, kiosk, dan halaman lacak memakainya supaya sumber suara, kalimat panggilan, nama, dan logo usaha langsung berlaku tanpa memuat ulang layar. Event ini tidak dikirim ke webhook.
+Selain event tiket, ada `settings.updated` dengan payload `{ settings }` (isi sama dengan `GET /settings`) setiap kali admin menyimpan pengaturan. Layar TV, kiosk, dan halaman lacak memakainya supaya sumber suara, kalimat panggilan, nama, dan logo usaha langsung berlaku tanpa memuat ulang layar. Event ini tidak dikirim ke webhook. Setelah reset antrian ada `queue.reset` dengan payload `{ serviceId }`; tiket yang ditutup tetap dikirim satu per satu sebagai `ticket.skipped`.
 
 ---
 

@@ -83,6 +83,8 @@ stateDiagram-v2
 erDiagram
   SERVICES ||--o{ TICKETS : punya
   SERVICES ||--o{ QUEUE_SEQUENCES : counter_harian
+  SERVICES ||--o{ QUEUE_RESETS : reset_antrian
+  USERS |o--o{ QUEUE_RESETS : mereset
   SERVICES }o--o{ SERVICE_POINTS : service_point_services
   SERVICE_POINTS |o--o{ TICKETS : memanggil
   USERS |o--o{ TICKETS : melayani
@@ -122,6 +124,15 @@ erDiagram
     int service_id PK, FK
     date queue_date PK
     int last_number
+  }
+  QUEUE_RESETS {
+    int id PK
+    int service_id FK
+    date queue_date
+    int after_number "kode = number - after_number"
+    int after_ticket_id "tiket lebih lama milik antrian sebelumnya"
+    int user_id FK
+    datetime created_at
   }
   TICKETS {
     int id PK

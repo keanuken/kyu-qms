@@ -24,7 +24,7 @@ Simpan nilai `secret` dari response. Secret ini dipakai untuk memastikan request
 | `ticket.recalled` | Tiket dipanggil ulang |
 | `ticket.serving` | Pelanggan datang dan mulai dilayani |
 | `ticket.done` | Pelayanan selesai |
-| `ticket.skipped` | Pelanggan tidak datang, tiket dilewati |
+| `ticket.skipped` | Pelanggan tidak datang, tiket dilewati. Juga dikirim untuk tiap tiket menunggu yang ditutup saat antrian layanan direset |
 | `ticket.transferred` | Tiket dipindah ke layanan lain (tiket lama) |
 | `webhook.test` | Hanya dari `POST /webhooks/:id/test` |
 

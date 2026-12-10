@@ -350,7 +350,7 @@ export default function TvPage() {
       setSettings(value)
     })
     socket.onAny((event, payload) => {
-      if (!event.startsWith('ticket.')) return
+      if (!event.startsWith('ticket.') && event !== 'queue.reset') return
       // Beberapa event bisa datang hampir bersamaan (transfer = 2 event), cukup muat ulang sekali.
       clearTimeout(reloadTimer)
       reloadTimer = setTimeout(load, 150)

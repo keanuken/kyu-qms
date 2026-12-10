@@ -417,6 +417,26 @@ paths:
                   data: { $ref: '#/components/schemas/Service' }
         '404': { $ref: '#/components/responses/Error' }
 
+  /services/{id}/reset-queue:
+    post:
+      tags: [Services]
+      summary: Reset antrian layanan (admin dan petugas)
+      description: |
+        Mulai antrian baru di tengah hari, misalnya ganti shift. Kode tiket berikutnya mulai lagi dari 001,
+        tiket yang masih menunggu ditutup menjadi skipped (event ticket.skipped per tiket), dan riwayat
+        sebelum reset tidak ditampilkan lagi di layar. Realtime: queue.reset { serviceId }.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: { serviceId: 3, closed: [SP-005, SP-006] } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: 'QUEUE_BUSY: masih ada tiket layanan ini yang dipanggil atau dilayani', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
   /service-points:
     get:
       tags: [Service points]
@@ -532,6 +552,7 @@ paths:
         - { name: status, in: query, schema: { type: string, enum: [waiting, called, serving, done, skipped, transferred] } }
         - { name: serviceId, in: query, schema: { type: integer } }
         - { name: servicePointId, in: query, schema: { type: integer }, description: Tiket yang dipanggil atau dilayani di loket ini }
+        - { name: session, in: query, schema: { type: string, enum: [current] }, description: Hanya tiket sejak reset antrian terakhir layanannya }
         - { name: limit, in: query, schema: { type: integer, default: 100, maximum: 500 } }
       responses:
         '200':
