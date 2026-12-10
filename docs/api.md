@@ -222,6 +222,7 @@ Publik. Semua data yang dibutuhkan layar TV dalam satu request:
 - `servicePoints`: setiap titik layanan beserta tiket yang sedang dipanggil/dilayani
 - `services`: jumlah antrian `waiting` per layanan
 - `recentCalls`: 6 panggilan terakhir
+- `recentDone`: sampai 30 tiket yang terakhir selesai hari ini (`code`, `finishedAt`), terbaru di depan
 - `businessName` dan `ttsTemplate` untuk teks suara panggilan
 
 Layar TV sebaiknya memuat endpoint ini sekali, lalu mendengarkan event Socket.IO (lihat di bawah) untuk update berikutnya.

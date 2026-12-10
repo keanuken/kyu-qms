@@ -705,6 +705,8 @@ paths:
                     - { id: 1, prefix: A, name: Pendaftaran, waiting: 7 }
                   recentCalls:
                     - { code: A-012, servicePoint: Loket 1, calledAt: '2026-12-10T02:15:00.000Z' }
+                  recentDone:
+                    - { code: A-011, finishedAt: '2026-12-10T02:14:10.000Z' }
 
   /webhooks:
     get:

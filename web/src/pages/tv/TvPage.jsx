@@ -145,12 +145,20 @@ function PointBoard({ points }) {
 }
 
 const MAX_FIT_LEVEL = 3
+// Rambu selesai baru berguna kalau minimal dua baris nomor terlihat.
+const DONE_MIN_VMIN = 10.5
 
 function overflows(side) {
   // Layar berdiri: kolom samping tidak boleh memakan lebih dari separuh layar, supaya nomor utama tetap besar.
   if (window.innerHeight > window.innerWidth) return side.offsetHeight > window.innerHeight * 0.45
   if (side.scrollHeight > side.clientHeight + 1) return true
-  return Array.prototype.some.call(side.children, (child) => child.scrollHeight > child.clientHeight + 1)
+  const doneList = side.querySelector(`.${styles.doneList}`)
+  if (doneList && doneList.clientHeight < vmin() * DONE_MIN_VMIN) return true
+  // Rambu selesai memang mengisi sisa ruang dan memotong isinya sendiri, jadi tidak dihitung.
+  return Array.prototype.some.call(
+    side.children,
+    (child) => child.className.split(' ').indexOf(styles.done) === -1 && child.scrollHeight > child.clientHeight + 1,
+  )
 }
 
 // Jumlah loket dan layanan berbeda di tiap usaha, jadi kolom samping dipadatkan bertahap sampai muat:
@@ -191,6 +199,41 @@ function WaitingSign({ services }) {
             <span className={styles.waitingName}>{service.name}</span>
             <span className={styles.waitingCount}>{service.waiting}</span>
             <span className={styles.waitingUnit}>orang</span>
+          </li>
+        ))}
+      </ul>
+    </Sign>
+  )
+}
+
+// Mengisi sisa kolom samping. Nomor yang tidak muat disembunyikan dari belakang (yang paling lama selesai),
+// jadi jumlahnya mengikuti ruang yang tersisa setelah loket sibuk dan daftar menunggu.
+function DoneSign({ tickets }) {
+  const listRef = useRef(null)
+  const [empty, setEmpty] = useState(false)
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const items = Array.prototype.slice.call(list.children)
+    items.forEach((item) => {
+      item.style.display = ''
+    })
+    let shown = 0
+    items.forEach((item) => {
+      if (item.offsetTop + item.offsetHeight > list.clientHeight) item.style.display = 'none'
+      else shown += 1
+    })
+    if (empty !== (shown === 0)) setEmpty(shown === 0)
+  })
+
+  return (
+    <Sign className={`${styles.done} ${empty ? styles.doneEmpty : ''}`}>
+      <h2 className={styles.waitingTitle}>Selesai</h2>
+      <ul className={styles.doneList} ref={listRef}>
+        {tickets.map((ticket) => (
+          <li key={`${ticket.code}-${ticket.finishedAt}`} className={styles.doneCode}>
+            {ticket.code}
           </li>
         ))}
       </ul>
@@ -387,7 +430,7 @@ export default function TvPage() {
 
       <div className={styles.body}>
         <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} waiting={waitingTotal} />
-        {(showPoints || display.services.length > 0) && (
+        {(showPoints || display.services.length > 0 || display.recentDone.length > 0) && (
           <div className={sideClass} ref={sideRef}>
             {showPoints && level >= 1 && <PointBoard points={busyPoints} />}
             {showPoints && level === 0 && (
@@ -398,6 +441,7 @@ export default function TvPage() {
               </div>
             )}
             {display.services.length > 0 && <WaitingSign services={display.services} />}
+            {display.recentDone.length > 0 && <DoneSign tickets={display.recentDone} />}
           </div>
         )}
       </div>

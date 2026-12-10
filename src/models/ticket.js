@@ -114,7 +114,7 @@ class Ticket extends Model {
 
   static async board() {
     const queueDate = clock.today()
-    const [servicePoints, services, activeTickets, waitingCounts, recentCalls] = await Promise.all([
+    const [servicePoints, services, activeTickets, waitingCounts, recentCalls, recentDone] = await Promise.all([
       ServicePoint.findAll({ where: { isActive: true }, order: [['id', 'ASC']] }),
       Service.findAll({ where: { isActive: true }, order: [['prefix', 'ASC']] }),
       Ticket.findAll({ where: { queueDate, status: ['called', 'serving'] }, include: ['service'] }),
@@ -124,6 +124,12 @@ class Ticket extends Model {
         include: ['servicePoint'],
         order: [['calledAt', 'DESC']],
         limit: 6,
+      }),
+      // Cukup banyak untuk mengisi sisa kolom TV; yang tidak muat disembunyikan layar.
+      Ticket.findAll({
+        where: { queueDate, status: 'done' },
+        order: [['finishedAt', 'DESC']],
+        limit: 30,
       }),
     ])
 
@@ -151,6 +157,7 @@ class Ticket extends Model {
         servicePoint: ticket.servicePoint?.name ?? null,
         calledAt: ticket.calledAt,
       })),
+      recentDone: recentDone.map((ticket) => ({ code: ticket.code, finishedAt: ticket.finishedAt })),
     }
   }
 

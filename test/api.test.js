@@ -160,6 +160,7 @@ test('layar display menampilkan jumlah antrian per layanan', async () => {
   const registration = res.body.data.services.find((service) => service.prefix === 'A')
   assert.equal(registration.waiting, 19)
   assert.ok(res.body.data.recentCalls.length > 0)
+  assert.deepEqual(res.body.data.recentDone.map((ticket) => ticket.code), ['A-001'])
 })
 
 test('petugas mendahulukan nomor tertentu dan memanggil lagi nomor yang dilewati', async () => {
