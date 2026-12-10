@@ -72,8 +72,11 @@ Kyu berjalan di `http://localhost:3000`. Semua tampilan dan API ada di satu port
 | Kiosk | `/kiosk` |
 | Ambil tiket (QR) | `/ambil` |
 | Lacak tiket | `/lacak/<publicId>` |
+| Masuk (petugas dan admin) | `/login` |
 | Petugas | `/petugas` |
 | Admin | `/admin` |
+
+Alamat `/` langsung membuka halaman masuk. Petugas dan admin masuk dari halaman yang sama lalu dibawa ke halaman petugas; admin membuka dashboard dari menu **Pengaturan**.
 
 Saat pertama kali jalan, akun admin dibuat otomatis dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env`.
 
