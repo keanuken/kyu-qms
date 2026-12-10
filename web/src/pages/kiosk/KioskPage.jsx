@@ -112,6 +112,7 @@ function useKioskData() {
       loadWaiting()
     })
     socket.on('disconnect', () => setConnected(false))
+    socket.on('settings.updated', ({ settings: value }) => setSettings(value))
     socket.onAny((event) => {
       if (!event.startsWith('ticket.')) return
       clearTimeout(reloadTimer)

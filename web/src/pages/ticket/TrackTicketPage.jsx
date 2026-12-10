@@ -43,6 +43,10 @@ export default function TrackTicketPage() {
       load()
     })
     socket.on('disconnect', () => setConnected(false))
+    socket.on('settings.updated', ({ settings: value }) => {
+      settingsRef.current = value
+      setSettings(value)
+    })
     socket.onAny((event) => {
       if (!event.startsWith('ticket.')) return
       clearTimeout(reloadTimer)

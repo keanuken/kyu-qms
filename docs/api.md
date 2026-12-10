@@ -293,6 +293,8 @@ socket.on('ticket.called', ({ ticket }) => {
 
 Isi `ticket` di realtime: `id`, `publicId`, `code`, `status`, `serviceId`, `serviceName`, `servicePointId`, `servicePointName`, `recallCount`.
 
+Selain event tiket, ada `settings.updated` dengan payload `{ settings }` (isi sama dengan `GET /settings`) setiap kali admin menyimpan pengaturan. Layar TV, kiosk, dan halaman lacak memakainya supaya sumber suara, kalimat panggilan, nama, dan logo usaha langsung berlaku tanpa memuat ulang layar. Event ini tidak dikirim ke webhook.
+
 ---
 
 ## Health check

@@ -170,6 +170,11 @@ export default function TvPage() {
       load()
     })
     socket.on('disconnect', () => setConnected(false))
+    // Pengaturan baru (misalnya sumber suara) harus berlaku di panggilan berikutnya, bukan setelah TV dimuat ulang.
+    socket.on('settings.updated', ({ settings: value }) => {
+      settingsRef.current = value
+      setSettings(value)
+    })
     socket.onAny((event, payload) => {
       if (!event.startsWith('ticket.')) return
       // Beberapa event bisa datang hampir bersamaan (transfer = 2 event), cukup muat ulang sekali.

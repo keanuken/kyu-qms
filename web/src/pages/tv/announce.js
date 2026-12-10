@@ -73,7 +73,9 @@ function speak(text, lang) {
 
 function fetchAnnouncement(code, servicePointName) {
   const query = `code=${encodeURIComponent(code)}&servicePoint=${encodeURIComponent(servicePointName ?? '')}`
-  return fetch(`/api/v1/tts/announcement?${query}`).then((response) => {
+  // Versi lama server mengirim suara ini dengan cache sehari, jadi browser bisa terus memutar suara
+  // Piper lama walau sumber suara sudah diganti. no-store memaksa selalu bertanya ke server.
+  return fetch(`/api/v1/tts/announcement?${query}`, { cache: 'no-store' }).then((response) => {
     if (!response.ok) throw new Error(`TTS ${response.status}`)
     return response.arrayBuffer()
   })
