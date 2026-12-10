@@ -1,0 +1,29 @@
+/* Pelat prefix: sama dengan pelat di layar TV, dibalik warnanya untuk latar terang. */
+.plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 2px 6px 0;
+  border-radius: 5px;
+  background: #0b4f9e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.plateMuted {
+  background: var(--mantine-color-gray-2);
+  color: var(--mantine-color-gray-7);
+}
+
+.large {
+  min-width: 44px;
+  height: 34px;
+  padding: 3px 8px 0;
+  border-radius: 6px;
+  font-size: 20px;
+}

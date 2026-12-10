@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { Alert, Badge, Button, Center, Drawer, Group, Loader, Stack, Text, Title } from '@mantine/core'
 import classes from './admin.module.css'
 
-export function PrefixPlate({ prefix, muted = false }) {
-  return <span className={muted ? `${classes.plate} ${classes.plateMuted}` : classes.plate}>{prefix}</span>
-}
+export { PrefixPlate } from '../../app/PrefixPlate.jsx'
 
 export function ActiveBadge({ active }) {
   return active ? (
