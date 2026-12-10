@@ -19,7 +19,7 @@ Batasan: latar gelap, kode 30–40% tinggi layar, tabular-nums, tanpa animasi ge
 
 THESIS: Setiap panggilan adalah rambu petunjuk jurusan: kode antrian sebagai "tujuan", panah dan nama loket sebagai arah. Layar ini menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil.
 
-OWN-WORLD: Latar hijau rambu yang sangat gelap, panel hijau rambu dengan bingkai garis putih di dalam dan sudut membulat, huruf putih Overpass (turunan Highway Gothic) tebal. Kuning rambu peringatan hanya untuk status "sedang dipanggil". Panah digambar sebagai SVG rambu, bukan glyph.
+OWN-WORLD: Latar biru malam, panel biru rambu petunjuk dengan bingkai garis putih di dalam dan sudut membulat, huruf putih Overpass (turunan Highway Gothic) tebal. Kuning rambu peringatan hanya untuk status "sedang dipanggil". Panah digambar sebagai SVG rambu, bukan glyph.
 
 STORY: Pelanggan melihat kode besar dan langsung tahu harus ke loket mana. Loket lain dan jumlah orang yang menunggu terbaca seperti baris jarak di rambu. Saat panggilan baru, layar berbunyi chime + suara TTS dan bingkai panel berkedip kuning.
 
@@ -29,6 +29,6 @@ FORM: rambu petunjuk jurusan (posisi 3 dari 7 kandidat). seed:095e8bef5b7c4a38
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Momen yang diingat: kode raksasa di atas rambu hijau dengan panah ke loket.
+Momen yang diingat: kode raksasa di atas rambu biru dengan panah ke loket.
 
 Belum diputuskan: chime custom per usaha, tampilan video/promosi.

@@ -2,11 +2,11 @@ import { createTheme } from '@mantine/core'
 
 const fontFamily = "Overpass, 'Arial Narrow', sans-serif"
 
-// Hijau rambu dari layar TV. Shade 7 = panel (#0a6a42), dipakai sebagai warna utama.
-const kyu = ['#e9f5ee', '#d2eadc', '#a6d5ba', '#76bf96', '#4dab77', '#2f9963', '#178352', '#0a6a42', '#085737', '#06432b']
+// Biru rambu dari layar TV. Shade 7 = panel (#0b4f9e), dipakai sebagai warna utama.
+const kyu = ['#eaf1fa', '#d3e2f4', '#a9c5e9', '#7aa5db', '#5089cf', '#2f72c3', '#1a5fb1', '#0b4f9e', '#094186', '#08356c']
 
-// Abu-abu ditarik sedikit ke hijau supaya garis dan teks redup tidak terasa dingin di samping hijau rambu.
-const gray = ['#f5f8f6', '#edf2ef', '#dfe7e2', '#cad6cf', '#a9b8af', '#7d9086', '#56695e', '#405047', '#2b3931', '#17231c']
+// Abu-abu ditarik sedikit ke biru supaya garis dan teks redup satu keluarga dengan biru rambu.
+const gray = ['#f3f6fa', '#eaeff5', '#dce3ec', '#c7d1dd', '#a6b2c1', '#7b8aa0', '#54647a', '#3d4b5e', '#283546', '#132033']
 
 export const theme = createTheme({
   primaryColor: 'kyu',
@@ -19,7 +19,7 @@ export const theme = createTheme({
   headings: { fontFamily, fontWeight: '800' },
   defaultRadius: 'md',
   cursorType: 'pointer',
-  black: '#17231c',
+  black: '#132033',
   components: {
     // Huruf kapital bawaan badge terasa seperti label sistem; status cukup ditulis biasa.
     Badge: { defaultProps: { tt: 'none', fw: 600 } },

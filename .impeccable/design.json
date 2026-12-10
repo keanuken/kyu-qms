@@ -1,37 +1,37 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T18:50:57Z",
+  "generatedAt": "2026-12-10T05:24:53Z",
   "title": "Design System: Kyu",
   "extensions": {
     "colorMeta": {
       "ground": {
         "role": "neutral",
-        "displayName": "Hijau Malam",
-        "canonical": "oklch(25.5% 0.050 161.5)",
+        "displayName": "Biru Malam",
+        "canonical": "oklch(22.3% 0.059 255.7)",
         "tonalRamp": [
-          "oklch(15% 0.027 161.5)",
-          "oklch(25% 0.042 161.5)",
-          "oklch(35% 0.054 161.5)",
-          "oklch(45% 0.060 161.5)",
-          "oklch(55% 0.060 161.5)",
-          "oklch(65% 0.054 161.5)",
-          "oklch(80% 0.036 161.5)",
-          "oklch(95% 0.015 161.5)"
+          "oklch(15% 0.027 255.7)",
+          "oklch(25% 0.042 255.7)",
+          "oklch(35% 0.054 255.7)",
+          "oklch(45% 0.060 255.7)",
+          "oklch(55% 0.060 255.7)",
+          "oklch(65% 0.054 255.7)",
+          "oklch(80% 0.036 255.7)",
+          "oklch(95% 0.015 255.7)"
         ]
       },
       "panel": {
         "role": "primary",
-        "displayName": "Hijau Papan Rambu",
-        "canonical": "oklch(46.3% 0.104 158.2)",
+        "displayName": "Biru Papan Rambu",
+        "canonical": "oklch(43.7% 0.143 256.4)",
         "tonalRamp": [
-          "#06432b",
-          "#085737",
-          "#0a6a42",
-          "#178352",
-          "#2f9963",
-          "#76bf96",
-          "#d2eadc",
-          "#e9f5ee"
+          "#08356c",
+          "#094186",
+          "#0b4f9e",
+          "#1a5fb1",
+          "#2f72c3",
+          "#7aa5db",
+          "#d3e2f4",
+          "#eaf1fa"
         ]
       },
       "line": {
@@ -67,31 +67,31 @@
       "ink-soft": {
         "role": "neutral",
         "displayName": "Putih Redup",
-        "canonical": "oklch(90.4% 0.031 159.0)",
+        "canonical": "oklch(90.0% 0.032 251.1)",
         "tonalRamp": [
-          "oklch(15% 0.027 159.0)",
-          "oklch(25% 0.042 159.0)",
-          "oklch(35% 0.054 159.0)",
-          "oklch(45% 0.060 159.0)",
-          "oklch(55% 0.060 159.0)",
-          "oklch(65% 0.054 159.0)",
-          "oklch(80% 0.036 159.0)",
-          "oklch(95% 0.015 159.0)"
+          "oklch(15% 0.027 251.1)",
+          "oklch(25% 0.042 251.1)",
+          "oklch(35% 0.054 251.1)",
+          "oklch(45% 0.060 251.1)",
+          "oklch(55% 0.060 251.1)",
+          "oklch(65% 0.054 251.1)",
+          "oklch(80% 0.036 251.1)",
+          "oklch(95% 0.015 251.1)"
         ]
       },
       "ink-faint": {
         "role": "neutral",
         "displayName": "Putih Samar",
-        "canonical": "oklch(74.6% 0.056 159.0)",
+        "canonical": "oklch(74.7% 0.068 253.5)",
         "tonalRamp": [
-          "oklch(15% 0.027 159.0)",
-          "oklch(25% 0.042 159.0)",
-          "oklch(35% 0.054 159.0)",
-          "oklch(45% 0.060 159.0)",
-          "oklch(55% 0.060 159.0)",
-          "oklch(65% 0.054 159.0)",
-          "oklch(80% 0.036 159.0)",
-          "oklch(95% 0.015 159.0)"
+          "oklch(15% 0.027 253.5)",
+          "oklch(25% 0.042 253.5)",
+          "oklch(35% 0.054 253.5)",
+          "oklch(45% 0.060 253.5)",
+          "oklch(55% 0.060 253.5)",
+          "oklch(65% 0.054 253.5)",
+          "oklch(80% 0.036 253.5)",
+          "oklch(95% 0.015 253.5)"
         ]
       },
       "rule": {
@@ -126,92 +126,98 @@
       },
       "panel-pressed": {
         "role": "primary",
-        "displayName": "Hijau Rambu Ditekan",
-        "canonical": "#085737",
+        "displayName": "Biru Rambu Ditekan",
+        "canonical": "#094186",
         "tonalRamp": [
-          "#06432b",
-          "#085737",
-          "#0a6a42",
-          "#178352",
-          "#2f9963",
-          "#76bf96",
-          "#d2eadc",
-          "#e9f5ee"
+          "#08356c",
+          "#094186",
+          "#0b4f9e",
+          "#1a5fb1",
+          "#2f72c3",
+          "#7aa5db",
+          "#d3e2f4",
+          "#eaf1fa"
         ]
       },
       "panel-deep": {
         "role": "primary",
-        "displayName": "Hijau Rambu Pekat",
-        "canonical": "#06432b",
+        "displayName": "Biru Rambu Pekat",
+        "canonical": "#08356c",
         "tonalRamp": [
-          "#06432b",
-          "#085737",
-          "#0a6a42",
-          "#178352",
-          "#2f9963",
-          "#76bf96",
-          "#d2eadc",
-          "#e9f5ee"
+          "#08356c",
+          "#094186",
+          "#0b4f9e",
+          "#1a5fb1",
+          "#2f72c3",
+          "#7aa5db",
+          "#d3e2f4",
+          "#eaf1fa"
         ]
       },
       "panel-tint": {
         "role": "primary",
-        "displayName": "Hijau Pucat",
-        "canonical": "#d2eadc",
+        "displayName": "Biru Pucat",
+        "canonical": "#d3e2f4",
         "tonalRamp": [
-          "#06432b",
-          "#085737",
-          "#0a6a42",
-          "#178352",
-          "#2f9963",
-          "#76bf96",
-          "#d2eadc",
-          "#e9f5ee"
+          "#08356c",
+          "#094186",
+          "#0b4f9e",
+          "#1a5fb1",
+          "#2f72c3",
+          "#7aa5db",
+          "#d3e2f4",
+          "#eaf1fa"
         ]
+      },
+      "panel-wash": {
+        "role": "primary",
+        "displayName": "Basuhan Biru",
+        "canonical": "oklch(95.5% 0.014 254.6)",
+        "tonalRamp": []
       },
       "selection-tint": {
         "role": "primary",
-        "displayName": "Hijau Seleksi",
-        "canonical": "#a6d5ba",
+        "displayName": "Biru Seleksi",
+        "canonical": "#a9c5e9",
         "tonalRamp": [
-          "#06432b",
-          "#085737",
-          "#0a6a42",
-          "#178352",
-          "#2f9963",
-          "#76bf96",
-          "#d2eadc",
-          "#e9f5ee"
+          "#08356c",
+          "#094186",
+          "#0b4f9e",
+          "#1a5fb1",
+          "#2f72c3",
+          "#7aa5db",
+          "#d3e2f4",
+          "#eaf1fa"
         ]
       },
       "work-ground": {
         "role": "neutral",
         "displayName": "Kertas Bertint",
-        "canonical": "#f5f8f6",
+        "canonical": "#f3f6fa",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "wash": {
         "role": "neutral",
         "displayName": "Basuhan",
-        "canonical": "#edf2ef",
+        "canonical": "#eaeff5",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "paper": {
@@ -219,119 +225,119 @@
         "displayName": "Kertas",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
           "#ffffff"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Garis Rambut",
-        "canonical": "#dfe7e2",
+        "canonical": "#dce3ec",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "route-pending": {
         "role": "neutral",
         "displayName": "Jalur Belum Dilalui",
-        "canonical": "#cad6cf",
+        "canonical": "#c7d1dd",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "border-strong": {
         "role": "neutral",
         "displayName": "Garis Tegas",
-        "canonical": "#a9b8af",
+        "canonical": "#a6b2c1",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "marker-pending": {
         "role": "neutral",
         "displayName": "Cincin Halte",
-        "canonical": "#7d9086",
+        "canonical": "#7b8aa0",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "ink-dark-dim": {
         "role": "neutral",
         "displayName": "Tinta Redup",
-        "canonical": "#56695e",
+        "canonical": "#54647a",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "ink-dark-soft": {
         "role": "neutral",
         "displayName": "Tinta Sedang",
-        "canonical": "#405047",
+        "canonical": "#3d4b5e",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "ink-dark": {
         "role": "neutral",
         "displayName": "Tinta",
-        "canonical": "#17231c",
+        "canonical": "#132033",
         "tonalRamp": [
-          "#17231c",
-          "#2b3931",
-          "#405047",
-          "#56695e",
-          "#7d9086",
-          "#a9b8af",
-          "#dfe7e2",
-          "#f5f8f6"
+          "#132033",
+          "#283546",
+          "#3d4b5e",
+          "#54647a",
+          "#7b8aa0",
+          "#a6b2c1",
+          "#dce3ec",
+          "#f3f6fa"
         ]
       },
       "attention": {
@@ -448,7 +454,7 @@
       },
       {
         "name": "app-stop-current-halo",
-        "value": "0 0 0 5px #d2eadc",
+        "value": "0 0 0 5px #d3e2f4",
         "purpose": "Halo pucat di sekeliling penanda halte yang sedang dituju; penanda status, bukan elevasi."
       },
       {
@@ -461,7 +467,7 @@
       {
         "name": "call-flash",
         "value": "0.5s steps(1, end) 0s 8",
-        "purpose": "Kedipan bingkai rambu yang memanggil: kuning ↔ putih/hijau, 8 langkah (4 detik). Dua keyframe identik (callFlashOdd/callFlashEven) bergantian agar mulai ulang tiap panggilan. Mati saat prefers-reduced-motion: reduce."
+        "purpose": "Kedipan bingkai rambu yang memanggil: kuning ↔ putih/biru, 8 langkah (4 detik). Dua keyframe identik (callFlashOdd/callFlashEven) bergantian agar mulai ulang tiap panggilan. Mati saat prefers-reduced-motion: reduce."
       },
       {
         "name": "call-hold",
@@ -500,7 +506,7 @@
       "refersTo": "sign-face-hero",
       "description": "Signature: kode terakhir dipanggil, panah, nama loket, layanan, dan daftar sebelumnya. Ukuran kode diperkecil untuk pratinjau (di layar: sampai 34vh, di-fit ke lebar).",
       "html": "<div class=\"ds-sign ds-hero\"><div class=\"ds-sign-face ds-calling\"><span class=\"ds-hero-code\">B-002</span><div class=\"ds-hero-dir\"><svg class=\"ds-arrow\" viewBox=\"0 0 120 80\" aria-hidden=\"true\"><path d=\"M4 30h70V6l44 34-44 34V50H4z\" fill=\"currentColor\"/></svg><span class=\"ds-hero-point\">Loket 2</span></div><p class=\"ds-hero-service\">Pembayaran</p><div class=\"ds-previous\"><span class=\"ds-previous-label\">Sebelumnya</span><span class=\"ds-previous-item\"><b>A-004</b><svg class=\"ds-arrow-sm\" viewBox=\"0 0 120 80\" aria-hidden=\"true\"><path d=\"M4 30h70V6l44 34-44 34V50H4z\" fill=\"currentColor\"/></svg>Loket 1</span></div></div></div>",
-      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0a6a42); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-hero .ds-sign-face { padding: 3vmin 4vmin 2.4vmin; } .ds-calling { border-color: var(--warn, #ffc72c); box-shadow: inset 0 0 0 0.9vmin var(--warn, #ffc72c); animation: ds-call-flash 0.5s steps(1, end) 0s 8; } @keyframes ds-call-flash { 0% { border-color: var(--warn, #ffc72c); box-shadow: inset 0 0 0 0.9vmin var(--warn, #ffc72c); } 50% { border-color: var(--line, #ffffff); box-shadow: inset 0 0 0 0.9vmin var(--panel, #0a6a42); } } @media (prefers-reduced-motion: reduce) { .ds-calling { animation: none; } } .ds-hero-code { font-size: 16vmin; font-weight: 800; line-height: 0.86; letter-spacing: -0.015em; white-space: nowrap; } .ds-hero-dir { display: flex; align-items: center; margin-top: 2.4vmin; } .ds-arrow { flex: none; width: 13vmin; height: 8.6vmin; margin-right: 2.6vmin; } .ds-hero-point { font-size: 10.5vmin; font-weight: 800; line-height: 1.05; } .ds-hero-service { margin: 1.2vmin 0 0; color: var(--ink-soft, #cfe6d8); font-size: 3.8vmin; } .ds-previous { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1.8vmin; padding-top: 1.8vmin; border-top: 0.3vmin solid var(--rule, rgba(255, 255, 255, 0.28)); font-size: 3.2vmin; } .ds-previous-label { margin-right: 2.4vmin; color: var(--ink-soft, #cfe6d8); font-size: 2.4vmin; } .ds-previous-item { display: flex; align-items: center; color: var(--ink-soft, #cfe6d8); } .ds-previous-item b { color: var(--ink, #ffffff); font-weight: 800; } .ds-arrow-sm { width: 3vmin; height: 2vmin; margin: 0 1vmin; }"
+      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0b4f9e); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-hero .ds-sign-face { padding: 3vmin 4vmin 2.4vmin; } .ds-calling { border-color: var(--warn, #ffc72c); box-shadow: inset 0 0 0 0.9vmin var(--warn, #ffc72c); animation: ds-call-flash 0.5s steps(1, end) 0s 8; } @keyframes ds-call-flash { 0% { border-color: var(--warn, #ffc72c); box-shadow: inset 0 0 0 0.9vmin var(--warn, #ffc72c); } 50% { border-color: var(--line, #ffffff); box-shadow: inset 0 0 0 0.9vmin var(--panel, #0b4f9e); } } @media (prefers-reduced-motion: reduce) { .ds-calling { animation: none; } } .ds-hero-code { font-size: 16vmin; font-weight: 800; line-height: 0.86; letter-spacing: -0.015em; white-space: nowrap; } .ds-hero-dir { display: flex; align-items: center; margin-top: 2.4vmin; } .ds-arrow { flex: none; width: 13vmin; height: 8.6vmin; margin-right: 2.6vmin; } .ds-hero-point { font-size: 10.5vmin; font-weight: 800; line-height: 1.05; } .ds-hero-service { margin: 1.2vmin 0 0; color: var(--ink-soft, #cfe0f3); font-size: 3.8vmin; } .ds-previous { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1.8vmin; padding-top: 1.8vmin; border-top: 0.3vmin solid var(--rule, rgba(255, 255, 255, 0.28)); font-size: 3.2vmin; } .ds-previous-label { margin-right: 2.4vmin; color: var(--ink-soft, #cfe0f3); font-size: 2.4vmin; } .ds-previous-item { display: flex; align-items: center; color: var(--ink-soft, #cfe0f3); } .ds-previous-item b { color: var(--ink, #ffffff); font-weight: 800; } .ds-arrow-sm { width: 3vmin; height: 2vmin; margin: 0 1vmin; }"
     },
     {
       "name": "Rambu Loket (dipanggil)",
@@ -508,7 +514,7 @@
       "refersTo": "sign-face-point",
       "description": "Rambu per loket dengan kode aktif dan label DIPANGGIL; garis berubah kuning.",
       "html": "<div class=\"ds-sign ds-point\"><div class=\"ds-sign-face ds-point-calling\"><span class=\"ds-point-name\">Loket 1</span><div class=\"ds-point-body\"><span class=\"ds-point-code\">A-004</span><span class=\"ds-tag-calling\">Dipanggil</span></div></div></div>",
-      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0a6a42); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-point .ds-sign-face { justify-content: space-between; padding: 1.6vmin 2.4vmin; } .ds-point-calling { border-color: var(--warn, #ffc72c); } .ds-point-name { font-size: 3.6vmin; line-height: 1.15; } .ds-point-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; } .ds-point-code { margin: 1vmin 1.6vmin 0 0; font-size: 9vmin; font-weight: 800; line-height: 1; white-space: nowrap; } .ds-tag-calling { padding: 0.6vmin 1.2vmin 0.3vmin; border-radius: 0.7vmin; background: var(--warn, #ffc72c); color: var(--ground, #062a1b); font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
+      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0b4f9e); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-point .ds-sign-face { justify-content: space-between; padding: 1.6vmin 2.4vmin; } .ds-point-calling { border-color: var(--warn, #ffc72c); } .ds-point-name { font-size: 3.6vmin; line-height: 1.15; } .ds-point-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; } .ds-point-code { margin: 1vmin 1.6vmin 0 0; font-size: 9vmin; font-weight: 800; line-height: 1; white-space: nowrap; } .ds-tag-calling { padding: 0.6vmin 1.2vmin 0.3vmin; border-radius: 0.7vmin; background: var(--warn, #ffc72c); color: var(--ground, #061b36); font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
     },
     {
       "name": "Rambu Loket (kosong)",
@@ -516,7 +522,7 @@
       "refersTo": "sign-face-point",
       "description": "Rambu loket tanpa tiket: garis putih, teks \"Belum ada\" samar.",
       "html": "<div class=\"ds-sign ds-point\"><div class=\"ds-sign-face\"><span class=\"ds-point-name\">Kasir</span><span class=\"ds-point-idle\">Belum ada</span></div></div>",
-      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0a6a42); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-point .ds-sign-face { justify-content: space-between; padding: 1.6vmin 2.4vmin; } .ds-point-name { font-size: 3.6vmin; line-height: 1.15; } .ds-point-idle { margin-top: 3vmin; color: var(--ink-soft, #cfe6d8); font-size: 3.6vmin; }"
+      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0b4f9e); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-point .ds-sign-face { justify-content: space-between; padding: 1.6vmin 2.4vmin; } .ds-point-name { font-size: 3.6vmin; line-height: 1.15; } .ds-point-idle { margin-top: 3vmin; color: var(--ink-soft, #cfe0f3); font-size: 3.6vmin; }"
     },
     {
       "name": "Label Dipanggil",
@@ -524,7 +530,7 @@
       "refersTo": "tag-calling",
       "description": "Satu-satunya chip berlatar kuning: status tiket dipanggil.",
       "html": "<span class=\"ds-tag-calling\">Dipanggil</span>",
-      "css": ".ds-tag-calling { display: inline-block; padding: 0.6vmin 1.2vmin 0.3vmin; border-radius: 0.7vmin; background: var(--warn, #ffc72c); color: var(--ground, #062a1b); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
+      "css": ".ds-tag-calling { display: inline-block; padding: 0.6vmin 1.2vmin 0.3vmin; border-radius: 0.7vmin; background: var(--warn, #ffc72c); color: var(--ground, #061b36); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
     },
     {
       "name": "Label Dilayani",
@@ -532,7 +538,7 @@
       "refersTo": "tag-serving",
       "description": "Status tiket sedang dilayani: garis tipis putih redup, tanpa latar.",
       "html": "<span class=\"ds-tag-serving\">Dilayani</span>",
-      "css": ".ds-tag-serving { display: inline-block; padding: 0.6vmin 1.2vmin 0.3vmin; border: 0.25vmin solid var(--ink-soft, #cfe6d8); border-radius: 0.7vmin; color: var(--ink-soft, #cfe6d8); background: var(--panel, #0a6a42); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
+      "css": ".ds-tag-serving { display: inline-block; padding: 0.6vmin 1.2vmin 0.3vmin; border: 0.25vmin solid var(--ink-soft, #cfe0f3); border-radius: 0.7vmin; color: var(--ink-soft, #cfe0f3); background: var(--panel, #0b4f9e); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.2vmin; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }"
     },
     {
       "name": "Rambu Menunggu",
@@ -540,7 +546,7 @@
       "refersTo": "prefix-plate",
       "description": "Baris jumlah menunggu per layanan seperti baris jarak di rambu jurusan, dengan pelat prefix putih.",
       "html": "<div class=\"ds-sign\"><div class=\"ds-sign-face\"><h2 class=\"ds-waiting-title\">Menunggu</h2><ul class=\"ds-waiting-list\"><li class=\"ds-waiting-row\"><span class=\"ds-prefix\">A</span><span class=\"ds-waiting-name\">Pendaftaran</span><span class=\"ds-waiting-count\">2</span><span class=\"ds-waiting-unit\">orang</span></li><li class=\"ds-waiting-row\"><span class=\"ds-prefix\">LAB</span><span class=\"ds-waiting-name\">Pengambilan hasil laboratorium</span><span class=\"ds-waiting-count\">3</span><span class=\"ds-waiting-unit\">orang</span></li></ul></div></div>",
-      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0a6a42); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-waiting-title { margin: 0 0 0.6vmin; color: var(--ink-soft, #cfe6d8); font-size: 2.6vmin; font-weight: 600; } .ds-waiting-list { margin: 0; padding: 0; list-style: none; } .ds-waiting-row { display: flex; align-items: center; padding: 1vmin 0 0.8vmin; border-top: 0.2vmin solid var(--rule, rgba(255, 255, 255, 0.28)); } .ds-waiting-row:first-child { border-top: 0; } .ds-prefix { flex: none; min-width: 5.2vmin; margin-right: 1.8vmin; padding: 0.6vmin 0.8vmin 0.3vmin; border-radius: 0.6vmin; background: var(--line, #ffffff); color: var(--panel, #0a6a42); font-size: 2.8vmin; font-weight: 800; text-align: center; } .ds-waiting-name { flex: 1 1 auto; min-width: 0; font-size: 3.2vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-waiting-count { flex: none; margin: 0 1vmin 0 2vmin; font-size: 4.2vmin; font-weight: 800; line-height: 1; } .ds-waiting-unit { flex: none; color: var(--ink-soft, #cfe6d8); font-size: 2.4vmin; }"
+      "css": ".ds-sign { display: flex; padding: 0.7vmin; border-radius: 2.4vmin; background: var(--panel, #0b4f9e); box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; color: var(--ink, #ffffff); font-weight: 600; } .ds-sign-face { display: flex; flex-direction: column; flex: 1 1 auto; padding: 2.2vmin 3vmin; border: 0.5vmin solid var(--line, #ffffff); border-radius: 1.8vmin; } .ds-waiting-title { margin: 0 0 0.6vmin; color: var(--ink-soft, #cfe0f3); font-size: 2.6vmin; font-weight: 600; } .ds-waiting-list { margin: 0; padding: 0; list-style: none; } .ds-waiting-row { display: flex; align-items: center; padding: 1vmin 0 0.8vmin; border-top: 0.2vmin solid var(--rule, rgba(255, 255, 255, 0.28)); } .ds-waiting-row:first-child { border-top: 0; } .ds-prefix { flex: none; min-width: 5.2vmin; margin-right: 1.8vmin; padding: 0.6vmin 0.8vmin 0.3vmin; border-radius: 0.6vmin; background: var(--line, #ffffff); color: var(--panel, #0b4f9e); font-size: 2.8vmin; font-weight: 800; text-align: center; } .ds-waiting-name { flex: 1 1 auto; min-width: 0; font-size: 3.2vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-waiting-count { flex: none; margin: 0 1vmin 0 2vmin; font-size: 4.2vmin; font-weight: 800; line-height: 1; } .ds-waiting-unit { flex: none; color: var(--ink-soft, #cfe0f3); font-size: 2.4vmin; }"
     },
     {
       "name": "Tombol Suara",
@@ -548,23 +554,23 @@
       "refersTo": "button-sound",
       "description": "Satu-satunya tombol di layar TV; muncul selama browser belum mengizinkan audio. Hover/fokus membalik warna.",
       "html": "<button type=\"button\" class=\"ds-btn-sound\">Tekan OK atau klik di sini untuk menyalakan suara panggilan</button>",
-      "css": ".ds-btn-sound { padding: 0.9vmin 2vmin 0.6vmin; border: 0.4vmin solid var(--line, #ffffff); border-radius: 1vmin; background: var(--panel, #0a6a42); color: var(--ink, #ffffff); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.6vmin; font-weight: 800; cursor: pointer; } .ds-btn-sound:hover, .ds-btn-sound:focus { background: var(--line, #ffffff); color: var(--panel, #0a6a42); outline: none; }"
+      "css": ".ds-btn-sound { padding: 0.9vmin 2vmin 0.6vmin; border: 0.4vmin solid var(--line, #ffffff); border-radius: 1vmin; background: var(--panel, #0b4f9e); color: var(--ink, #ffffff); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.6vmin; font-weight: 800; cursor: pointer; } .ds-btn-sound:hover, .ds-btn-sound:focus { background: var(--line, #ffffff); color: var(--panel, #0b4f9e); outline: none; }"
     },
     {
       "name": "Pil Status Koneksi",
       "kind": "chip",
       "refersTo": "status-offline",
-      "description": "Rambu mini di strip atas saat Socket.IO terputus; hijau, bukan kuning.",
+      "description": "Rambu mini di strip atas saat Socket.IO terputus; biru, bukan kuning.",
       "html": "<span class=\"ds-offline\">Koneksi terputus, menyambung ulang…</span>",
-      "css": ".ds-offline { display: inline-block; padding: 0.6vmin 1.6vmin 0.3vmin; border: 0.4vmin solid var(--line, #ffffff); border-radius: 0.8vmin; background: var(--panel, #0a6a42); color: var(--ink, #ffffff); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.4vmin; font-weight: 800; }"
+      "css": ".ds-offline { display: inline-block; padding: 0.6vmin 1.6vmin 0.3vmin; border: 0.4vmin solid var(--line, #ffffff); border-radius: 0.8vmin; background: var(--panel, #0b4f9e); color: var(--ink, #ffffff); font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 2.4vmin; font-weight: 800; }"
     },
     {
       "name": "Rail Admin",
       "kind": "nav",
       "refersTo": "app-rail",
-      "description": "Navigasi admin di atas hijau malam; tautan aktif adalah isian panel datar tanpa bentuk rambu.",
+      "description": "Navigasi admin di atas kertas putih; tautan aktif adalah isian panel datar tanpa bentuk rambu.",
       "html": "<nav class=\"ds-rail\" aria-label=\"Menu admin\"><div class=\"ds-rail-brand\"><span class=\"ds-rail-name\">Klinik Sehat</span><span class=\"ds-rail-role\">Admin Kyu</span></div><a href=\"#\" class=\"ds-rail-link ds-rail-link-active\">Persiapan</a><a href=\"#\" class=\"ds-rail-link\">Layanan</a><a href=\"#\" class=\"ds-rail-link\">Loket</a><a href=\"#\" class=\"ds-rail-link\">Petugas</a></nav>",
-      "css": ".ds-rail { display: flex; flex-direction: column; gap: 4px; width: 248px; padding: 24px 16px 20px; background: #062a1b; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-rail-brand { display: flex; flex-direction: column; padding: 0 12px 20px; } .ds-rail-name { font-size: 20px; font-weight: 800; line-height: 1.2; } .ds-rail-role { margin-top: 2px; font-size: 14px; color: #cfe6d8; } .ds-rail-link { display: block; padding: 10px 12px 8px; border-radius: 8px; color: #cfe6d8; font-weight: 600; font-size: 16px; text-decoration: none; } .ds-rail-link:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; } .ds-rail-link-active, .ds-rail-link-active:hover { background: #0a6a42; color: #ffffff; } .ds-rail-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 4px; width: 248px; padding: 24px 16px 20px; background: #061b36; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-rail-brand { display: flex; flex-direction: column; padding: 0 12px 20px; } .ds-rail-name { font-size: 20px; font-weight: 800; line-height: 1.2; } .ds-rail-role { margin-top: 2px; font-size: 14px; color: #cfe0f3; } .ds-rail-link { display: block; padding: 10px 12px 8px; border-radius: 8px; color: #cfe0f3; font-weight: 600; font-size: 16px; text-decoration: none; } .ds-rail-link:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; } .ds-rail-link-active, .ds-rail-link-active:hover { background: #0b4f9e; color: #ffffff; } .ds-rail-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
     },
     {
       "name": "Tombol Utama (app)",
@@ -572,7 +578,7 @@
       "refersTo": "app-button-primary",
       "description": "Satu aksi utama per tempat di app.html: isian panel, huruf putih.",
       "html": "<button type=\"button\" class=\"ds-app-btn-primary\">Tambah layanan</button>",
-      "css": ".ds-app-btn-primary { height: 36px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; background: #0a6a42; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-primary:hover { background: #085737; } .ds-app-btn-primary:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; } .ds-app-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-app-btn-primary { height: 36px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; background: #0b4f9e; color: #ffffff; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-primary:hover { background: #094186; } .ds-app-btn-primary:focus-visible { outline: 2px solid #0b4f9e; outline-offset: 2px; } .ds-app-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "Tombol Default (app)",
@@ -580,7 +586,7 @@
       "refersTo": "app-button-default",
       "description": "Aksi sekunder di app.html: Ubah di baris tabel, Batal, tombol halte lain.",
       "html": "<button type=\"button\" class=\"ds-app-btn-default\">Ubah</button>",
-      "css": ".ds-app-btn-default { height: 36px; padding: 0 18px; border: 1px solid #a9b8af; border-radius: 8px; background: #ffffff; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-default:hover { background: #f5f8f6; } .ds-app-btn-default:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; } .ds-app-btn-default:active { transform: translateY(1px); }"
+      "css": ".ds-app-btn-default { height: 36px; padding: 0 18px; border: 1px solid #a6b2c1; border-radius: 8px; background: #ffffff; color: #132033; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-app-btn-default:hover { background: #f3f6fa; } .ds-app-btn-default:focus-visible { outline: 2px solid #0b4f9e; outline-offset: 2px; } .ds-app-btn-default:active { transform: translateY(1px); }"
     },
     {
       "name": "Pelat Prefix (app) dan Badge",
@@ -588,7 +594,7 @@
       "refersTo": "app-prefix-plate",
       "description": "Pelat prefix layar TV dibalik untuk latar terang, di setiap sel layanan; badge status 600 tanpa huruf kapital.",
       "html": "<div class=\"ds-app-row\"><span class=\"ds-app-cell\"><span class=\"ds-app-plate\">A</span>Pendaftaran</span><span class=\"ds-app-badge\">Aktif</span></div><div class=\"ds-app-row\"><span class=\"ds-app-cell\"><span class=\"ds-app-plate ds-app-plate-muted\">LAB</span>Hasil laboratorium</span><span class=\"ds-app-badge ds-app-badge-off\">Nonaktif</span></div>",
-      "css": ".ds-app-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: #ffffff; border-bottom: 1px solid #dfe7e2; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; } .ds-app-cell { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; } .ds-app-plate { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 2px 6px 0; border-radius: 5px; background: #0a6a42; color: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; line-height: 1; } .ds-app-plate-muted { background: #dfe7e2; color: #405047; } .ds-app-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 1000px; background: #d2eadc; color: #06432b; font-size: 11px; font-weight: 600; } .ds-app-badge-off { background: #edf2ef; color: #17231c; }"
+      "css": ".ds-app-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: #ffffff; border-bottom: 1px solid #dce3ec; color: #132033; font-family: 'Overpass', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; } .ds-app-cell { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; } .ds-app-plate { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 2px 6px 0; border-radius: 5px; background: #0b4f9e; color: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; line-height: 1; } .ds-app-plate-muted { background: #dce3ec; color: #3d4b5e; } .ds-app-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 1000px; background: #d3e2f4; color: #08356c; font-size: 11px; font-weight: 600; } .ds-app-badge-off { background: #eaeff5; color: #132033; }"
     },
     {
       "name": "Jalur Persiapan",
@@ -596,20 +602,20 @@
       "refersTo": "app-stop-current",
       "description": "Signature admin: halte bulat di garis jalur; selesai = centang di isian panel, dituju = cincin panel + halo + panel putih terangkat, bermasalah = merah dengan tanda seru.",
       "html": "<ol class=\"ds-route\"><li class=\"ds-stop ds-stop-done\"><span class=\"ds-stop-marker\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3.5 8.5l3 3 6-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Usaha</h3><p class=\"ds-stop-text\">Klinik Sehat, dengan logo.</p></div></li><li class=\"ds-stop ds-stop-attention\"><span class=\"ds-stop-marker\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M8 3.5v5.5\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"12.4\" r=\"1.4\" fill=\"currentColor\"/></svg></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Loket</h3><p class=\"ds-stop-text ds-stop-problem\">Loket 2 belum punya layanan, jadi belum bisa memanggil.</p></div></li><li class=\"ds-stop ds-stop-current\"><span class=\"ds-stop-marker\"></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Petugas</h3><p class=\"ds-stop-text ds-stop-dim\">Tiap petugas sebaiknya punya akun sendiri.</p><button type=\"button\" class=\"ds-stop-action\">Tambah petugas</button></div></li><li class=\"ds-stop ds-stop-last\"><span class=\"ds-stop-marker\"></span><div class=\"ds-stop-body\"><h3 class=\"ds-stop-title\">Layar TV dan QR</h3><p class=\"ds-stop-text ds-stop-dim\">Layar baru berisi setelah halte di atas selesai.</p></div></li></ol>",
-      "css": ".ds-route { list-style: none; margin: 0; padding: 24px; max-width: 760px; background: #f5f8f6; color: #17231c; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-stop { position: relative; display: flex; padding-bottom: 32px; } .ds-stop::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: #cad6cf; } .ds-stop-done::before { background: #0a6a42; } .ds-stop-last { padding-bottom: 0; } .ds-stop-last::before { display: none; } .ds-stop-marker { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 29px; height: 29px; margin-right: 20px; border: 3px solid #a9b8af; border-radius: 50%; background: #ffffff; color: #ffffff; box-sizing: border-box; } .ds-stop-done .ds-stop-marker { border-color: #0a6a42; background: #0a6a42; } .ds-stop-current .ds-stop-marker { border-color: #0a6a42; box-shadow: 0 0 0 5px #d2eadc; } .ds-stop-attention .ds-stop-marker { border-color: #c92a2a; background: #c92a2a; box-shadow: 0 0 0 5px #ffe3e3; } .ds-stop-body { flex: 1; min-width: 0; padding-top: 1px; } .ds-stop-current .ds-stop-body { margin-top: -16px; padding: 16px 20px 20px; border: 1px solid #dfe7e2; border-radius: 12px; background: #ffffff; } .ds-stop-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.35; } .ds-stop-text { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.55; } .ds-stop-dim { color: #56695e; } .ds-stop-problem { color: #c92a2a; } .ds-stop-action { margin-top: 14px; height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: #0a6a42; color: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-stop-action:hover { background: #085737; } .ds-stop-action:focus-visible { outline: 2px solid #0a6a42; outline-offset: 2px; }"
+      "css": ".ds-route { list-style: none; margin: 0; padding: 24px; max-width: 760px; background: #f3f6fa; color: #132033; font-family: 'Overpass', 'Arial Narrow', sans-serif; } .ds-stop { position: relative; display: flex; padding-bottom: 32px; } .ds-stop::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 3px; border-radius: 2px; background: #c7d1dd; } .ds-stop-done::before { background: #0b4f9e; } .ds-stop-last { padding-bottom: 0; } .ds-stop-last::before { display: none; } .ds-stop-marker { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 29px; height: 29px; margin-right: 20px; border: 3px solid #a6b2c1; border-radius: 50%; background: #ffffff; color: #ffffff; box-sizing: border-box; } .ds-stop-done .ds-stop-marker { border-color: #0b4f9e; background: #0b4f9e; } .ds-stop-current .ds-stop-marker { border-color: #0b4f9e; box-shadow: 0 0 0 5px #d3e2f4; } .ds-stop-attention .ds-stop-marker { border-color: #c92a2a; background: #c92a2a; box-shadow: 0 0 0 5px #ffe3e3; } .ds-stop-body { flex: 1; min-width: 0; padding-top: 1px; } .ds-stop-current .ds-stop-body { margin-top: -16px; padding: 16px 20px 20px; border: 1px solid #dce3ec; border-radius: 12px; background: #ffffff; } .ds-stop-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.35; } .ds-stop-text { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.55; } .ds-stop-dim { color: #54647a; } .ds-stop-problem { color: #c92a2a; } .ds-stop-action { margin-top: 14px; height: 36px; padding: 0 18px; border: 0; border-radius: 8px; background: #0b4f9e; color: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-stop-action:hover { background: #094186; } .ds-stop-action:focus-visible { outline: 2px solid #0b4f9e; outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "Rambu Petunjuk Jurusan",
-    "overview": "Setiap panggilan diperlakukan seperti rambu petunjuk jurusan di jalan raya: kode antrian adalah \"tujuan\", panah dan nama loket adalah \"arah\". Latar ruang adalah hijau rambu yang sangat gelap, dan di atasnya berdiri panel-panel hijau rambu dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.\n\nDunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: \"sedang dipanggil\". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.\n\nBatasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.\n\n**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`, satu-satunya permukaan publik yang sudah dibangun), dan ditujukan juga untuk kiosk dan halaman QR pelanggan (`/ambil`, `/lacak/:publicId`). Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html`, setiap aturan di dokumen ini berlaku untuk permukaan publik.\n\n**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala hijau `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke hijau), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai \"sedang dipanggil\". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri hijau malam, area kerja terang bertint hijau, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas baru berupa kerangka; ia memakai tema yang sama, tetapi susunannya belum dibangun dan belum dicatat di sini.",
+    "northStar": "Rambu Petunjuk Biru",
+    "overview": "Setiap panggilan diperlakukan seperti rambu petunjuk di jalan raya: kode antrian adalah \"tujuan\", panah dan nama loket adalah \"arah\". Di layar TV latar ruang adalah biru malam, dan di atasnya berdiri panel-panel biru rambu petunjuk (keluarga rambu informasi biru di jalan Indonesia) dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.\n\nDunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Warnanya kini juga biru, jadi pembedanya ada di bentuk: satu rambu raksasa bergaris dalam, panah rambu, dan pelat prefix, bukan grid kartu. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: \"sedang dipanggil\". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.\n\nBatasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.\n\n**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`), halaman QR pelanggan (`web/src/pages/ticket/`: `/ambil` dan `/lacak/:publicId`), dan nanti kiosk. Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html` atau HP, setiap aturan di dokumen ini berlaku untuk permukaan publik.\n\n**HP pelanggan (`/ambil`, `/lacak`): rambu biru di atas kertas putih.** HP dipakai di ruang terang dan di tangan, jadi latar halamannya `paper` putih, sedangkan rambunya tetap rambu yang sama dengan TV (panel `panel`, garis putih di dalam, huruf putih, kuning untuk dipanggil). Teks di luar rambu memakai `ink-dark` dan `ink-dark-dim`; tombol utama berisi `panel` dengan huruf putih; tautan teks `panel` bergaris bawah. Ukuran dalam px karena layar HP sempit, batas Chrome 49 tetap berlaku.\n\n**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala biru `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke biru), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai \"sedang dipanggil\". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri putih bergaris rambut, area kerja terang bertint biru, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas baru berupa kerangka; ia memakai tema yang sama, tetapi susunannya belum dibangun dan belum dicatat di sini.",
     "keyCharacteristics": [
-      "Panel hijau rambu bergaris putih di dalam, di atas latar hijau sangat gelap.",
+      "Panel biru rambu bergaris putih di dalam: di TV di atas latar biru malam, di HP di atas kertas putih.",
       "Satu kode raksasa per layar, dipasangkan dengan panah SVG dan nama loket.",
       "Overpass 600/800 saja di layar publik, angka tabular di mana pun; `app.html` menambah 400 untuk teks isi.",
       "Kuning hanya berarti \"sedang dipanggil\", di layar publik maupun di `app.html`.",
       "Semua ukuran mengikuti layar (`vmin`, kode utama `vh`), satu susunan untuk landscape, portrait, dan monitor kecil.",
       "Panggilan selalu terlihat dan terdengar.",
-      "Admin: rail hijau malam, area kerja terang bertint hijau, tombol utama hijau rambu, pelat prefix hijau di setiap tabel, jalur persiapan berhalte bulat."
+      "Admin: rail putih, area kerja terang bertint biru, tombol utama biru rambu, pelat prefix biru di setiap tabel, jalur persiapan berhalte bulat."
     ],
     "rules": [
       {
@@ -618,13 +624,13 @@
         "section": "colors"
       },
       {
-        "name": "The Hijau Satu Keluarga Rule",
-        "body": "Di layar publik tidak ada warna permukaan selain `ground` dan `panel`. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.",
+        "name": "The Biru Satu Keluarga Rule",
+        "body": "Di layar TV tidak ada warna permukaan selain `ground` dan `panel`; di HP hanya `paper`, `panel`, dan abu-abu bertint biru. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.",
         "section": "colors"
       },
       {
         "name": "The Palet Kyu Saja Rule",
-        "body": "`app.html` hanya memakai skala `kyu` dan abu-abu bertint hijau dari tema. Satu-satunya hue lain adalah merah `attention` untuk masalah dan error; kuning tidak dipakai sama sekali sampai ada status \"dipanggil\" di daftar tiket.",
+        "body": "`app.html` hanya memakai skala `kyu` dan abu-abu bertint biru dari tema. Satu-satunya hue lain adalah merah `attention` untuk masalah dan error; kuning tidak dipakai sama sekali sampai ada status \"dipanggil\" di daftar tiket.",
         "section": "colors"
       },
       {
@@ -699,15 +705,15 @@
       }
     ],
     "dos": [
-      "**Do** bungkus setiap blok informasi publik sebagai rambu: panel `panel` (#0a6a42) sudut 2.4vmin, jarak 0.7vmin, garis putih 0.5vmin sudut 1.8vmin.",
-      "**Do** simpan `warn` (#ffc72c) untuk status dipanggil saja, dengan huruf `ground` (#062a1b) di atasnya.",
+      "**Do** bungkus setiap blok informasi publik sebagai rambu: panel `panel` (#0b4f9e) sudut 2.4vmin, jarak 0.7vmin, garis putih 0.5vmin sudut 1.8vmin.",
+      "**Do** simpan `warn` (#ffc72c) untuk status dipanggil saja, dengan huruf `ground` (#061b36) di atasnya.",
       "**Do** pakai Overpass 600/800 dari file woff2 statis lokal dan angka tabular di semua angka di layar publik.",
       "**Do** buat kode antrian sebesar mungkin: 30–40% tinggi layar, di-fit ke lebar rambu.",
       "**Do** gambar panah sebagai path SVG panah rambu dengan `fill: currentColor`.",
       "**Do** ukur dengan `vmin` (dan `vh` untuk kode utama), susun dengan flexbox + `margin`, dan uji landscape, portrait, serta monitor kecil (1024×600).",
       "**Do** tampilkan setiap panggilan dua kali sekaligus: kedipan kuning bertahap dan chime + TTS.",
       "**Do** tampilkan nama dan logo usaha pelanggan sebagai identitas; Kyu hanya kredit kecil.",
-      "**Do** ambil semua warna dan huruf `app.html` dari tema `web/src/app/theme.js` (skala `kyu` dengan shade 7 = `panel`, abu-abu bertint hijau, Overpass 400/600/800), lewat token Mantine (`kyu`, `gray`, `red.9`, `dimmed`), bukan hex baru.",
+      "**Do** ambil semua warna dan huruf `app.html` dari tema `web/src/app/theme.js` (skala `kyu` dengan shade 7 = `panel`, abu-abu bertint biru, Overpass 400/600/800), lewat token Mantine (`kyu`, `gray`, `red.9`, `dimmed`), bukan hex baru.",
       "**Do** tampilkan pelat prefix (`panel`, huruf putih 800 14px, sudut 5px) di setiap tempat admin menyebut layanan; pelat `hairline` untuk layanan nonaktif.",
       "**Do** batasi tombol primary `panel` pada satu aksi utama per tempat; aksi lain memakai varian default.",
       "**Do** tandai masalah di `app.html` dengan `attention` (#c92a2a) plus ikon SVG atau teks, bukan dengan kuning.",
@@ -718,9 +724,9 @@
       "**Don't** pakai CSS Grid, `gap`, `clamp()`, `min()`/`max()`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, satuan `dvh`/`svh`/`lvh`, atau container query di TV, kiosk, dan halaman QR.",
       "**Don't** pakai animasi geser atau fade untuk panggilan; kedipan bertahap (`steps`) adalah satu-satunya gerak, dan mati saat reduced motion.",
       "**Don't** pakai karakter \"→\" atau ikon font untuk arah.",
-      "**Don't** tambahkan warna permukaan atau aksen baru di layar publik di luar dua hijau, putih, dan kuning.",
-      "**Don't** pakai `warn` untuk dekorasi, tombol, atau peringatan non-panggilan (status koneksi memakai rambu mini hijau).",
-      "**Don't** pakai `ink-faint` (#8fb8a0) untuk teks kecil di atas `panel`; kontrasnya hanya 3,02:1.",
+      "**Don't** tambahkan warna permukaan atau aksen baru di layar publik di luar dua biru, putih, dan kuning (di HP ditambah kertas putih dan abu-abu bertint biru).",
+      "**Don't** pakai `warn` untuk dekorasi, tombol, atau peringatan non-panggilan (status koneksi memakai rambu mini biru).",
+      "**Don't** pakai `ink-faint` (#8fb0d8) untuk teks kecil di atas `panel`; kontrasnya hanya 3,57:1.",
       "**Don't** import Mantine di `src/pages/tv`, `kiosk`, atau `ticket`.",
       "**Don't** tiru bentuk rambu di `app.html`: tanpa bingkai garis dalam di navigasi aktif atau kartu, tanpa panah rambu sebagai hiasan, tanpa kode raksasa. Navigasi aktif cukup isian `panel` datar.",
       "**Don't** bawa aturan Chrome 49 dan ukuran `vmin` ke `app.html`; di sana `gap`, komponen Mantine, dan px dipakai biasa.",

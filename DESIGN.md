@@ -1,29 +1,30 @@
 ---
 name: Kyu
-description: Layar publik antrian bergaya rambu petunjuk jurusan, terbaca dari ujung ruang tunggu; petugas dan admin memakai palet dan hurufnya tanpa bentuk rambu.
+description: Layar publik antrian bergaya rambu petunjuk biru di atas latar biru malam, terbaca dari ujung ruang tunggu; HP pelanggan, petugas, dan admin memakai rambu dan palet yang sama di atas kertas putih.
 colors:
-  ground: "#062a1b"
-  panel: "#0a6a42"
+  ground: "#061b36"
+  panel: "#0b4f9e"
   line: "#ffffff"
   ink: "#ffffff"
-  ink-soft: "#cfe6d8"
-  ink-faint: "#8fb8a0"
+  ink-soft: "#cfe0f3"
+  ink-faint: "#8fb0d8"
   rule: "rgba(255, 255, 255, 0.28)"
   warn: "#ffc72c"
-  panel-pressed: "#085737"
-  panel-deep: "#06432b"
-  panel-tint: "#d2eadc"
-  selection-tint: "#a6d5ba"
-  work-ground: "#f5f8f6"
-  wash: "#edf2ef"
+  panel-pressed: "#094186"
+  panel-deep: "#08356c"
+  panel-tint: "#d3e2f4"
+  panel-wash: "#eaf1fa"
+  selection-tint: "#a9c5e9"
+  work-ground: "#f3f6fa"
+  wash: "#eaeff5"
   paper: "#ffffff"
-  hairline: "#dfe7e2"
-  route-pending: "#cad6cf"
-  border-strong: "#a9b8af"
-  marker-pending: "#7d9086"
-  ink-dark-dim: "#56695e"
-  ink-dark-soft: "#405047"
-  ink-dark: "#17231c"
+  hairline: "#dce3ec"
+  route-pending: "#c7d1dd"
+  border-strong: "#a6b2c1"
+  marker-pending: "#7b8aa0"
+  ink-dark-dim: "#54647a"
+  ink-dark-soft: "#3d4b5e"
+  ink-dark: "#132033"
   attention: "#c92a2a"
   attention-tint: "#ffe3e3"
 typography:
@@ -188,12 +189,12 @@ components:
     rounded: "{rounded.pill}"
     padding: "0.6vmin 1.6vmin 0.3vmin"
   app-rail:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-dark}"
     padding: "24px 16px 20px"
     width: "{spacing.app-rail-width}"
   app-nav-link:
-    textColor: "{colors.ink-soft}"
+    textColor: "{colors.ink-dark-soft}"
     typography: "{typography.app-nav}"
     rounded: "{rounded.app-control}"
     padding: "10px 12px 8px"
@@ -280,72 +281,103 @@ components:
     rounded: "{rounded.app-card}"
     padding: "28px 28px 32px"
     width: "400px"
+  ticket-page:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-dark}"
+    width: "480px"
+    padding: "16px 16px 40px"
+  ticket-primary-button:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "12px"
+    padding: "17px 16px 14px"
+  ticket-primary-button-pressed:
+    backgroundColor: "{colors.panel-pressed}"
+    textColor: "{colors.ink}"
+  ticket-input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-dark}"
+    rounded: "10px"
+    height: "52px"
+  ticket-field-error:
+    backgroundColor: "{colors.ink-dark}"
+    textColor: "{colors.paper}"
+    rounded: "8px"
+    padding: "8px 12px 6px"
+  ticket-notice:
+    backgroundColor: "{colors.panel-wash}"
+    textColor: "{colors.ink-dark}"
+    rounded: "12px"
+    padding: "16px 18px"
 ---
 
 # Design System: Kyu
 
 ## Overview
 
-**Creative North Star: "Rambu Petunjuk Jurusan"**
+**Creative North Star: "Rambu Petunjuk Biru"**
 
-Setiap panggilan diperlakukan seperti rambu petunjuk jurusan di jalan raya: kode antrian adalah "tujuan", panah dan nama loket adalah "arah". Latar ruang adalah hijau rambu yang sangat gelap, dan di atasnya berdiri panel-panel hijau rambu dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.
+Setiap panggilan diperlakukan seperti rambu petunjuk di jalan raya: kode antrian adalah "tujuan", panah dan nama loket adalah "arah". Di layar TV latar ruang adalah biru malam, dan di atasnya berdiri panel-panel biru rambu petunjuk (keluarga rambu informasi biru di jalan Indonesia) dengan bingkai garis putih di bagian dalam dan sudut membulat. Semua huruf putih, Overpass tebal (turunan Highway Gothic), sehingga layar terbaca seperti papan jalan: satu informasi besar, satu arah jelas, baris-baris kecil di bawahnya seperti baris jarak.
 
-Dunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: "sedang dipanggil". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.
+Dunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy berisi angka dan label kecil. Warnanya kini juga biru, jadi pembedanya ada di bentuk: satu rambu raksasa bergaris dalam, panah rambu, dan pelat prefix, bukan grid kartu. Kepadatannya rendah dan hierarkinya kasar: satu kode raksasa (sekitar sepertiga tinggi layar), lalu nama loket, lalu sisanya. Warna hampir tunggal; hierarki dibangun lewat ukuran, ketebalan, dan tiga tingkat putih, bukan lewat warna tambahan. Kuning rambu peringatan disimpan untuk satu makna saja: "sedang dipanggil". Setiap panggilan baru hadir dua kali sekaligus, sebagai kedipan kuning pada bingkai dan sebagai chime + suara TTS.
 
 Batasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.
 
-**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`, satu-satunya permukaan publik yang sudah dibangun), dan ditujukan juga untuk kiosk dan halaman QR pelanggan (`/ambil`, `/lacak/:publicId`). Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html`, setiap aturan di dokumen ini berlaku untuk permukaan publik.
+**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`), halaman QR pelanggan (`web/src/pages/ticket/`: `/ambil` dan `/lacak/:publicId`), dan nanti kiosk. Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html` atau HP, setiap aturan di dokumen ini berlaku untuk permukaan publik.
 
-**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala hijau `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke hijau), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai "sedang dipanggil". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri hijau malam, area kerja terang bertint hijau, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas baru berupa kerangka; ia memakai tema yang sama, tetapi susunannya belum dibangun dan belum dicatat di sini.
+**HP pelanggan (`/ambil`, `/lacak`): rambu biru di atas kertas putih.** HP dipakai di ruang terang dan di tangan, jadi latar halamannya `paper` putih, sedangkan rambunya tetap rambu yang sama dengan TV (panel `panel`, garis putih di dalam, huruf putih, kuning untuk dipanggil). Teks di luar rambu memakai `ink-dark` dan `ink-dark-dim`; tombol utama berisi `panel` dengan huruf putih; tautan teks `panel` bergaris bawah. Ukuran dalam px karena layar HP sempit, batas Chrome 49 tetap berlaku.
+
+**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala biru `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke biru), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai "sedang dipanggil". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri putih bergaris rambut, area kerja terang bertint biru, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas baru berupa kerangka; ia memakai tema yang sama, tetapi susunannya belum dibangun dan belum dicatat di sini.
 
 **Key Characteristics:**
-- Panel hijau rambu bergaris putih di dalam, di atas latar hijau sangat gelap.
+- Panel biru rambu bergaris putih di dalam: di TV di atas latar biru malam, di HP di atas kertas putih.
 - Satu kode raksasa per layar, dipasangkan dengan panah SVG dan nama loket.
 - Overpass 600/800 saja di layar publik, angka tabular di mana pun; `app.html` menambah 400 untuk teks isi.
 - Kuning hanya berarti "sedang dipanggil", di layar publik maupun di `app.html`.
 - Semua ukuran mengikuti layar (`vmin`, kode utama `vh`), satu susunan untuk landscape, portrait, dan monitor kecil.
 - Panggilan selalu terlihat dan terdengar.
-- Admin: rail hijau malam, area kerja terang bertint hijau, tombol utama hijau rambu, pelat prefix hijau di setiap tabel, jalur persiapan berhalte bulat.
+- Admin: rail putih, area kerja terang bertint biru, tombol utama biru rambu, pelat prefix biru di setiap tabel, jalur persiapan berhalte bulat.
 
 ## Colors
 
-Palet rambu jalan: dua hijau untuk ruang dan papan, putih untuk garis dan huruf, satu kuning peringatan. `app.html` memakai hijau yang sama sebagai skala tema Mantine di atas kertas terang bertint hijau, dengan merah hanya untuk masalah.
+Palet rambu petunjuk: dua biru untuk ruang dan papan, putih untuk garis dan huruf, satu kuning peringatan. HP pelanggan dan `app.html` memakai biru yang sama di atas kertas putih; `app.html` memakainya sebagai skala tema Mantine, dengan merah hanya untuk masalah.
 
 ### Primary
-- **Hijau Papan Rambu** (`panel`, #0a6a42): permukaan setiap rambu (panel utama, rambu loket, rambu menunggu), latar tombol suara dan pil status koneksi, serta warna huruf di pelat prefix putih. Putih di atasnya mencapai 6,66:1.
+- **Biru Papan Rambu** (`panel`, #0b4f9e): permukaan setiap rambu (panel utama, rambu loket, rambu menunggu, rambu layanan dan nomor di HP), latar tombol suara dan pil status koneksi, tombol utama di HP, serta warna huruf di pelat prefix putih. Putih di atasnya mencapai 8,00:1.
 
 ### Tertiary
-- **Kuning Rambu Peringatan** (`warn`, #ffc72c): hanya untuk status "sedang dipanggil": bingkai dan cincin dalam rambu yang memanggil, label `DIPANGGIL`, dan kedipan panggilan baru. Teks di atas kuning memakai `ground` (9,93:1).
+- **Kuning Rambu Peringatan** (`warn`, #ffc72c): hanya untuk status "sedang dipanggil": bingkai dan cincin dalam rambu yang memanggil, label `DIPANGGIL`, dan kedipan panggilan baru. Teks di atas kuning memakai `ground` (11,05:1). Kuning di atas `panel` 5,12:1.
 
 ### Neutral
-- **Hijau Malam** (`ground`, #062a1b): latar seluruh halaman dan ruang di antara rambu; juga warna huruf di atas kuning.
+- **Biru Malam** (`ground`, #061b36): latar layar TV dan ruang di antara rambu; juga warna huruf di atas kuning dan latar muka rambu layanan saat ditekan di HP.
 - **Putih Garis** (`line`, #ffffff): bingkai garis di dalam rambu, garis tombol dan pil, dan latar pelat prefix. Nilainya sama dengan `ink`, tetapi perannya berbeda: `line` adalah material rambu, `ink` adalah huruf.
 - **Putih Huruf** (`ink`, #ffffff): kode, nama loket, nama usaha, jam, jumlah menunggu.
-- **Putih Redup** (`ink-soft`, #cfe6d8): informasi kedua: nama layanan di bawah tujuan, tanggal, judul "Menunggu", satuan "orang", nama loket di daftar sebelumnya, label `DILAYANI`. 5,06:1 di atas `panel`.
-- **Putih Samar** (`ink-faint`, #8fb8a0): informasi ketiga di atas `ground`, saat ini hanya kredit "Antrian oleh Kyu" (7,04:1). Di atas `panel` hanya 3,02:1, jadi label kecil di dalam rambu ("Belum ada", "Sebelumnya") memakai `ink-soft`.
+- **Putih Redup** (`ink-soft`, #cfe0f3): informasi kedua: nama layanan di bawah tujuan, tanggal, judul "Menunggu", satuan "orang", nama loket di daftar sebelumnya, label `DILAYANI`. 5,94:1 di atas `panel`.
+- **Putih Samar** (`ink-faint`, #8fb0d8): informasi ketiga di atas `ground`, saat ini hanya kredit "Antrian oleh Kyu" (7,69:1). Di atas `panel` hanya 3,57:1, jadi label kecil di dalam rambu ("Belum ada", "Sebelumnya") memakai `ink-soft`.
 - **Garis Pemisah** (`rule`, rgba(255, 255, 255, 0.28)): garis tipis pemisah baris di dalam rambu (daftar menunggu, batas daftar "Sebelumnya").
 
 ### Primary `app.html` (petugas dan admin)
-Tema Mantine memakai skala `kyu` sepuluh tingkat (#e9f5ee sampai #06432b) dengan `primaryShade: 7`, jadi warna utama Mantine adalah `panel` yang sama dengan layar TV.
-- **Hijau Papan Rambu** (`panel`): tombol utama, tautan, navigasi aktif di rail, pelat prefix, halte selesai dan garis jalur yang sudah dilalui. Putih di atasnya 6,66:1; `panel` sebagai teks di atas putih juga 6,66:1.
-- **Hijau Rambu Ditekan** (`panel-pressed`, shade 8): hover tombol utama.
-- **Hijau Rambu Pekat** (`panel-deep`, shade 9): huruf badge "Aktif" di atas `panel-tint` (8,96:1).
-- **Hijau Pucat** (`panel-tint`, shade 1): latar badge "Aktif" dan halo di sekeliling halte yang sedang dituju.
-- **Hijau Seleksi** (`selection-tint`, shade 2): warna seleksi teks di `app.html`, dengan huruf `ink-dark` (9,93:1).
+Tema Mantine memakai skala `kyu` sepuluh tingkat (#eaf1fa sampai #08356c) dengan `primaryShade: 7`, jadi warna utama Mantine adalah `panel` yang sama dengan layar TV.
+- **Biru Papan Rambu** (`panel`): tombol utama, tautan, navigasi aktif di rail, pelat prefix, halte selesai dan garis jalur yang sudah dilalui. Putih di atasnya 8,00:1; `panel` sebagai teks di atas putih juga 8,00:1, di atas `work-ground` 7,38:1.
+- **Biru Rambu Ditekan** (`panel-pressed`, shade 8): hover tombol utama di `app.html`, tombol utama ditekan di HP (putih di atasnya 9,94:1).
+- **Biru Rambu Pekat** (`panel-deep`, shade 9): huruf badge "Aktif" di atas `panel-tint` (9,19:1).
+- **Biru Pucat** (`panel-tint`, shade 1): latar badge "Aktif" dan halo di sekeliling halte yang sedang dituju.
+- **Biru Seleksi** (`selection-tint`, shade 2): warna seleksi teks di `app.html` dan HP, dengan huruf `ink-dark` (9,24:1); juga cincin fokus kolom dan tombol di HP.
+- **Basuhan Biru** (`panel-wash`, shade 0): latar hover tautan rail dan tombol Keluar, serta latar kotak pesan (`Notice`) di HP.
 
 ### Neutral `app.html`
-Abu-abu tema ditarik sedikit ke hijau supaya garis dan teks redup tidak terasa dingin di samping hijau rambu.
-- **Hijau Malam** (`ground`): rail kiri admin, header HP, latar halaman masuk, dan latar pratinjau logo (karena logo paling sering tampil di layar TV). Huruf di atasnya `ink` (15,5:1) dan `ink-soft` (11,78:1).
-- **Kertas Bertint** (`work-ground`, gray-0): latar area kerja admin.
-- **Kertas** (`paper`): permukaan tabel, kartu layar, panel halte yang dituju, kartu masuk, dan tombol default.
+Abu-abu tema ditarik sedikit ke biru supaya garis dan teks redup satu keluarga dengan biru rambu. Nilai yang sama dipakai di HP pelanggan.
+- **Biru Malam** (`ground`): hanya latar pratinjau logo di Pengaturan, karena logo paling sering tampil di layar TV. Huruf di atasnya `ink` (17,24:1) dan `ink-soft` (12,82:1).
+- **Kertas Bertint** (`work-ground`, gray-0): latar area kerja admin dan halaman masuk.
+- **Kertas** (`paper`): latar halaman HP pelanggan, rail dan header HP admin, permukaan tabel, kartu layar, panel halte yang dituju, kartu masuk, dan tombol default.
 - **Basuhan** (`wash`, gray-1): latar badge "Nonaktif" dan kotak secret webhook.
-- **Garis Rambut** (`hairline`, gray-2): garis 1px kartu putih, latar pelat prefix nonaktif.
+- **Garis Rambut** (`hairline`, gray-2): garis 1px kartu putih, garis kanan rail dan bawah header HP admin, latar pelat prefix nonaktif, bingkai rambu layanan yang tutup di HP, latar tombol utama yang sedang memproses di HP.
 - **Jalur Belum Dilalui** (`route-pending`, gray-3): garis jalur persiapan sebelum halte selesai. Dekoratif, bukan pembawa status.
-- **Garis Tegas** (`border-strong`, gray-4): garis tombol default bawaan Mantine dan jempol scrollbar. Tidak dipakai untuk penanda status karena kontrasnya di atas putih hanya 2.07:1.
-- **Cincin Halte** (`marker-pending`, gray-5): cincin halte yang belum dikerjakan, 3.38:1 di atas putih supaya status "belum" tetap terlihat.
-- **Tinta Redup** (`ink-dark-dim`, gray-6): teks `dimmed` Mantine (deskripsi halaman, keterangan halte belum selesai, label baris tabel di HP). 5,49:1 di atas `work-ground`, 5,87:1 di atas `paper`.
-- **Tinta Sedang** (`ink-dark-soft`, gray-7): judul kolom tabel (8,55:1 di atas `paper`) dan huruf pelat nonaktif (6,78:1 di atas `hairline`).
-- **Tinta** (`ink-dark`, gray-9 dan `black` tema): teks isi `app.html` (15,18:1 di atas `work-ground`).
+- **Garis Tegas** (`border-strong`, gray-4): garis tombol default bawaan Mantine dan jempol scrollbar. Tidak dipakai untuk penanda status karena kontrasnya di atas putih hanya 2,15:1.
+- **Cincin Halte** (`marker-pending`, gray-5): cincin halte yang belum dikerjakan, dan garis 2px kolom isian di HP; 3,51:1 di atas putih supaya tetap terlihat.
+- **Tinta Redup** (`ink-dark-dim`, gray-6): teks `dimmed` Mantine (deskripsi halaman, keterangan halte belum selesai, label baris tabel di HP). 5,57:1 di atas `work-ground`, 6,03:1 di atas `paper`. Di HP: keterangan, "(opsional)", placeholder, dan nama layanan yang tutup.
+- **Tinta Sedang** (`ink-dark-soft`, gray-7): judul kolom tabel dan tautan rail (8,87:1 di atas `paper`), huruf pelat nonaktif (6,86:1 di atas `hairline`).
+- **Tinta** (`ink-dark`, gray-9 dan `black` tema): teks isi `app.html` (15,11:1 di atas `work-ground`) dan semua teks di luar rambu di HP (16,38:1 di atas `paper`). Di HP juga latar papan pesan salah isi dan garis kolom yang salah, karena layar publik tidak punya merah.
 
 ### Status `app.html`
 - **Merah Perlu Dibereskan** (`attention`, red-9): halte bermasalah (isi penanda dengan tanda "!" putih, 5,46:1), kalimat masalah di halte (5,1:1 di atas `work-ground`), pesan validasi, dan huruf Alert error di atas `attention-tint` (4,51:1). Merah, bukan kuning, karena kuning milik "dipanggil".
@@ -354,9 +386,9 @@ Abu-abu tema ditarik sedikit ke hijau supaya garis dan teks redup tidak terasa d
 ### Named Rules
 **The Kuning Hanya Dipanggil Rule.** `warn` hanya menandai tiket berstatus dipanggil: bingkai, cincin dalam, label `DIPANGGIL`, dan kedipan. Tidak untuk dekorasi, aksen, atau tombol. Satu-satunya pemakaian lain di build layar TV adalah warna seleksi teks.
 
-**The Hijau Satu Keluarga Rule.** Di layar publik tidak ada warna permukaan selain `ground` dan `panel`. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.
+**The Biru Satu Keluarga Rule.** Di layar TV tidak ada warna permukaan selain `ground` dan `panel`; di HP hanya `paper`, `panel`, dan abu-abu bertint biru. Hierarki dibuat dengan `ink`, `ink-soft`, `ink-faint`, bukan dengan hue baru.
 
-**The Palet Kyu Saja Rule.** `app.html` hanya memakai skala `kyu` dan abu-abu bertint hijau dari tema. Satu-satunya hue lain adalah merah `attention` untuk masalah dan error; kuning tidak dipakai sama sekali sampai ada status "dipanggil" di daftar tiket.
+**The Palet Kyu Saja Rule.** `app.html` hanya memakai skala `kyu` dan abu-abu bertint biru dari tema. Satu-satunya hue lain adalah merah `attention` untuk masalah dan error; kuning tidak dipakai sama sekali sampai ada status "dipanggil" di daftar tiket.
 
 **The Samar Hanya Besar Rule.** `ink-faint` di atas `panel` hanya dipakai untuk teks besar (minimal sekitar 24px di layar sebenarnya); untuk label kecil di dalam rambu pakai `ink-soft`.
 
@@ -425,13 +457,13 @@ Tata letak sepenuhnya flexbox + `margin`, tanpa CSS Grid, `gap`, `clamp()`, `min
 - **Area kerja:** latar `work-ground`, isi selebar maksimal 1080px (`app-content-max`), rata kiri, padding 40px 48px 72px (`app-page`). Kepala halaman: judul dan deskripsi di kiri, aksi utama di kanan, membungkus bila sempit.
 - **Jalur persiapan:** daftar halte selebar maksimal 760px, jarak antar halte 32px (`app-stop-gap`), penanda bulat 29px dengan jarak 20px (`app-stop-marker-gap`) ke isi halte.
 - **Form:** di drawer kanan (ukuran `md`), atau satu kolom selebar maksimal 720px dengan jarak 20px untuk Pengaturan.
-- **HP (di bawah 48em):** rail berubah jadi laci yang dibuka dari header hijau malam setinggi 56px; padding isi 24px 16px 56px (`app-page-mobile`); judul halaman 26px.
+- **HP (di bawah 48em):** rail berubah jadi laci yang dibuka dari header putih bergaris rambut setinggi 56px; padding isi 24px 16px 56px (`app-page-mobile`); judul halaman 26px.
 
 **The Tabel Bertumpuk Rule.** Di bawah 48em tabel admin tidak di-scroll ke samping: kepala tabel disembunyikan, setiap baris jadi blok dengan sel pertama (nama) di atas, sel lain di bawahnya berlabel dari `data-label` ("Jam ambil: …") dalam 14px, dan tombol aksi di kanan dengan tinggi minimal 44px.
 
 ## Elevation & Depth
 
-Hampir datar. Kedalaman datang dari kontras dua hijau (papan terang di atas latar gelap), bukan dari lapisan bayangan. Setiap rambu membawa satu bayangan jatuh yang lembut agar papan terasa berdiri sedikit di depan latar; selain itu tidak ada tingkat elevasi lain.
+Hampir datar. Kedalaman datang dari kontras dua biru (papan terang di atas latar gelap), bukan dari lapisan bayangan. Setiap rambu membawa satu bayangan jatuh yang lembut agar papan terasa berdiri sedikit di depan latar; selain itu tidak ada tingkat elevasi lain.
 
 ### Shadow Vocabulary
 - **Bayangan papan** (`box-shadow: 0 1.2vmin 3vmin rgba(0, 0, 0, 0.35)`): di bawah setiap rambu. Satu nilai untuk semua ukuran rambu.
@@ -441,7 +473,7 @@ Hampir datar. Kedalaman datang dari kontras dua hijau (papan terang di atas lata
 **The Satu Bayangan Rule.** Rambu punya satu bayangan jatuh yang sama; elemen di dalam rambu (label, pelat, tombol) datar.
 
 ### Elevation `app.html`
-Datar, dengan pelapisan nada: area kerja `work-ground`, di atasnya permukaan `paper` bergaris 1px `hairline` (tabel, kartu layar, panel halte yang dituju). Rail hijau malam memisahkan navigasi dari area kerja dengan warna, bukan bayangan. Satu-satunya `box-shadow` yang ditulis admin adalah halo status pada penanda halte; drawer dan modal memakai bayangan bawaan Mantine.
+Datar, dengan pelapisan nada: area kerja `work-ground`, di atasnya permukaan `paper` bergaris 1px `hairline` (tabel, kartu layar, panel halte yang dituju). Rail putih dipisahkan dari area kerja `work-ground` dengan nada dan garis `hairline` 1px, bukan bayangan. Kartu masuk adalah satu-satunya kartu admin dengan bayangan lembut (`0 4px 16px` biru malam 8%), karena ia berdiri sendiri di tengah layar. Satu-satunya `box-shadow` yang ditulis admin adalah halo status pada penanda halte; drawer dan modal memakai bayangan bawaan Mantine.
 - **Halo halte dituju** (`box-shadow: 0 0 0 5px` `panel-tint`): cincin pucat di sekeliling penanda halte yang sedang dituju. Penanda status, bukan elevasi.
 - **Halo halte bermasalah** (`box-shadow: 0 0 0 5px` `attention-tint`): sama, untuk halte yang perlu dibereskan.
 
@@ -475,7 +507,7 @@ Komponen dasar semua permukaan.
 
 ### Rambu Utama (signature)
 Kode terakhir dipanggil (Display) di bagian atas, lalu baris panah + nama loket (Headline), nama layanan (`ink-soft`), dan di dasar rambu daftar "Sebelumnya" (maksimal tiga panggilan: kode tebal, panah kecil, nama loket `ink-soft`) di atas garis pemisah `rule`. Saat kosong: "Belum ada panggilan" dan ajakan mengambil nomor.
-- **Kedipan panggilan baru:** garis dan cincin bergantian kuning ↔ putih/hijau setiap 0.5 detik dengan `steps(1, end)`, 8 kali (4 detik). Dua nama keyframe identik dipakai bergantian supaya kedipan mulai ulang di setiap panggilan. Status "memanggil" bertahan 10 detik setelah event. Dimatikan saat `prefers-reduced-motion: reduce`. Tidak ada animasi geser atau fade.
+- **Kedipan panggilan baru:** garis dan cincin bergantian kuning ↔ putih/biru setiap 0.5 detik dengan `steps(1, end)`, 8 kali (4 detik). Dua nama keyframe identik dipakai bergantian supaya kedipan mulai ulang di setiap panggilan. Status "memanggil" bertahan 10 detik setelah event. Dimatikan saat `prefers-reduced-motion: reduce`. Tidak ada animasi geser atau fade.
 - **Suara:** chime dua nada sinus (659,25 Hz lalu 523,25 Hz, jeda 0,45 detik) diikuti TTS bahasa Indonesia dengan kecepatan 0,9; kode "A-012" diucapkan "A 12". Panggilan diantrikan, tidak saling memotong.
 
 ### Rambu Loket
@@ -501,13 +533,24 @@ Hanya satu tombol di layar TV: "Tekan OK atau klik di sini untuk menyalakan suar
 ### Strip Atas dan Kaki
 Logo usaha (tinggi 6.5vmin, lebar maksimal 20vmin, `object-fit: contain`) dan nama usaha (Title) di kiri; jam (Title) dan tanggal (2.2vmin `ink-soft`) rata kanan. Kredit "Antrian oleh Kyu" kecil (1.9vmin, `ink-faint`) di kanan bawah: identitas yang tampil adalah usaha pelanggan, bukan Kyu.
 
+### Halaman QR di HP (`/ambil`, `/lacak/:publicId`)
+Satu kolom selebar maksimal 480px di atas `paper`, padding 16px 16px 40px, semua ukuran px.
+- **Identitas:** logo usaha (tinggi 32px) dan nama usaha `ink-dark` 800 17px di atas; pil "Menyambung ulang" (`panel`, huruf putih) di kanan saat Socket.IO terputus.
+- **Rambu layanan:** setiap layanan adalah rambu `panel` yang bisa ditekan: pelat prefix putih, nama layanan 800 20px, jumlah menunggu `ink-soft`, panah rambu di kanan. Ditekan: muka rambu menjadi `ground`. Layanan tutup: rambu datar `paper` bergaris `hairline`, huruf `ink-dark-dim`, tanpa panah, berisi jam buka.
+- **Rambu nomor:** sama dengan rambu utama TV dalam px: kode 96px (di-fit ke lebar), nama layanan, garis `rule`, lalu status: jumlah orang di depan (56px), `DIPANGGIL` kuning dengan panah dan nama loket 40px, `DILAYANI`, atau kalimat penutup dengan garis dalam `rule`. Rambu yang sama dipakai di `/ambil` untuk tiket aktif HP ini.
+- **Form:** label 800 17px `ink-dark` dengan "(opsional)" `ink-dark-dim`; kolom putih 52px bergaris 2px `marker-pending`, sudut 10px. Fokus: garis `panel` dan cincin 3px `selection-tint`. Salah isi: garis dan cincin `ink-dark`, lalu papan `ink-dark` berhuruf putih di bawah kolom berisi masalah dan cara membetulkannya. Tidak memakai bubble validasi bawaan browser.
+- **Tombol utama:** isian `panel`, huruf putih 800 20px, sudut 12px, selebar kolom. Ditekan: `panel-pressed`. Sedang memproses: `hairline` dengan huruf `ink-dark-dim`.
+- **Tautan teks:** `panel` 800 bergaris bawah, area tekan setinggi 44px.
+- **Papan pesan:** `panel-wash` bergaris 2px `hairline`, sudut 12px, judul 800 18px; tombol di dalamnya isian `panel`.
+- **Kedipan panggilan:** sama dengan TV (kuning ↔ putih/biru bertahap, 8 kali), ditambah getar HP; mati saat reduced motion.
+
 ### Rail Admin (Navigation `app.html`)
-Navigasi admin berdiri di atas hijau malam, sisa permukaan terang.
-- **Style:** latar `ground`, nama usaha App Title putih di atas, "Admin Kyu" 14px `ink-soft` di bawahnya.
-- **Tautan:** App Nav `ink-soft`, padding 10px 12px 8px, sudut 8px. Hover: latar putih 8% dan huruf putih. Aktif: isian `panel` datar dengan huruf putih, tanpa bingkai atau garis dalam.
-- **Fokus:** outline putih 2px dengan jarak 2px, untuk tautan dan tombol Keluar.
-- **Kaki:** nama pengguna 14px `ink-soft` (elipsis) dan tombol Keluar bergaris putih 40%, sudut 6px, 600 14px; hover latar putih 10%.
-- **HP:** header 56px hijau malam dengan burger putih dan nama usaha 800; rail menjadi laci dan tertutup setelah tautan dipilih.
+Navigasi admin berdiri di atas kertas putih, dipisah garis rambut dari area kerja.
+- **Style:** latar `paper`, garis kanan 1px `hairline`, nama usaha App Title `ink-dark` di atas, "Admin Kyu" 14px `ink-dark-dim` di bawahnya.
+- **Tautan:** App Nav `ink-dark-soft`, padding 10px 12px 8px, sudut 8px. Hover: latar `panel-wash` dan huruf `ink-dark`. Aktif: isian `panel` datar dengan huruf putih, tanpa bingkai atau garis dalam.
+- **Fokus:** outline `panel` 2px dengan jarak 2px, untuk tautan dan tombol Keluar.
+- **Kaki:** di atas garis `hairline`, nama pengguna 14px `ink-dark-dim` (elipsis) dan tombol Keluar bergaris `border-strong`, huruf `ink-dark`, sudut 6px, 600 14px; hover latar `panel-wash`.
+- **HP:** header 56px `paper` bergaris bawah `hairline` dengan burger `ink-dark` dan nama usaha 800; rail menjadi laci dan tertutup setelah tautan dipilih.
 
 ### Buttons `app.html`
 - **Shape:** sudut 8px (`app-control`), tinggi 36px, padding samping 18px (ukuran `sm` Mantine); tombol masuk ukuran `md` (42px) selebar kartu.
@@ -519,7 +562,7 @@ Navigasi admin berdiri di atas hijau malam, sisa permukaan terang.
 Pelat dari layar TV, dibalik untuk latar terang: isian `panel`, huruf putih App Plate, tinggi 24px, lebar minimal 30px, padding 2px 6px 0, sudut 5px. Layanan nonaktif: latar `hairline`, huruf `ink-dark-soft`. Muncul di setiap sel layanan tabel dan di chip layanan halte (chip `paper` bergaris `hairline`, sudut 8px, padding 4px 12px 4px 4px, nama 600).
 
 ### Badge Status
-Pil bawaan Mantine, 600 tanpa huruf kapital. "Aktif": varian `light` warna utama (`panel-tint` / `panel-deep`). "Nonaktif": `light` abu-abu (`wash` / `ink-dark`). Peran pengguna memakai varian `outline` (Admin hijau, Petugas abu-abu).
+Pil bawaan Mantine, 600 tanpa huruf kapital. "Aktif": varian `light` warna utama (`panel-tint` / `panel-deep`). "Nonaktif": `light` abu-abu (`wash` / `ink-dark`). Peran pengguna memakai varian `outline` (Admin biru, Petugas abu-abu).
 
 ### Tabel
 Tabel Mantine di dalam `Paper` putih bergaris dan bersudut 8px; spasi vertikal `sm`, horizontal `md`, sorot baris saat hover. Judul kolom App Label `ink-dark-soft`, tanpa pemotongan baris. Kolom angka dan jam tidak membungkus. Aksi baris adalah tombol default "Ubah" rata kanan. Di HP berlaku The Tabel Bertumpuk Rule.
@@ -538,20 +581,20 @@ Halaman pertama admin: daftar berurutan halte Usaha, Layanan, Loket, Petugas, la
 - **Aksesibilitas:** status halte dibacakan lewat teks tersembunyi ("selesai", "perlu dibereskan", "belum"), halte dituju memakai `aria-current="step"`.
 
 ### Halaman Masuk
-Latar `ground` penuh layar; logo usaha (tinggi 40px) dan nama usaha putih 800 22px di atas kartu `paper` selebar 400px, sudut 12px, padding 28px 28px 32px. Judul "Masuk" 800 26px, satu kalimat tujuan dalam `ink-dark-dim`, lalu username, password, Alert error, dan tombol Masuk primary selebar kartu.
+Latar `work-ground` penuh layar; logo usaha (tinggi 40px) dan nama usaha `ink-dark` 800 22px di atas kartu `paper` selebar 400px bergaris `hairline` dengan bayangan lembut, sudut 12px, padding 28px 28px 32px. Judul "Masuk" 800 26px, satu kalimat tujuan dalam `ink-dark-dim`, lalu username, password, Alert error, dan tombol Masuk primary selebar kartu.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** bungkus setiap blok informasi publik sebagai rambu: panel `panel` (#0a6a42) sudut 2.4vmin, jarak 0.7vmin, garis putih 0.5vmin sudut 1.8vmin.
-- **Do** simpan `warn` (#ffc72c) untuk status dipanggil saja, dengan huruf `ground` (#062a1b) di atasnya.
+- **Do** bungkus setiap blok informasi publik sebagai rambu: panel `panel` (#0b4f9e) sudut 2.4vmin, jarak 0.7vmin, garis putih 0.5vmin sudut 1.8vmin.
+- **Do** simpan `warn` (#ffc72c) untuk status dipanggil saja, dengan huruf `ground` (#061b36) di atasnya.
 - **Do** pakai Overpass 600/800 dari file woff2 statis lokal dan angka tabular di semua angka di layar publik.
 - **Do** buat kode antrian sebesar mungkin: 30–40% tinggi layar, di-fit ke lebar rambu.
 - **Do** gambar panah sebagai path SVG panah rambu dengan `fill: currentColor`.
 - **Do** ukur dengan `vmin` (dan `vh` untuk kode utama), susun dengan flexbox + `margin`, dan uji landscape, portrait, serta monitor kecil (1024×600).
 - **Do** tampilkan setiap panggilan dua kali sekaligus: kedipan kuning bertahap dan chime + TTS.
 - **Do** tampilkan nama dan logo usaha pelanggan sebagai identitas; Kyu hanya kredit kecil.
-- **Do** ambil semua warna dan huruf `app.html` dari tema `web/src/app/theme.js` (skala `kyu` dengan shade 7 = `panel`, abu-abu bertint hijau, Overpass 400/600/800), lewat token Mantine (`kyu`, `gray`, `red.9`, `dimmed`), bukan hex baru.
+- **Do** ambil semua warna dan huruf `app.html` dari tema `web/src/app/theme.js` (skala `kyu` dengan shade 7 = `panel`, abu-abu bertint biru, Overpass 400/600/800), lewat token Mantine (`kyu`, `gray`, `red.9`, `dimmed`), bukan hex baru.
 - **Do** tampilkan pelat prefix (`panel`, huruf putih 800 14px, sudut 5px) di setiap tempat admin menyebut layanan; pelat `hairline` untuk layanan nonaktif.
 - **Do** batasi tombol primary `panel` pada satu aksi utama per tempat; aksi lain memakai varian default.
 - **Do** tandai masalah di `app.html` dengan `attention` (#c92a2a) plus ikon SVG atau teks, bukan dengan kuning.
@@ -562,9 +605,9 @@ Latar `ground` penuh layar; logo usaha (tinggi 40px) dan nama usaha putih 800 22
 - **Don't** pakai CSS Grid, `gap`, `clamp()`, `min()`/`max()`, `aspect-ratio`, `:is()`/`:where()`/`:has()`, satuan `dvh`/`svh`/`lvh`, atau container query di TV, kiosk, dan halaman QR.
 - **Don't** pakai animasi geser atau fade untuk panggilan; kedipan bertahap (`steps`) adalah satu-satunya gerak, dan mati saat reduced motion.
 - **Don't** pakai karakter "→" atau ikon font untuk arah.
-- **Don't** tambahkan warna permukaan atau aksen baru di layar publik di luar dua hijau, putih, dan kuning.
-- **Don't** pakai `warn` untuk dekorasi, tombol, atau peringatan non-panggilan (status koneksi memakai rambu mini hijau).
-- **Don't** pakai `ink-faint` (#8fb8a0) untuk teks kecil di atas `panel`; kontrasnya hanya 3,02:1.
+- **Don't** tambahkan warna permukaan atau aksen baru di layar publik di luar dua biru, putih, dan kuning (di HP ditambah kertas putih dan abu-abu bertint biru).
+- **Don't** pakai `warn` untuk dekorasi, tombol, atau peringatan non-panggilan (status koneksi memakai rambu mini biru).
+- **Don't** pakai `ink-faint` (#8fb0d8) untuk teks kecil di atas `panel`; kontrasnya hanya 3,57:1.
 - **Don't** import Mantine di `src/pages/tv`, `kiosk`, atau `ticket`.
 - **Don't** tiru bentuk rambu di `app.html`: tanpa bingkai garis dalam di navigasi aktif atau kartu, tanpa panah rambu sebagai hiasan, tanpa kode raksasa. Navigasi aktif cukup isian `panel` datar.
 - **Don't** bawa aturan Chrome 49 dan ukuran `vmin` ke `app.html`; di sana `gap`, komponen Mantine, dan px dipakai biasa.

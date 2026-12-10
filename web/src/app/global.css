@@ -23,10 +23,10 @@
 }
 
 ::selection {
-  background: #a6d5ba;
-  color: #17231c;
+  background: #a9c5e9;
+  color: #132033;
 }
 
 html {
-  scrollbar-color: #a9b8af transparent;
+  scrollbar-color: #a6b2c1 transparent;
 }

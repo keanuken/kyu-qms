@@ -69,7 +69,7 @@ function AdminShell({ user }) {
       padding={0}
     >
       <AppShell.Header hiddenFrom="sm" className={classes.mobileHeader}>
-        <Burger opened={navOpened} onClick={nav.toggle} color="white" size="sm" aria-label="Buka menu" />
+        <Burger opened={navOpened} onClick={nav.toggle} color="#132033" size="sm" aria-label="Buka menu" />
         <span className={classes.mobileName}>{businessName}</span>
       </AppShell.Header>
 

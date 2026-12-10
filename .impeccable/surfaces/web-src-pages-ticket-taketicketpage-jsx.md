@@ -15,13 +15,13 @@ Konten: `/settings` (nama dan logo usaha), `/services` (layanan aktif, jam buka,
 
 Keputusan pengguna: nama dan nomor WhatsApp opsional; field tambahan layanan tetap mengikuti pengaturan admin. Kalau HP yang sama masih punya tiket aktif hari ini, `/ambil` menampilkan tiket itu dulu, dengan pilihan "Ambil nomor lain".
 
-Batasan: dunia "Rambu Petunjuk Jurusan" dari DESIGN.md (dua hijau, putih, kuning hanya untuk dipanggil), CSS Modules, Chrome 49 (flexbox + margin, tanpa gap/grid/clamp), tanpa Mantine.
+Batasan: dunia "Rambu Petunjuk Biru" dari DESIGN.md (rambu biru bergaris putih di atas kertas putih, kuning hanya untuk dipanggil), CSS Modules, Chrome 49 (flexbox + margin, tanpa gap/grid/clamp), tanpa Mantine.
 
 ## Direction contract
 
 THESIS: Nomor antrian di HP adalah rambu kecil yang sama dengan di layar TV, sehingga pelanggan mengenali nomornya di dua tempat. Tidak ada kartu tiket bergaya struk atau aplikasi bank.
 
-OWN-WORLD: Latar `ground`, papan `panel` bergaris putih di dalam, pelat prefix putih berhuruf hijau, panah rambu SVG, Overpass 600/800, angka tabular. Kuning hanya saat nomor dipanggil (bingkai, label DIPANGGIL, kedipan bertahap).
+OWN-WORLD: Latar `paper` putih (HP dipakai di ruang terang), papan `panel` biru bergaris putih di dalam, pelat prefix putih berhuruf biru, panah rambu SVG, Overpass 600/800, angka tabular. Kuning hanya saat nomor dipanggil (bingkai, label DIPANGGIL, kedipan bertahap).
 
 STORY: Scan QR, lihat daftar layanan sebagai rambu jurusan dengan jumlah yang menunggu, tekan satu, isi nama bila mau, tekan "Ambil nomor", lalu halaman berganti menjadi rambu nomor milik sendiri yang memberi tahu berapa orang di depan. Saat dipanggil, rambu berubah kuning dengan panah ke loket.
 

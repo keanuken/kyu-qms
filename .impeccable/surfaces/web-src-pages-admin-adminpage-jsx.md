@@ -19,7 +19,7 @@ Batasan: Mantine (hanya di app.html), palet dan Overpass dari DESIGN.md, tidak p
 
 THESIS: Admin adalah jalur persiapan: halaman pertama menunjukkan rute setup berurutan dengan status tiap halte, sehingga pemilik tahu langkah berikutnya tanpa membaca dokumentasi. Menolak dashboard grid kartu statistik.
 
-OWN-WORLD: Rail kiri hijau gelap (`ground`) dengan teks putih Overpass, area kerja terang dengan tint hijau sangat muda, tombol utama hijau rambu (`panel`). Pelat prefix layanan (hijau berhuruf putih) dipakai di semua tabel. Garis jalur hijau dengan halte bulat: selesai terisi hijau bertanda centang SVG, belum selesai berupa cincin.
+OWN-WORLD: Rail kiri putih bergaris rambut dengan teks tinta Overpass, area kerja terang dengan tint biru sangat muda, tombol utama biru rambu (`panel`). Pelat prefix layanan (biru berhuruf putih) dipakai di semua tabel. Garis jalur biru dengan halte bulat: selesai terisi biru bertanda centang SVG, belum selesai berupa cincin.
 
 STORY: Pemilik membuka admin, melihat halte mana yang belum selesai, menekan tombol di halte itu, mengisi form di drawer samping, lalu kembali dan melihat halte berubah selesai. Bagian lain (Layanan, Loket, Petugas, Pengaturan, Webhook) adalah tabel + drawer yang lazim.
 
@@ -29,6 +29,6 @@ FORM: jalur persiapan (posisi 4 dari 7 kandidat struktur). seed:2ec15730d7fb0674
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Momen yang diingat: jalur hijau dengan halte yang berubah jadi centang.
+Momen yang diingat: jalur biru dengan halte yang berubah jadi centang.
 
 Belum diputuskan: halaman laporan/riwayat tiket, ganti password sendiri.

@@ -21,12 +21,12 @@
 }
 
 :root {
-  --ground: #062a1b;
-  --panel: #0a6a42;
+  --ground: #061b36;
+  --panel: #0b4f9e;
   --line: #ffffff;
   --ink: #ffffff;
-  --ink-soft: #cfe6d8;
-  --ink-faint: #8fb8a0;
+  --ink-soft: #cfe0f3;
+  --ink-faint: #8fb0d8;
   --rule: rgba(255, 255, 255, 0.28);
   --warn: #ffc72c;
 }
@@ -129,7 +129,7 @@
   font-size: 2.2vmin;
 }
 
-/* Rambu: panel hijau dengan garis putih di dalam */
+/* Rambu: panel biru dengan garis putih di dalam */
 
 .sign {
   display: flex;
