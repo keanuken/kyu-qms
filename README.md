@@ -126,7 +126,7 @@ npm test          # jalankan tes
 npm run lint      # cek gaya kode
 ```
 
-Folder `web/` punya dependency sendiri. Sebelum `npm run dev:web` pertama kali, pasang dulu dengan `npm --prefix web install` (`npm run build` sudah melakukannya otomatis).
+Folder `web/` punya `package.json` sendiri. `npm install` di root otomatis ikut memasang dependency-nya.
 
 Saat mengerjakan tampilan, jalankan `npm run dev` dan `npm run dev:web` bersamaan, lalu buka `http://localhost:5173/tv` (atau halaman lain). Di produksi cukup `npm run build` lalu `npm start`: Express menyajikan hasil build dari `web/dist`, tetap satu proses dan satu port.
 

@@ -16,7 +16,8 @@
     "seed": "node src/seeders/demo.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "eslint .",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "postinstall": "npm --prefix web install"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
