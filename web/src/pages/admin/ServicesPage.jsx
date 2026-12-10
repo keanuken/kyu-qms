@@ -28,7 +28,7 @@ const PREFIX_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 
 function prefixError(prefix) {
   if ([...prefix].some((char) => char === 'O' || char === 'I')) return 'Huruf depan tidak boleh memakai O atau I karena mirip angka 0 dan 1 di layar.'
-  if (![...prefix].every((char) => PREFIX_LETTERS.includes(char))) return 'Huruf depan hanya boleh huruf A sampai Z.'
+  if (![...prefix].every((char) => PREFIX_LETTERS.includes(char))) return 'Huruf depan hanya huruf. Nomor urut ditambahkan otomatis, misalnya SR-001.'
   return null
 }
 
@@ -108,7 +108,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         title="Layanan"
-        description="Tiap layanan punya huruf depan sendiri untuk nomor antriannya, misalnya A-012."
+        description="Layanan adalah jenis antrian, misalnya Servis ringan dengan nomor SR-001, SR-002, dan seterusnya. Ruang, bay, atau loket yang melayaninya diatur di halaman Loket."
         action={<Button onClick={() => open(null)}>Tambah layanan</Button>}
       />
       <ResourceState resources={[services]}>
@@ -186,7 +186,13 @@ export default function ServicesPage() {
           <TextInput label="Nama layanan" value={form.name} onChange={(event) => update('name')(event.currentTarget.value)} required flex={1} />
         </Group>
         <Text size="xs" mt={-8} c={prefixError(form.prefix) ? 'red.9' : 'dimmed'} aria-live="polite">
-          {prefixError(form.prefix) ?? '1 sampai 3 huruf. Hindari O dan I karena mirip angka 0 dan 1 di layar.'}
+          {prefixError(form.prefix) ?? '1 sampai 3 huruf, misalnya SR. Nomor urut ditambahkan otomatis: SR-001, SR-002. Hindari O dan I karena mirip 0 dan 1.'}
+        </Text>
+
+        <Text size="sm" className={classes.note}>
+          Satu layanan bisa dilayani beberapa ruang sekaligus. Misalnya servis ringan dengan 3 bay: buat satu layanan di
+          sini, lalu tambahkan Bay 1, Bay 2, dan Bay 3 di halaman Loket dan centang layanan ini. Bay yang kosong memanggil
+          nomor berikutnya.
         </Text>
 
         <Group grow align="flex-start">
