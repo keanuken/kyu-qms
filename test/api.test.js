@@ -317,7 +317,7 @@ test('suara panggilan disambung dari klip rekaman, Piper hanya cadangan', async 
 
 test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () => {
   const built = fs.existsSync(path.join(__dirname, '../web/dist/tv.html'))
-  for (const url of ['/tv', '/kiosk', '/ambil', '/lacak/abc123', '/petugas', '/admin/layanan']) {
+  for (const url of ['/tv', '/kiosk', '/ambil', '/lacak/abc123', '/login', '/petugas', '/admin/layanan']) {
     const res = await request(app).get(url)
     assert.equal(res.status, built ? 200 : 503, url)
     assert.equal(res.headers['cache-control'], 'no-cache')
@@ -325,7 +325,7 @@ test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () 
 
   const root = await request(app).get('/')
   assert.equal(root.status, 302)
-  assert.equal(root.headers.location, '/petugas')
+  assert.equal(root.headers.location, '/login')
 
   for (const url of ['/api/v1/tidak-ada', '/api/tidak-ada', '/halaman-tidak-ada']) {
     const res = await request(app).get(url)

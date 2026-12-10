@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { Center, Loader } from '@mantine/core'
+import { Navigate, useLocation } from 'react-router'
 import { getToken, request, setToken } from './api.js'
 
 const AuthContext = createContext(null)
@@ -35,4 +37,20 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   return useContext(AuthContext)
+}
+
+// Halaman yang butuh login: tunggu pengecekan token, lalu arahkan ke /login dengan alamat
+// asal supaya setelah masuk pengguna kembali ke halaman yang tadi dibuka.
+export function RequireUser({ children }) {
+  const { user, checking } = useAuth()
+  const location = useLocation()
+  if (checking) {
+    return (
+      <Center h="100vh">
+        <Loader size="sm" />
+      </Center>
+    )
+  }
+  if (!user) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />
+  return children(user)
 }

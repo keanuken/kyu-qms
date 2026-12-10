@@ -1,9 +1,8 @@
-import { AppShell, Burger, Button, Center, Loader, Stack, Text, Title } from '@mantine/core'
+import { AppShell, Burger, Button, Center, Stack, Text, Title } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { NavLink, Route, Routes } from 'react-router'
-import { useAuth } from '../../app/auth.jsx'
+import { Link, NavLink, Route, Routes } from 'react-router'
+import { RequireUser, useAuth } from '../../app/auth.jsx'
 import { useResource } from '../../app/api.js'
-import LoginPage from '../../app/LoginPage.jsx'
 import SetupPage from './SetupPage.jsx'
 import ServicesPage from './ServicesPage.jsx'
 import ServicePointsPage from './ServicePointsPage.jsx'
@@ -22,18 +21,7 @@ const NAV_ITEMS = [
 ]
 
 export default function AdminPage() {
-  const { user, checking } = useAuth()
-
-  if (checking) {
-    return (
-      <Center h="100vh">
-        <Loader size="sm" />
-      </Center>
-    )
-  }
-  if (!user) return <LoginPage purpose="Halaman admin untuk menyiapkan layanan, loket, dan petugas." />
-  if (user.role !== 'admin') return <OperatorOnly />
-  return <AdminShell user={user} />
+  return <RequireUser>{(user) => (user.role === 'admin' ? <AdminShell user={user} /> : <OperatorOnly />)}</RequireUser>
 }
 
 function OperatorOnly() {
@@ -45,7 +33,7 @@ function OperatorOnly() {
           Halaman ini khusus admin
         </Title>
         <Text c="dimmed">Akun petugas memanggil antrian dari halaman petugas.</Text>
-        <Button component="a" href="/petugas" mt="sm">
+        <Button component={Link} to="/petugas" mt="sm">
           Buka halaman petugas
         </Button>
         <Button variant="subtle" onClick={signOut}>
@@ -91,6 +79,9 @@ function AdminShell({ user }) {
             </NavLink>
           ))}
         </nav>
+        <Link to="/petugas" className={`${classes.railLink} ${classes.railBack}`}>
+          Ke halaman petugas
+        </Link>
         <div className={classes.railFoot}>
           <span className={classes.railUser}>{user.name}</span>
           <button type="button" className={classes.railSignOut} onClick={signOut}>

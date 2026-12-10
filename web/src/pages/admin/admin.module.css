@@ -62,6 +62,11 @@
   outline-offset: 2px;
 }
 
+.railBack {
+  margin-top: 16px;
+  border: 1px solid #dce3ec;
+}
+
 .railFoot {
   margin-top: auto;
   padding: 16px 12px 0;

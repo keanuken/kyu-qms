@@ -1,11 +1,18 @@
 import { useState } from 'react'
-import { Alert, Button, PasswordInput, Stack, TextInput } from '@mantine/core'
+import { Alert, Button, Center, Loader, PasswordInput, Stack, TextInput } from '@mantine/core'
+import { Navigate, useSearchParams } from 'react-router'
 import { useAuth } from './auth.jsx'
 import { useResource } from './api.js'
 import classes from './LoginPage.module.css'
 
-export default function LoginPage({ purpose }) {
-  const { signIn } = useAuth()
+// Hanya alamat di dalam aplikasi ini yang boleh jadi tujuan setelah masuk.
+function nextPath(value) {
+  return value && (value.startsWith('/petugas') || value.startsWith('/admin')) ? value : '/petugas'
+}
+
+export default function LoginPage() {
+  const { user, checking, signIn } = useAuth()
+  const [searchParams] = useSearchParams()
   const settings = useResource('/settings')
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -25,6 +32,15 @@ export default function LoginPage({ purpose }) {
 
   const businessName = settings.data?.businessName
 
+  if (checking) {
+    return (
+      <Center h="100vh">
+        <Loader size="sm" />
+      </Center>
+    )
+  }
+  if (user) return <Navigate to={nextPath(searchParams.get('next'))} replace />
+
   return (
     <main className={classes.page}>
       <div className={classes.brand}>
@@ -33,10 +49,16 @@ export default function LoginPage({ purpose }) {
       </div>
       <form className={classes.card} onSubmit={handleSubmit}>
         <h1 className={classes.title}>Masuk</h1>
-        <p className={classes.purpose}>{purpose}</p>
+        <p className={classes.purpose}>Untuk petugas dan admin. Admin membuka dashboard dari menu Pengaturan.</p>
         <Stack gap="md">
           <TextInput name="username" label="Username" autoComplete="username" autoCapitalize="none" required autoFocus />
-          <PasswordInput name="password" label="Password" autoComplete="current-password" required />
+          <PasswordInput
+            name="password"
+            label="Password"
+            autoComplete="current-password"
+            required
+            visibilityToggleButtonProps={{ 'aria-label': 'Tampilkan password' }}
+          />
           {error && (
             <Alert color="red" variant="light" role="alert">
               {error}

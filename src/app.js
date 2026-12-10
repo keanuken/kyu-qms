@@ -40,7 +40,7 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle
 app.use('/api/v1', routes)
 
 app.use(express.static(webDist, { index: false, setHeaders: setStaticCache }))
-app.get('/', (_req, res) => res.redirect('/petugas'))
+app.get('/', (_req, res) => res.redirect('/login'))
 app.get('/:page{/*rest}', servePage)
 
 app.use(notFound)
