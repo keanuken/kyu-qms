@@ -1,8 +1,6 @@
-import { AppShell, Burger, Button, Center, Stack, Text, Title } from '@mantine/core'
-import { useDisclosure } from '@mantine/hooks'
-import { Link, NavLink, Route, Routes } from 'react-router'
-import { RequireUser, useAuth } from '../../app/auth.jsx'
-import { useResource } from '../../app/api.js'
+import { Button, Center, Stack, Text, Title } from '@mantine/core'
+import { NavLink, Route, Routes, useOutletContext } from 'react-router'
+import { useAuth } from '../../app/auth.jsx'
 import SetupPage from './SetupPage.jsx'
 import ServicesPage from './ServicesPage.jsx'
 import ServicePointsPage from './ServicePointsPage.jsx'
@@ -20,23 +18,22 @@ const NAV_ITEMS = [
   { to: '/admin/webhook', label: 'Webhook' },
 ]
 
+// Admin tinggal di dalam bingkai yang sama dengan petugas (AppFrame), sebagai tab Admin.
 export default function AdminPage() {
-  return <RequireUser>{(user) => (user.role === 'admin' ? <AdminShell user={user} /> : <OperatorOnly />)}</RequireUser>
+  const { user, settings } = useOutletContext()
+  return user.role === 'admin' ? <AdminShell user={user} settings={settings} /> : <OperatorOnly />
 }
 
 function OperatorOnly() {
   const { signOut } = useAuth()
   return (
-    <Center h="100vh" p="md">
+    <Center py={96} px="md">
       <Stack align="center" gap="sm" maw={420} ta="center">
         <Title order={1} fz={24}>
           Halaman ini khusus admin
         </Title>
-        <Text c="dimmed">Akun petugas memanggil antrian dari halaman petugas.</Text>
-        <Button component={Link} to="/petugas" mt="sm">
-          Buka halaman petugas
-        </Button>
-        <Button variant="subtle" onClick={signOut}>
+        <Text c="dimmed">Akun petugas memanggil antrian dari tab loket di bar atas.</Text>
+        <Button variant="default" onClick={signOut} mt="sm">
           Keluar dan masuk sebagai admin
         </Button>
       </Stack>
@@ -44,53 +41,23 @@ function OperatorOnly() {
   )
 }
 
-function AdminShell({ user }) {
-  const { signOut } = useAuth()
-  const [navOpened, nav] = useDisclosure(false)
-  const settings = useResource('/settings')
-  const businessName = settings.data?.businessName ?? ''
-
+function AdminShell({ user, settings }) {
   return (
-    <AppShell
-      header={{ height: { base: 56, sm: 0 } }}
-      navbar={{ width: 248, breakpoint: 'sm', collapsed: { mobile: !navOpened } }}
-      padding={0}
-    >
-      <AppShell.Header hiddenFrom="sm" className={classes.mobileHeader}>
-        <Burger opened={navOpened} onClick={nav.toggle} color="#132033" size="sm" aria-label="Buka menu" />
-        <span className={classes.mobileName}>{businessName}</span>
-      </AppShell.Header>
+    <div className={classes.layout}>
+      <nav className={classes.rail} aria-label="Menu admin">
+        {NAV_ITEMS.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) => (isActive ? `${classes.railLink} ${classes.railLinkActive}` : classes.railLink)}
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
 
-      <AppShell.Navbar className={classes.rail}>
-        <div className={classes.railBrand}>
-          <span className={classes.railName}>{businessName}</span>
-          <span className={classes.railRole}>Admin Kyu</span>
-        </div>
-        <nav className={classes.railNav} aria-label="Menu admin">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={nav.close}
-              className={({ isActive }) => (isActive ? `${classes.railLink} ${classes.railLinkActive}` : classes.railLink)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <Link to="/petugas" className={`${classes.railLink} ${classes.railBack}`}>
-          Ke halaman petugas
-        </Link>
-        <div className={classes.railFoot}>
-          <span className={classes.railUser}>{user.name}</span>
-          <button type="button" className={classes.railSignOut} onClick={signOut}>
-            Keluar
-          </button>
-        </div>
-      </AppShell.Navbar>
-
-      <AppShell.Main className={classes.main}>
+      <main className={classes.main}>
         <div className={classes.content}>
           <Routes>
             <Route index element={<SetupPage settings={settings} />} />
@@ -102,8 +69,8 @@ function AdminShell({ user }) {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
-      </AppShell.Main>
-    </AppShell>
+      </main>
+    </div>
   )
 }
 

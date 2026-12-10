@@ -1,48 +1,37 @@
 /* Admin memakai palet rambu dari layar TV di atas kertas putih: rail putih, aksi biru rambu (panel).
    Halaman ini tidak perlu jalan di Chrome 49, jadi gap dan sejenisnya boleh dipakai. */
 
+/* Sub-menu admin di bawah bar atas bersama (AppFrame). Tingginya mengikuti bar atas 61px. */
+.layout {
+  display: flex;
+  align-items: flex-start;
+}
+
 .rail {
-  background: #fff;
-  color: #132033;
-  border: none;
-  border-right: 1px solid #dce3ec;
+  position: sticky;
+  top: 61px;
   display: flex;
   flex-direction: column;
-  padding: 24px 16px 20px;
-}
-
-.railBrand {
-  display: flex;
-  flex-direction: column;
-  padding: 0 12px 24px;
-}
-
-.railName {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.railRole {
-  margin-top: 2px;
-  font-size: 14px;
-  color: #54647a;
-}
-
-.railNav {
-  display: flex;
-  flex-direction: column;
+  flex: none;
   gap: 4px;
+  width: 232px;
+  height: calc(100vh - 61px);
+  padding: 20px 12px;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #dce3ec;
+  color: #132033;
 }
 
 .railLink {
   display: block;
+  flex: none;
   padding: 10px 12px 8px;
   border-radius: 8px;
   color: #3d4b5e;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .railLink:hover {
@@ -56,72 +45,15 @@
   color: #fff;
 }
 
-.railLink:focus-visible,
-.railSignOut:focus-visible {
+.railLink:focus-visible {
   outline: 2px solid #0b4f9e;
   outline-offset: 2px;
 }
 
-.railBack {
-  margin-top: 16px;
-  border: 1px solid #dce3ec;
-}
-
-.railFoot {
-  margin-top: auto;
-  padding: 16px 12px 0;
-  border-top: 1px solid #dce3ec;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.railUser {
-  font-size: 14px;
-  color: #54647a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.railSignOut {
-  flex: none;
-  padding: 6px 10px 4px;
-  border: 1px solid #a6b2c1;
-  border-radius: 6px;
-  background: transparent;
-  color: #132033;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.railSignOut:hover {
-  background: #eaf1fa;
-}
-
-.mobileHeader {
-  background: #fff;
-  border: none;
-  border-bottom: 1px solid #dce3ec;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 16px;
-}
-
-.mobileName {
-  color: #132033;
-  font-weight: 800;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .main {
-  min-height: 100vh;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: calc(100vh - 61px);
   background: var(--mantine-color-gray-0);
   font-variant-numeric: tabular-nums;
 }
@@ -389,6 +321,27 @@
 }
 
 @media (max-width: 48em) {
+  /* HP: sub-menu admin menjadi baris yang bisa digeser di bawah bar atas. */
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rail {
+    position: static;
+    flex-direction: row;
+    width: auto;
+    height: auto;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #dce3ec;
+  }
+
+  .main {
+    min-height: 0;
+  }
+
   .content {
     padding: 24px 16px 56px;
   }

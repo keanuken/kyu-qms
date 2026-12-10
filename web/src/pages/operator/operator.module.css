@@ -1,53 +1,5 @@
 /* Halaman petugas: meja loket di atas kertas bertint biru. Halaman ini tidak perlu jalan di Chrome 49. */
 
-.page {
-  min-height: 100vh;
-  background: var(--mantine-color-gray-0);
-}
-
-.topBar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-  padding: 8px 24px;
-  background: #fff;
-  border-bottom: 1px solid var(--mantine-color-gray-2);
-}
-
-.topTitle {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.business {
-  font-size: 14px;
-  color: var(--mantine-color-gray-6);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.counterName {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.topActions {
-  display: flex;
-  flex: none;
-  gap: 8px;
-}
-
 .main {
   max-width: 1200px;
   margin: 0 auto;
@@ -236,6 +188,11 @@
   border-bottom: 1px solid var(--mantine-color-gray-2);
 }
 
+.sectionTitle .waitingCount {
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
 .waitingCount {
   min-width: 32px;
   padding: 3px 10px 1px;
@@ -330,10 +287,6 @@
 }
 
 @media (max-width: 48em) {
-  .topBar {
-    padding: 8px 16px;
-  }
-
   .main {
     padding: 20px 16px 48px;
   }

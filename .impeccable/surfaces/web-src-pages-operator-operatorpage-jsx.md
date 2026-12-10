@@ -13,7 +13,7 @@ Audience dan tugas: petugas loket, kasir, mekanik, atau resepsionis yang melayan
 
 Konten: `/service-points` (loket dan layanannya), `/tickets?servicePointId=` dan `/tickets?status=waiting` hari ini, `/services`, aksi `call-next`, `recall`, `serve`, `finish`, `skip`, `transfer`, `POST /tickets` (source `staff`). Realtime lewat Socket.IO.
 
-Batasan: Mantine (hanya di app.html), palet biru dan Overpass dari DESIGN.md, tanpa bentuk rambu. Kuning hanya untuk status "Dipanggil". Petugas boleh melihat nama, nomor WA, dan isian tambahan pelanggan. `/` mengarah ke `/login`; admin masuk dari login yang sama lalu membuka dashboard admin lewat menu Pengaturan di halaman petugas.
+Batasan: Mantine (hanya di app.html), palet biru dan Overpass dari DESIGN.md, tanpa bentuk rambu. Kuning hanya untuk status "Dipanggil". Petugas boleh melihat nama, nomor WA, dan isian tambahan pelanggan. `/` mengarah ke `/login`; admin masuk dari login yang sama. Petugas dan admin memakai satu bingkai: loket sebagai tab seperti tab browser, admin sebagai satu tab Admin yang disematkan (keputusan pemilik: berganti loket lewat menu terlalu lambat, dan dua menu berbeda untuk pemilik dan petugas membingungkan).
 
 ## Direction contract
 
@@ -21,9 +21,9 @@ THESIS: Halaman petugas adalah meja loket: satu nomor yang sedang ditangani, sat
 
 OWN-WORLD: Dunia `app.html` dari DESIGN.md: kertas putih dan tint biru, tombol utama biru rambu, pelat prefix biru di setiap nomor, label "Dipanggil" kuning. Kode tiket tampil besar (bukan raksasa) dengan angka tabular. Shortcut keyboard ditulis sebagai tombol kecil `kbd` di dalam tombol aksi.
 
-STORY: Petugas masuk, memilih loket sekali (diingat di perangkat), lalu bekerja dari satu layar. Saat kosong, panel nomor menunjukkan berapa orang menunggu dan tombol "Panggil berikutnya". Setelah dipanggil, panel menampilkan kode, layanan, data pelanggan, dan tombol "Mulai layani"; aksi ragu (Panggil ulang, Lewati, Transfer) ada di baris kedua yang lebih ringan. Saat dilayani, tombol utama menjadi "Selesai & panggil berikutnya".
+STORY: Petugas masuk, memilih loket sekali (terbuka sebagai tab dan diingat di perangkat), lalu bekerja dari satu layar; loket kedua dibuka sebagai tab baru. Saat kosong, panel nomor menunjukkan berapa orang menunggu dan tombol "Panggil berikutnya". Setelah dipanggil, panel menampilkan kode, layanan, data pelanggan, dan tombol "Mulai layani"; aksi ragu (Panggil ulang, Lewati, Transfer) ada di baris kedua yang lebih ringan. Saat dilayani, tombol utama menjadi "Selesai & panggil berikutnya".
 
-FIRST VIEWPORT: Bar atas: nama usaha, nama loket (bisa diganti), tombol "Ambil nomor", menu Pengaturan (Buka dashboard admin bila admin, Ganti loket, Keluar). Area kerja dua kolom di laptop: kiri panel nomor aktif dengan tombol utama selebar panel; kanan daftar menunggu untuk layanan loket ini. Di HP: panel nomor dulu, daftar menunggu di bawahnya, tombol utama tetap di dalam panel.
+FIRST VIEWPORT: Bar atas bersama: nama usaha, tab Admin (khusus admin), tab loket dengan jumlah menunggu, tombol "+ Loket", lalu nama pengguna dan Keluar. "Ambil nomor" ada di kepala daftar menunggu. Area kerja dua kolom di laptop: kiri panel nomor aktif dengan tombol utama selebar panel; kanan daftar menunggu untuk layanan loket ini. Di HP: panel nomor dulu, daftar menunggu di bawahnya, tombol utama tetap di dalam panel.
 
 FORM: meja loket dengan satu tombol berganti nama. seed: none. Bukan pin dari pemilik: keputusan pembangun karena alurnya tetap (panggil, layani, selesai) dan halaman ini dipakai ratusan kali sehari, jadi pola yang sudah dikenal menang atas ekspresi.
 

@@ -87,7 +87,7 @@ function TransferDrawer({ opened, onClose, ticket, services, onTransfer, busy })
   )
 }
 
-export function TicketPanel({ point, ticket, waitingCount, services, onChanged }) {
+export function TicketPanel({ active = true, point, ticket, waitingCount, services, onChanged }) {
   const [busy, setBusy] = useState(null)
   const [message, setMessage] = useState(null)
   const [transferOpened, setTransferOpened] = useState(false)
@@ -151,7 +151,8 @@ export function TicketPanel({ point, ticket, waitingCount, services, onChanged }
   const locked = busy !== null || transferOpened
   useEffect(() => {
     function onKey(event) {
-      if (locked || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return
+      // Loket di tab lain tetap hidup di belakang; pintasan hanya untuk tab yang sedang dilihat.
+      if (!active || locked || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return
       const handler = shortcuts.current[event.key.toLowerCase()]
       if (!handler) return
       event.preventDefault()
@@ -159,7 +160,7 @@ export function TicketPanel({ point, ticket, waitingCount, services, onChanged }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [locked])
+  }, [locked, active])
 
   return (
     <section className={classes.panel} aria-live="polite">

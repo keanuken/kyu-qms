@@ -1,40 +1,23 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Alert, Button, Center, Loader, Menu, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core'
+import { Alert, Button, Center, Loader, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { Link } from 'react-router'
+import { Link, Navigate, useOutletContext } from 'react-router'
 import { io } from 'socket.io-client'
-import { RequireUser, useAuth } from '../../app/auth.jsx'
-import { request, useResource } from '../../app/api.js'
+import { request } from '../../app/api.js'
+import { lastOpenedPoint } from '../../app/AppFrame.jsx'
 import { PrefixPlate } from '../../app/PrefixPlate.jsx'
 import { TicketPanel } from './TicketPanel.jsx'
 import { NewTicketDrawer } from './NewTicketDrawer.jsx'
 import classes from './operator.module.css'
 
-const COUNTER_KEY = 'kyu.servicePointId'
-
 // Pelanggan tanpa nama ditandai dari mana nomornya diambil.
 const SOURCE_LABELS = { qr: 'Lewat QR', kiosk: 'Lewat kiosk', staff: 'Dari petugas', card: 'Kartu antrian', api: 'Lewat API' }
 
+// Tab loket diatur AppFrame. Semua loket yang terbuka tetap hidup di belakang (tersembunyi),
+// jadi pindah tab terasa instan seperti tab browser dan data tiap loket tidak dimuat ulang.
 export default function OperatorPage() {
-  return <RequireUser>{(user) => <OperatorDesk user={user} />}</RequireUser>
-}
+  const { user, points, activePoints, services, tabs, currentId, openPoint } = useOutletContext()
 
-function OperatorDesk({ user }) {
-  const settings = useResource('/settings')
-  const points = useResource('/service-points')
-  const services = useResource('/services')
-  const [counterId, setCounterId] = useState(() => Number(localStorage.getItem(COUNTER_KEY)) || null)
-
-  const activePoints = (points.data ?? []).filter((point) => point.isActive)
-  const point = activePoints.find((item) => item.id === counterId) ?? (activePoints.length === 1 ? activePoints[0] : null)
-
-  function choose(id) {
-    if (id) localStorage.setItem(COUNTER_KEY, String(id))
-    else localStorage.removeItem(COUNTER_KEY)
-    setCounterId(id)
-  }
-
-  const businessName = settings.data?.businessName ?? ''
   let body
   if (points.loading) {
     body = (
@@ -48,64 +31,44 @@ function OperatorDesk({ user }) {
         {points.error.message}
       </Alert>
     )
-  } else if (!point) {
-    body = <CounterPicker points={activePoints} user={user} onChoose={choose} />
+  } else if (!currentId) {
+    if (tabs.length > 0) {
+      const last = lastOpenedPoint()
+      return <Navigate to={`/petugas/${tabs.includes(last) ? last : tabs[0]}`} replace />
+    }
+    body = <CounterPicker points={activePoints} user={user} onChoose={openPoint} />
   } else {
-    body = <Desk point={point} services={services.data ?? []} />
+    const deskIds = tabs.includes(currentId) ? tabs : [...tabs, currentId]
+    const current = activePoints.find((point) => point.id === currentId)
+    body = (
+      <>
+        {!current && <MissingPoint />}
+        {deskIds.map((id) => {
+          const point = activePoints.find((item) => item.id === id)
+          if (!point) return null
+          return (
+            <div key={id} hidden={id !== currentId}>
+              <Desk point={point} services={services.data ?? []} active={id === currentId} />
+            </div>
+          )
+        })}
+      </>
+    )
   }
 
-  return (
-    <div className={classes.page}>
-      <TopBar
-        businessName={businessName}
-        point={point}
-        user={user}
-        canSwitch={activePoints.length > 1}
-        onSwitch={() => choose(null)}
-        services={services.data ?? []}
-      />
-      <main className={classes.main}>{body}</main>
-    </div>
-  )
+  return <main className={classes.main}>{body}</main>
 }
 
-function TopBar({ businessName, point, user, canSwitch, onSwitch, services }) {
-  const { signOut } = useAuth()
-  const [drawerOpened, drawer] = useDisclosure(false)
-
+function MissingPoint() {
   return (
-    <header className={classes.topBar}>
-      <div className={classes.topTitle}>
-        <span className={classes.business}>{businessName}</span>
-        <span className={classes.counterName}>{point ? point.name : 'Pilih loket'}</span>
-      </div>
-      <div className={classes.topActions}>
-        {point && (
-          <Button variant="default" onClick={drawer.open}>
-            Ambil nomor
-          </Button>
-        )}
-        <Menu position="bottom-end" width={240}>
-          <Menu.Target>
-            <Button variant="default">Pengaturan</Button>
-          </Menu.Target>
-          <Menu.Dropdown>
-            <Menu.Label>
-              {user.name}, {user.role === 'admin' ? 'Admin' : 'Petugas'}
-            </Menu.Label>
-            {user.role === 'admin' && (
-              <Menu.Item component={Link} to="/admin">
-                Buka dashboard admin
-              </Menu.Item>
-            )}
-            {canSwitch && point && <Menu.Item onClick={onSwitch}>Ganti loket</Menu.Item>}
-            <Menu.Divider />
-            <Menu.Item onClick={signOut}>Keluar</Menu.Item>
-          </Menu.Dropdown>
-        </Menu>
-      </div>
-      <NewTicketDrawer opened={drawerOpened} onClose={drawer.close} services={services} />
-    </header>
+    <Paper withBorder radius="md" p="xl" maw={520} mx="auto">
+      <Title order={1} fz={24}>
+        Loket ini tidak ada
+      </Title>
+      <Text c="dimmed" mt={6}>
+        Loket mungkin sudah dihapus atau dinonaktifkan admin. Buka loket lain lewat tombol + di bar atas.
+      </Text>
+    </Paper>
   )
 }
 
@@ -118,7 +81,7 @@ function CounterPicker({ points, user, onChoose }) {
         </Title>
         <Text c="dimmed" mt={6}>
           Loket adalah tempat petugas memanggil: meja, kasir, ruang, atau bay.{' '}
-          {user.role === 'admin' ? 'Tambahkan dulu di dashboard admin.' : 'Minta admin menambahkannya.'}
+          {user.role === 'admin' ? 'Tambahkan dulu di tab Admin.' : 'Minta admin menambahkannya.'}
         </Text>
         {user.role === 'admin' && (
           <Button component={Link} to="/admin/loket" mt="md">
@@ -135,7 +98,7 @@ function CounterPicker({ points, user, onChoose }) {
         Anda melayani di loket mana?
       </Title>
       <Text c="dimmed" mt={4} mb="lg">
-        Pilihan ini diingat di perangkat ini. Bisa diganti dari menu Pengaturan.
+        Loket yang dipilih terbuka sebagai tab di bar atas. Melayani lebih dari satu loket? Buka loket lain lewat tombol +.
       </Text>
       <Stack gap="sm">
         {points.map((point) => (
@@ -215,7 +178,7 @@ function useNow() {
   return now
 }
 
-function Desk({ point, services }) {
+function Desk({ point, services, active }) {
   const desk = useDeskData(point)
   const now = useNow()
 
@@ -241,6 +204,7 @@ function Desk({ point, services }) {
           </Alert>
         )}
         <TicketPanel
+          active={active}
           point={point}
           ticket={desk.active}
           waitingCount={desk.waiting.length}
@@ -251,22 +215,32 @@ function Desk({ point, services }) {
           Selesai hari ini di {point.name}: {desk.doneCount}
         </Text>
       </div>
-      <WaitingList tickets={desk.waiting} showService={point.services.length > 1} now={now} />
+      <WaitingList
+        tickets={desk.waiting}
+        showService={point.services.length > 1}
+        now={now}
+        services={services}
+      />
     </div>
   )
 }
 
-function WaitingList({ tickets, showService, now }) {
+function WaitingList({ tickets, showService, now, services }) {
+  const [drawerOpened, drawer] = useDisclosure(false)
   const minutes = (ticket) => Math.max(0, Math.floor((now - new Date(ticket.createdAt).getTime()) / 60000))
 
   return (
-    <section className={classes.waiting} aria-labelledby="waiting-title">
+    <section className={classes.waiting}>
       <div className={classes.waitingHead}>
-        <h2 id="waiting-title" className={classes.sectionTitle}>
-          Menunggu
+        <h2 className={classes.sectionTitle}>
+          Menunggu <span className={classes.waitingCount}>{tickets.length}</span>
         </h2>
-        <span className={classes.waitingCount}>{tickets.length}</span>
+        {/* Untuk pelanggan tanpa HP: nomor dibuatkan petugas dan langsung masuk daftar ini. */}
+        <Button variant="default" size="xs" onClick={drawer.open}>
+          Ambil nomor
+        </Button>
       </div>
+      <NewTicketDrawer opened={drawerOpened} onClose={drawer.close} services={services} />
       {tickets.length === 0 ? (
         <Text size="sm" c="dimmed" p="md">
           Belum ada yang menunggu. Nomor baru muncul di sini otomatis.

@@ -76,7 +76,7 @@ Kyu berjalan di `http://localhost:3000`. Semua tampilan dan API ada di satu port
 | Petugas | `/petugas` |
 | Admin | `/admin` |
 
-Alamat `/` langsung membuka halaman masuk. Petugas dan admin masuk dari halaman yang sama lalu dibawa ke halaman petugas; admin membuka dashboard dari menu **Pengaturan**.
+Alamat `/` langsung membuka halaman masuk. Petugas dan admin masuk dari halaman yang sama lalu dibawa ke halaman petugas; setiap loket terbuka sebagai tab seperti tab browser, dan akun admin punya tab **Admin** di bar yang sama.
 
 Kiosk cukup dibuka di tablet atau layar sentuh dalam mode layar penuh. Nomor keluar dengan satu sentuhan (kecuali layanan punya isian tambahan), lengkap dengan QR untuk memantau dari HP, dan layar kembali ke awal sendiri setelah 30 detik.
 

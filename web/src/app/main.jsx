@@ -4,7 +4,8 @@ import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { MantineProvider } from '@mantine/core'
-import { AuthProvider } from './auth.jsx'
+import { AppFrame } from './AppFrame.jsx'
+import { AuthProvider, RequireUser } from './auth.jsx'
 import LoginPage from './LoginPage.jsx'
 import { theme } from './theme.js'
 
@@ -20,8 +21,10 @@ createRoot(document.getElementById('root')).render(
           <Suspense>
             <Routes>
               <Route path="/login" element={<LoginPage />} />
-              <Route path="/petugas/*" element={<OperatorPage />} />
-              <Route path="/admin/*" element={<AdminPage />} />
+              <Route element={<RequireUser>{(user) => <AppFrame user={user} />}</RequireUser>}>
+                <Route path="/petugas/*" element={<OperatorPage />} />
+                <Route path="/admin/*" element={<AdminPage />} />
+              </Route>
               <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
           </Suspense>

@@ -327,7 +327,7 @@ Batasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan
 
 **HP pelanggan (`/ambil`, `/lacak`): rambu biru di atas kertas putih.** HP dipakai di ruang terang dan di tangan, jadi latar halamannya `paper` putih, sedangkan rambunya tetap rambu yang sama dengan TV (panel `panel`, garis putih di dalam, huruf putih, kuning untuk dipanggil). Teks di luar rambu memakai `ink-dark` dan `ink-dark-dim`; tombol utama berisi `panel` dengan huruf putih; tautan teks `panel` bergaris bawah. Ukuran dalam px karena layar HP sempit, batas Chrome 49 tetap berlaku.
 
-**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala biru `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke biru), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai "sedang dipanggil". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri putih bergaris rambut, area kerja terang bertint biru, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas (`web/src/pages/operator/`) adalah meja loket: bar atas putih, panel tiket aktif di kiri dan daftar menunggu di kanan, satu tombol besar untuk langkah berikutnya. Petugas dan admin masuk dari satu halaman `/login`; admin membuka dashboard dari menu Pengaturan di halaman petugas.
+**Petugas dan admin (`app.html`): palet Kyu dan Overpass saja.** Halaman petugas dan admin memakai Mantine dengan tema kustom (`web/src/app/theme.js`) dalam mode terang. Yang diwarisi dari dunia rambu hanya palet (skala biru `kyu` sepuluh tingkat dengan shade 7 = `panel` sebagai warna utama, abu-abu yang ditarik sedikit ke biru), Overpass, angka tabular, pelat prefix layanan (warnanya dibalik untuk latar terang), dan arti kuning sebagai "sedang dipanggil". Bentuk rambu (panel bergaris dalam, sudut ganda, panah rambu sebagai hiasan), kode raksasa, ukuran `vmin`, dan batasan Chrome 49 tidak berlaku di sini. Admin sudah dibangun (`web/src/pages/admin/`): rail kiri putih bergaris rambut, area kerja terang bertint biru, dan halaman pertama berupa jalur persiapan dengan halte bulat. Halaman petugas (`web/src/pages/operator/`) adalah meja loket: bar atas putih, panel tiket aktif di kiri dan daftar menunggu di kanan, satu tombol besar untuk langkah berikutnya. Petugas dan admin masuk dari satu halaman `/login` dan bekerja di satu bingkai: bar atas berisi tab loket seperti tab browser, dan akun admin mendapat satu tab Admin yang disematkan. Tidak ada menu terpisah untuk pemilik dan petugas.
 
 **Key Characteristics:**
 - Panel biru rambu bergaris putih di dalam: di TV di atas latar biru malam, di HP di atas kertas putih.
@@ -453,11 +453,11 @@ Tata letak sepenuhnya flexbox + `margin`, tanpa CSS Grid, `gap`, `clamp()`, `min
 ### Layout `app.html`
 `app.html` tidak terikat Chrome 49: `gap`, Grid bawaan komponen Mantine, dan `AppShell` boleh dipakai. Ukuran memakai px dan skala spasi Mantine; halaman boleh scroll.
 
-- **Kerangka admin:** rail kiri 248px (`app-rail-width`) setinggi layar, padding 24px 16px 20px; nama usaha dan peran "Admin Kyu" di atas, enam tautan dengan jarak 4px, nama pengguna dan tombol Keluar di dasar rail di atas garis pemisah putih 18%.
+- **Bingkai bersama:** bar atas lengket 60px untuk petugas dan admin (`web/src/app/AppFrame.jsx`). Di bawahnya halaman loket, atau untuk tab Admin: sub-menu kiri 232px yang lengket di bawah bar atas, padding 20px 12px, enam tautan dengan jarak 4px.
 - **Area kerja:** latar `work-ground`, isi selebar maksimal 1080px (`app-content-max`), rata kiri, padding 40px 48px 72px (`app-page`). Kepala halaman: judul dan deskripsi di kiri, aksi utama di kanan, membungkus bila sempit.
 - **Jalur persiapan:** daftar halte selebar maksimal 760px, jarak antar halte 32px (`app-stop-gap`), penanda bulat 29px dengan jarak 20px (`app-stop-marker-gap`) ke isi halte.
 - **Form:** di drawer kanan (ukuran `md`), atau satu kolom selebar maksimal 720px dengan jarak 20px untuk Pengaturan.
-- **HP (di bawah 48em):** rail berubah jadi laci yang dibuka dari header putih bergaris rambut setinggi 56px; padding isi 24px 16px 56px (`app-page-mobile`); judul halaman 26px.
+- **HP (di bawah 48em):** bar atas membungkus menjadi dua baris (nama usaha dan Keluar, lalu tab selebar layar yang bisa digeser); sub-menu admin menjadi baris tautan yang bisa digeser di bawahnya; padding isi 24px 16px 56px (`app-page-mobile`); judul halaman 26px.
 
 **The Tabel Bertumpuk Rule.** Di bawah 48em tabel admin tidak di-scroll ke samping: kepala tabel disembunyikan, setiap baris jadi blok dengan sel pertama (nama) di atas, sel lain di bawahnya berlabel dari `data-label` ("Jam ambil: …") dalam 14px, dan tombol aksi di kanan dengan tinggi minimal 44px.
 
@@ -562,13 +562,18 @@ Papan jurusan yang bisa disentuh, di atas `ground` seperti TV karena berdiri di 
 - **Papan pesan:** putih berhuruf `ground`, judul 800 3.4vmin, tombol "Tutup" bergaris `ground`; hilang sendiri setelah 20 detik.
 - **Fokus:** garis putih 0.6vmin berjarak 0.6vmin, hanya saat kiosk dipakai dengan keyboard; kolom isian aktif diberi cincin dalam `panel`.
 
-### Rail Admin (Navigation `app.html`)
-Navigasi admin berdiri di atas kertas putih, dipisah garis rambut dari area kerja.
-- **Style:** latar `paper`, garis kanan 1px `hairline`, nama usaha App Title `ink-dark` di atas, "Admin Kyu" 14px `ink-dark-dim` di bawahnya.
-- **Tautan:** App Nav `ink-dark-soft`, padding 10px 12px 8px, sudut 8px. Hover: latar `panel-wash` dan huruf `ink-dark`. Aktif: isian `panel` datar dengan huruf putih, tanpa bingkai atau garis dalam.
-- **Fokus:** outline `panel` 2px dengan jarak 2px, untuk tautan dan tombol Keluar.
-- **Kaki:** di atas garis `hairline`, nama pengguna 14px `ink-dark-dim` (elipsis) dan tombol Keluar bergaris `border-strong`, huruf `ink-dark`, sudut 6px, 600 14px; hover latar `panel-wash`.
-- **HP:** header 56px `paper` bergaris bawah `hairline` dengan burger `ink-dark` dan nama usaha 800; rail menjadi laci dan tertutup setelah tautan dipilih.
+### Bar Atas dan Tab (Navigation `app.html`)
+Satu navigasi untuk semua peran, meniru tab browser: pindah loket sekali klik, tanpa membuka menu.
+- **Bar:** latar `paper`, garis bawah 1px `hairline`, tinggi minimal 60px, padding 8px 20px. Kiri: nama usaha 800 16px `ink-dark` (elipsis). Kanan: nama pengguna 14px `ink-dark-dim` dan tombol default "Keluar" ukuran `xs`.
+- **Tab:** tinggi 40px, sudut 8px, huruf 700 `ink-dark-soft`. Hover: latar `panel-wash`. Aktif: isian `panel` datar dengan huruf putih, sama dengan tautan aktif sub-menu admin. Tab loket berisi titik `warn` 10px bila loket itu punya nomor yang sedang dipanggil, nama loket (maksimal 180px, elipsis), pil jumlah menunggu (`panel-wash`/`panel-deep`; putih/`panel` di tab aktif, "–" selama dimuat supaya lebarnya tetap), lalu tombol tutup × 28px.
+- **Tab Admin:** hanya untuk akun admin, disematkan paling kiri tanpa tombol tutup, dipisah garis `hairline` 24px dari tab loket.
+- **Tambah tab:** tombol bergaris putus-putus `border-strong` "+ Loket" ("+ Buka loket" saat belum ada tab) yang membuka daftar loket yang belum terbuka. Hilang bila semua loket sudah terbuka.
+- **Perilaku:** tab adalah alamat `/petugas/:id`, jadi refresh dan bookmark membuka loket yang sama. Daftar tab diingat di perangkat. Loket yang terbuka tetap hidup di belakang, jadi pindah tab instan, dan pintasan keyboard hanya berlaku di tab yang terlihat. Menutup tab aktif pindah ke tab di sebelahnya.
+- **Fokus:** outline `panel` 2px dengan jarak 2px untuk tab, tombol tutup, dan tombol tambah.
+- **HP:** tab di baris kedua selebar layar, digeser menyamping; tab aktif selalu digeser ke tempat yang terlihat.
+
+### Sub-menu Admin
+Tautan bagian admin (Persiapan, Layanan, Loket, Petugas, Pengaturan, Webhook) di kolom kiri 232px berlatar `paper` dan bergaris kanan `hairline`. Tautan: App Nav `ink-dark-soft`, padding 10px 12px 8px, sudut 8px; hover `panel-wash`; aktif isian `panel` dengan huruf putih. Di HP menjadi satu baris yang bisa digeser.
 
 ### Buttons `app.html`
 - **Shape:** sudut 8px (`app-control`), tinggi 36px, padding samping 18px (ukuran `sm` Mantine); tombol masuk ukuran `md` (42px) selebar kartu.
@@ -600,11 +605,11 @@ Halaman pertama admin: daftar berurutan halte Usaha, Layanan, Loket, Petugas, la
 
 ### Meja Loket (signature petugas)
 Halaman `/petugas` dipakai sepanjang hari di satu loket, jadi yang dikejar adalah langkah berikutnya yang selalu jelas, bukan banyak informasi.
-- **Bar atas:** `paper` lengket bergaris bawah `hairline`, tinggi minimal 64px. Nama usaha 14px `ink-dark-dim` di atas nama loket 800 20px. Di kanan: "Ambil nomor" (default, membuka drawer ambil nomor untuk pelanggan tanpa HP) dan menu "Pengaturan" (nama dan peran pengguna, "Buka dashboard admin" khusus admin, "Ganti loket", "Keluar").
-- **Pilih loket:** saat perangkat belum menyimpan loket, halaman menanyakan "Anda melayani di loket mana?" dengan daftar kartu `paper` bergaris `hairline`, sudut 12px, berisi nama loket 800 dan pelat prefix layanannya. Pilihan disimpan di perangkat.
+- **Tab loket:** setiap loket yang dilayani terbuka sebagai tab di bar atas bersama (lihat Bar Atas dan Tab). Petugas yang melayani dua loket berpindah dengan sekali klik.
+- **Pilih loket:** saat perangkat belum menyimpan loket, halaman menanyakan "Anda melayani di loket mana?" dengan daftar kartu `paper` bergaris `hairline`, sudut 12px, berisi nama loket 800 dan pelat prefix layanannya. Loket yang dipilih terbuka sebagai tab pertama.
 - **Panel tiket:** kartu `paper` bergaris `hairline`, sudut 12px. Kosong: jumlah menunggu 800 besar. Dipanggil: tag `warn` "Dipanggil" (satu-satunya kuning di halaman). Dilayani: tag `panel-tint`/`panel-deep` "Sedang dilayani". Kode tiket 800 64px (52px di HP) dengan pelat prefix besar (34px, huruf 20px), nama layanan, lalu detail pelanggan (nama, WhatsApp sebagai tautan, isian form layanan) dalam dua kolom label `ink-dark-dim`.
 - **Tombol langkah:** satu tombol primary `xl` selebar panel untuk langkah berikutnya ("Panggil berikutnya", "Mulai layani", "Selesai, panggil berikutnya"). Aksi lain (Panggil ulang maksimal 3 kali, Lewati dengan konfirmasi, Selesai saja, Transfer) tombol default di bawahnya. Setiap aksi punya pintasan satu huruf yang ditulis sebagai `kbd` di dalam tombol (disembunyikan di HP) dan tidak aktif saat petugas mengetik.
-- **Daftar menunggu:** kartu `paper` berjudul "Menunggu" dengan pil jumlah `panel-wash`. Baris: kode 800, nama pelanggan atau asal tiket ("Lewat QR", "Lewat kiosk", "Dari petugas"), nama layanan, menit menunggu tabular di kanan. Baris pertama berlatar `panel-wash` dengan tag `panel` "Berikutnya".
+- **Daftar menunggu:** kartu `paper` berjudul "Menunggu" dengan pil jumlah `panel-wash`. Baris: kode 800, nama pelanggan atau asal tiket ("Lewat QR", "Lewat kiosk", "Dari petugas"), nama layanan, menit menunggu tabular di kanan. Baris pertama berlatar `panel-wash` dengan tag `panel` "Berikutnya". Di kepala daftar ada tombol default "Ambil nomor" yang membuka drawer untuk pelanggan tanpa HP; nomornya langsung masuk daftar ini.
 - **HP:** di bawah 64em panel dan daftar ditumpuk satu kolom; panel tiket tetap di atas.
 
 ### Halaman Masuk

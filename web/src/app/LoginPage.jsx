@@ -49,7 +49,7 @@ export default function LoginPage() {
       </div>
       <form className={classes.card} onSubmit={handleSubmit}>
         <h1 className={classes.title}>Masuk</h1>
-        <p className={classes.purpose}>Untuk petugas dan admin. Admin membuka dashboard dari menu Pengaturan.</p>
+        <p className={classes.purpose}>Untuk petugas dan admin. Admin membuka dashboard lewat tab Admin.</p>
         <Stack gap="md">
           <TextInput name="username" label="Username" autoComplete="username" autoCapitalize="none" required autoFocus />
           <PasswordInput
