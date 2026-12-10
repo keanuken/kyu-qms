@@ -126,6 +126,8 @@ npm test          # jalankan tes
 npm run lint      # cek gaya kode
 ```
 
+Folder `web/` punya dependency sendiri. Sebelum `npm run dev:web` pertama kali, pasang dulu dengan `npm --prefix web install` (`npm run build` sudah melakukannya otomatis).
+
 Saat mengerjakan tampilan, jalankan `npm run dev` dan `npm run dev:web` bersamaan, lalu buka `http://localhost:5173/tv` (atau halaman lain). Di produksi cukup `npm run build` lalu `npm start`: Express menyajikan hasil build dari `web/dist`, tetap satu proses dan satu port.
 
 **Stack backend:** Node.js, Express 5, Sequelize, SQLite, zod, Socket.IO, Swagger UI. Struktur kode memakai pola MVC.
