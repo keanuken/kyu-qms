@@ -8,6 +8,12 @@ import styles from './TvPage.module.css'
 const CALL_EVENTS = ['ticket.called', 'ticket.recalled']
 const FLASH_MS = 10000
 const RETRY_MS = 5000
+// Tanpa suara, tiap panggilan tetap ditahan sebentar di rambu utama supaya tidak ada yang terlewat.
+const SILENT_HOLD_MS = 4000
+// Unduhan suara yang menggantung tidak boleh membuat antrian panggilan macet.
+const CALL_TIMEOUT_MS = 20000
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const timeFormat = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' })
 const dateFormat = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -199,6 +205,7 @@ export default function TvPage() {
   const [failed, setFailed] = useState(false)
   const [connected, setConnected] = useState(true)
   const [flash, setFlash] = useState(null)
+  const [pendingCodes, setPendingCodes] = useState([])
   const [soundOn, setSoundOn] = useState(false)
   const settingsRef = useRef(null)
   const soundOnRef = useRef(false)
@@ -231,6 +238,63 @@ export default function TvPage() {
 
     let reloadTimer = null
     let flashTimer = null
+    let closed = false
+    // Rambu utama mengikuti suara: panggilan berikutnya baru tampil saat suaranya mulai, jadi tulisan
+    // dan suara tidak pernah berbeda walau beberapa loket memanggil bersamaan.
+    const pending = []
+    let current = null
+
+    function playNext() {
+      if (closed) return
+      const previousCall = current
+      current = pending.shift() ?? null
+      setPendingCodes(pending.map((item) => item.code))
+      if (!current) {
+        const shown = Date.now() - previousCall.startedAt
+        flashTimer = setTimeout(() => setFlash(null), Math.max(0, FLASH_MS - shown))
+        return
+      }
+
+      clearTimeout(flashTimer)
+      current.startedAt = Date.now()
+      flashCountRef.current += 1
+      setFlash({
+        id: flashCountRef.current,
+        code: current.code,
+        servicePointName: current.servicePointName,
+        serviceName: current.serviceName,
+      })
+
+      const setting = settingsRef.current
+      const finished =
+        soundOnRef.current && setting
+          ? announce({
+              code: current.code,
+              servicePointName: current.servicePointName,
+              template: setting.ttsTemplate,
+              lang: setting.ttsVoice,
+              engine: setting.ttsEngine,
+              numberStyle: setting.ttsNumberStyle,
+            })
+          : wait(SILENT_HOLD_MS)
+      Promise.race([finished.catch(() => {}), wait(CALL_TIMEOUT_MS)]).then(playNext)
+    }
+
+    function enqueueCall(ticket) {
+      // Panggilan yang sama (panggil ulang ditekan lagi, atau dua event untuk tiket dan loket yang sama)
+      // cukup diumumkan sekali selama masih antri atau sedang diucapkan.
+      const key = `${ticket.id}-${ticket.servicePointId}`
+      if (current?.key === key || pending.some((item) => item.key === key)) return
+      pending.push({
+        key,
+        code: ticket.code,
+        servicePointName: ticket.servicePointName,
+        serviceName: ticket.serviceName,
+      })
+      if (current) setPendingCodes(pending.map((item) => item.code))
+      else playNext()
+    }
+
     const socket = io()
 
     socket.on('connect', () => {
@@ -249,32 +313,11 @@ export default function TvPage() {
       clearTimeout(reloadTimer)
       reloadTimer = setTimeout(load, 150)
 
-      if (!CALL_EVENTS.includes(event) || !payload?.ticket) return
-      const { ticket } = payload
-      flashCountRef.current += 1
-      setFlash({
-        id: flashCountRef.current,
-        code: ticket.code,
-        servicePointName: ticket.servicePointName,
-        serviceName: ticket.serviceName,
-      })
-      clearTimeout(flashTimer)
-      flashTimer = setTimeout(() => setFlash(null), FLASH_MS)
-
-      const setting = settingsRef.current
-      if (soundOnRef.current && setting) {
-        announce({
-          code: ticket.code,
-          servicePointName: ticket.servicePointName,
-          template: setting.ttsTemplate,
-          lang: setting.ttsVoice,
-          engine: setting.ttsEngine,
-          numberStyle: setting.ttsNumberStyle,
-        })
-      }
+      if (CALL_EVENTS.includes(event) && payload?.ticket) enqueueCall(payload.ticket)
     })
 
     return () => {
+      closed = true
       clearTimeout(reloadTimer)
       clearTimeout(flashTimer)
       socket.close()
@@ -312,7 +355,10 @@ export default function TvPage() {
   const heroTicket = heroBase && display.servicePoints.find((point) => point.ticket?.code === heroBase.code)?.ticket
   const heroCall = heroBase && { ...heroBase, serviceName: heroBase.serviceName ?? heroTicket?.serviceName }
   const heroCalling = Boolean(flash) || heroTicket?.status === 'called'
-  const previous = display.recentCalls.filter((item) => item.code !== heroCall?.code).slice(0, 3)
+  // Panggilan yang belum diumumkan jangan muncul di "Sebelumnya" lebih dulu.
+  const previous = display.recentCalls
+    .filter((item) => item.code !== heroCall?.code && !pendingCodes.includes(item.code))
+    .slice(0, 3)
   // Satu loket saja: rambu loket hanya mengulang rambu utama, jadi tidak ditampilkan.
   const showPoints = display.servicePoints.length > 1
   const compactPoints = display.servicePoints.length > 2
