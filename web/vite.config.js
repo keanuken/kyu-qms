@@ -19,8 +19,15 @@ function pageRoutes() {
   return {
     name: 'kyu-page-routes',
     configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        const segment = new URL(req.url, 'http://localhost').pathname.split('/')[1]
+      server.middlewares.use((req, res, next) => {
+        const { pathname } = new URL(req.url, 'http://localhost')
+        // Sama dengan src/app.js: alamat utama langsung ke halaman masuk petugas.
+        if (pathname === '/') {
+          res.writeHead(302, { Location: '/login' })
+          res.end()
+          return
+        }
+        const segment = pathname.split('/')[1]
         if (Object.hasOwn(pages, segment)) req.url = `/${pages[segment]}`
         next()
       })
