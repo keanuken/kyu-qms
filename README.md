@@ -78,6 +78,8 @@ Kyu berjalan di `http://localhost:3000`. Semua tampilan dan API ada di satu port
 
 Alamat `/` langsung membuka halaman masuk. Petugas dan admin masuk dari halaman yang sama lalu dibawa ke halaman petugas; admin membuka dashboard dari menu **Pengaturan**.
 
+Kiosk cukup dibuka di tablet atau layar sentuh dalam mode layar penuh. Nomor keluar dengan satu sentuhan (kecuali layanan punya isian tambahan), lengkap dengan QR untuk memantau dari HP, dan layar kembali ke awal sendiri setelah 30 detik.
+
 Saat pertama kali jalan, akun admin dibuat otomatis dari `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env`.
 
 ### Mau coba dengan data contoh?

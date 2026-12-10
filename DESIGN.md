@@ -323,7 +323,7 @@ Dunia ini sengaja menolak bentuk standar mesin antrian, yaitu grid kartu navy be
 
 Batasan teknis adalah bagian dari dunia ini, bukan pengecualian: CSS harus jalan di Chrome 49 (Smart TV dan TV box murah), jadi tata letak murni flexbox + `margin`, ukuran memakai satuan viewport, dan font dipasang sebagai file statis per ketebalan.
 
-**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`), halaman QR pelanggan (`web/src/pages/ticket/`: `/ambil` dan `/lacak/:publicId`), dan nanti kiosk. Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html` atau HP, setiap aturan di dokumen ini berlaku untuk permukaan publik.
+**Cakupan.** Dunia ini mengatur permukaan publik: layar TV (`web/src/pages/tv/`), halaman QR pelanggan (`web/src/pages/ticket/`: `/ambil` dan `/lacak/:publicId`), dan kiosk layar sentuh (`web/src/pages/kiosk/`: `/kiosk`). Ketiganya memakai CSS Modules sendiri. Kecuali disebut `app.html` atau HP, setiap aturan di dokumen ini berlaku untuk permukaan publik.
 
 **HP pelanggan (`/ambil`, `/lacak`): rambu biru di atas kertas putih.** HP dipakai di ruang terang dan di tangan, jadi latar halamannya `paper` putih, sedangkan rambunya tetap rambu yang sama dengan TV (panel `panel`, garis putih di dalam, huruf putih, kuning untuk dipanggil). Teks di luar rambu memakai `ink-dark` dan `ink-dark-dim`; tombol utama berisi `panel` dengan huruf putih; tautan teks `panel` bergaris bawah. Ukuran dalam px karena layar HP sempit, batas Chrome 49 tetap berlaku.
 
@@ -543,6 +543,17 @@ Satu kolom selebar maksimal 480px di atas `paper`, padding 16px 16px 40px, semua
 - **Tautan teks:** `panel` 800 bergaris bawah, area tekan setinggi 44px.
 - **Papan pesan:** `panel-wash` bergaris 2px `hairline`, sudut 12px, judul 800 18px; tombol di dalamnya isian `panel`.
 - **Kedipan panggilan:** sama dengan TV (kuning ↔ putih/biru bertahap, 8 kali), ditambah getar HP; mati saat reduced motion.
+
+### Kiosk Layar Sentuh (`/kiosk`)
+Papan jurusan yang bisa disentuh, di atas `ground` seperti TV karena berdiri di ruang yang sama. Ukuran `vmin`, batas Chrome 49 berlaku. Kuning tidak dipakai: kiosk tidak pernah menampilkan panggilan.
+- **Strip atas:** logo (6.5vmin) dan nama usaha 800 4.6vmin, jam 800 di kanan, pil "Koneksi terputus" seperti TV.
+- **Papan layanan:** judul "Sentuh layanan yang Anda tuju" 800 5.4vmin, lalu satu rambu tombol per layanan: pelat prefix putih 5vmin, nama 800 5.6vmin (dua baris), jumlah menunggu 3vmin `ink-soft`, panah rambu 8vmin, tinggi minimal 17vmin. Dua kolom di landscape bila layanan lebih dari tiga, satu kolom di portrait. Ditekan: muka rambu terbalik menjadi putih berhuruf `panel`. Layanan tutup: rambu datar tanpa isian, garis `rule`, huruf `ink-faint`, berisi jam buka.
+- **Satu sentuhan:** layanan tanpa field tambahan langsung mengeluarkan nomor. Nama dan WhatsApp tidak ditanyakan di kiosk.
+- **Isian tambahan:** tombol "Kembali" bergaris putih dengan panah rambu terbalik, rambu kecil layanan terpilih, judul "Lengkapi data berikut". Kolom putih 11vmin berhuruf `ground` 800 4.4vmin; pilihan `select` menjadi ubin rambu yang bisa disentuh (terpilih: putih berhuruf `panel` dengan centang SVG). Salah isi: papan putih kecil berhuruf `ground` 800 di bawah kolom. Isian kembali ke awal setelah 60 detik tanpa sentuhan.
+- **Tombol utama:** pelat putih berhuruf `panel` 800 4.6vmin, sudut 1.6vmin, tinggi minimal 11vmin. Ditekan: `panel-wash`.
+- **Hasil (signature):** rambu nomor raksasa ("Nomor antrian Anda" `ink-soft`, kode di-fit sampai 30% tinggi layar, nama layanan, garis `rule`, jumlah orang di depan) di samping pelat putih berisi QR `ground` ke `/lacak/:publicId` dan ajakan "Pantau dari HP". Di portrait QR pindah ke bawah rambu. Layar kembali ke awal sendiri setelah 30 detik, dengan hitung mundur di samping tombol "Selesai".
+- **Papan pesan:** putih berhuruf `ground`, judul 800 3.4vmin, tombol "Tutup" bergaris `ground`; hilang sendiri setelah 20 detik.
+- **Fokus:** garis putih 0.6vmin berjarak 0.6vmin, hanya saat kiosk dipakai dengan keyboard; kolom isian aktif diberi cincin dalam `panel`.
 
 ### Rail Admin (Navigation `app.html`)
 Navigasi admin berdiri di atas kertas putih, dipisah garis rambut dari area kerja.
