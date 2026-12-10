@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import { announce, isAudioAllowed, unlockAudio } from './announce.js'
+import { useFitText } from '../../shared/useFitText.js'
+import { Arrow } from '../../shared/Arrow.jsx'
 import styles from './TvPage.module.css'
 
 const CALL_EVENTS = ['ticket.called', 'ticket.recalled']
@@ -16,44 +18,8 @@ async function getJson(url) {
   return (await response.json()).data
 }
 
-function Arrow({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 120 80" aria-hidden="true">
-      <path d="M4 30h70V6l44 34-44 34V50H4z" fill="currentColor" />
-    </svg>
-  )
-}
-
 const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100
 
-// Teks dibuat sebesar mungkin (sampai maxSize) tanpa melebihi lebar kotaknya.
-// Kalau tetap tidak muat di minSize, teks boleh turun ke baris berikutnya.
-function useFitText(text, maxSize, minSize = () => 0) {
-  const boxRef = useRef(null)
-  const textRef = useRef(null)
-
-  useLayoutEffect(() => {
-    function fit() {
-      const box = boxRef.current
-      const node = textRef.current
-      if (!box || !node) return
-      node.style.whiteSpace = 'nowrap'
-      node.style.fontSize = '100px'
-      const fitted = (box.clientWidth / node.scrollWidth) * 100
-      const size = Math.min(maxSize(), fitted)
-      const floor = minSize()
-      node.style.whiteSpace = size < floor ? 'normal' : 'nowrap'
-      node.style.fontSize = `${Math.floor(Math.max(size, floor))}px`
-    }
-    fit()
-    // Ukuran ulang setelah font selesai dimuat, karena lebar huruf berubah.
-    if (document.fonts) document.fonts.ready.then(fit)
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
-  }, [text, maxSize, minSize])
-
-  return { boxRef, textRef }
-}
 
 const codeMax = () => window.innerHeight * 0.34
 const pointMax = () => vmin() * 10.5
