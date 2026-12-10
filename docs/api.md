@@ -180,7 +180,7 @@ Event: `ticket.created`.
 
 ### `GET /tickets` 🔒
 
-Daftar tiket. Query opsional: `date` (`YYYY-MM-DD`, default hari ini), `status`, `serviceId`, `limit` (default 100, maks 500).
+Daftar tiket. Query opsional: `date` (`YYYY-MM-DD`, default hari ini), `status`, `serviceId`, `servicePointId`, `limit` (default 100, maks 500).
 
 ### `GET /tickets/:id` 🔒
 

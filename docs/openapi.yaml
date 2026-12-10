@@ -530,6 +530,7 @@ paths:
         - { name: date, in: query, schema: { type: string, format: date } }
         - { name: status, in: query, schema: { type: string, enum: [waiting, called, serving, done, skipped, transferred] } }
         - { name: serviceId, in: query, schema: { type: integer } }
+        - { name: servicePointId, in: query, schema: { type: integer }, description: Tiket yang dipanggil atau dilayani di loket ini }
         - { name: limit, in: query, schema: { type: integer, default: 100, maximum: 500 } }
       responses:
         '200':

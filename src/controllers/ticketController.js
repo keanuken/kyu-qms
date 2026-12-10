@@ -31,6 +31,7 @@ async function list(req, res) {
   const where = { queueDate: filters.date ?? clock.today() }
   if (filters.status) where.status = filters.status
   if (filters.serviceId) where.serviceId = filters.serviceId
+  if (filters.servicePointId) where.servicePointId = filters.servicePointId
 
   const tickets = await Ticket.findAll({
     where,

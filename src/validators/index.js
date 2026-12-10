@@ -121,6 +121,7 @@ const listTickets = z.object({
   date: z.iso.date().optional(),
   status: z.enum(['waiting', 'called', 'serving', 'done', 'skipped', 'transferred']).optional(),
   serviceId: id.optional(),
+  servicePointId: id.optional(),
   limit: z.coerce.number().int().min(1).max(500).default(100),
 })
 
