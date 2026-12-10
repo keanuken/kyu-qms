@@ -74,6 +74,7 @@ export default function TrackTicketPage() {
         servicePointName: ticket.servicePointName,
         template: setting.ttsTemplate,
         lang: setting.ttsVoice,
+        engine: setting.ttsEngine,
       })
     }
   }, [ticket])

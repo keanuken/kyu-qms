@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Group, Image, Paper, SegmentedControl, Stack, Text, TextInput, Textarea } from '@mantine/core'
-import { request } from '../../app/api.js'
-import { announce, unlockAudio } from '../tv/announce.js'
+import { Alert, Button, Group, Image, Paper, SegmentedControl, Select, Stack, Text, TextInput, Textarea } from '@mantine/core'
+import { request, useResource } from '../../app/api.js'
+import { announce, announcementText, unlockAudio } from '../tv/announce.js'
 import { PageHeader, ResourceState } from './parts.jsx'
 import classes from './admin.module.css'
+
+const TTS_ENGINES = [
+  { value: 'piper', label: 'Piper di server' },
+  { value: 'browser', label: 'Suara browser' },
+]
+
+const SAMPLE_CALL = { code: 'A-012', servicePointName: 'Loket 1' }
 
 const PRINTER_WIDTHS = [
   { value: '58', label: '58 mm' },
@@ -23,12 +30,21 @@ function SettingsForm({ settings }) {
   const [form, setForm] = useState(() => ({ ...settings.data, logoUrl: settings.data.logoUrl ?? '' }))
   const [status, setStatus] = useState({ saving: false, error: null, savedAt: null })
   const [logoBroken, setLogoBroken] = useState(false)
+  const [previewError, setPreviewError] = useState(null)
+  const voices = useResource('/tts/voices')
+  const voiceOptions = (voices.data ?? []).map((voice) => ({
+    value: voice.id,
+    label: [voice.language, voice.quality].some(Boolean)
+      ? `${voice.name} (${[voice.language, voice.quality].filter(Boolean).join(', ')})`
+      : voice.name,
+  }))
 
   useEffect(() => setLogoBroken(false), [form.logoUrl])
 
   const update = (field) => (value) => {
     setForm((previous) => ({ ...previous, [field]: value }))
     setStatus((previous) => ({ ...previous, savedAt: null }))
+    setPreviewError(null)
   }
 
   async function handleSubmit(event) {
@@ -40,6 +56,8 @@ function SettingsForm({ settings }) {
         body: {
           businessName: form.businessName,
           logoUrl: form.logoUrl.trim() || null,
+          ttsEngine: form.ttsEngine,
+          ttsPiperVoice: form.ttsPiperVoice || null,
           ttsVoice: form.ttsVoice,
           ttsTemplate: form.ttsTemplate,
           printerWidth: Number(form.printerWidth),
@@ -54,7 +72,15 @@ function SettingsForm({ settings }) {
 
   function tryVoice() {
     unlockAudio()
-    announce({ code: 'A-012', servicePointName: 'Loket 1', template: form.ttsTemplate, lang: form.ttsVoice })
+    setPreviewError(null)
+    let fetchAudio
+    if (form.ttsEngine === 'piper') {
+      const text = announcementText(form.ttsTemplate, SAMPLE_CALL.code, SAMPLE_CALL.servicePointName)
+      const audio = request('/tts/preview', { method: 'POST', body: { text, voice: form.ttsPiperVoice || null }, raw: true })
+      audio.catch((error) => setPreviewError(`${error.message} Layar TV akan memakai suara browser.`))
+      fetchAudio = () => audio
+    }
+    announce({ ...SAMPLE_CALL, template: form.ttsTemplate, lang: form.ttsVoice, engine: form.ttsEngine, fetchAudio })
   }
 
   const savedTime =
@@ -106,19 +132,60 @@ function SettingsForm({ settings }) {
             minRows={2}
             required
           />
-          <Group align="flex-end" wrap="wrap">
-            <TextInput
-              label="Bahasa suara"
-              description="Kode bahasa untuk suara browser, misalnya id-ID."
-              value={form.ttsVoice}
-              onChange={(event) => update('ttsVoice')(event.currentTarget.value)}
-              required
-              w={240}
+          <Stack gap={6}>
+            <Text size="sm" fw={600} id="tts-engine-label">
+              Sumber suara
+            </Text>
+            <SegmentedControl
+              data={TTS_ENGINES}
+              value={form.ttsEngine}
+              onChange={update('ttsEngine')}
+              aria-labelledby="tts-engine-label"
+              className={classes.alignStart}
             />
+            <Text size="sm" c="dimmed">
+              {form.ttsEngine === 'piper'
+                ? 'Suara dibuat di komputer server dengan Piper, sama di semua TV dan HP. Kalau Piper gagal, TV memakai suara browser.'
+                : 'Suara bawaan browser di perangkat TV. Mutunya bergantung perangkat, di TV box biasanya terdengar seperti robot.'}
+            </Text>
+          </Stack>
+          {form.ttsEngine === 'piper' && voices.data?.length === 0 && (
+            <Alert variant="light" title="Model suara Piper belum terpasang">
+              Pasang Piper dan unduh model suara Bahasa Indonesia ke folder suara server (lihat README bagian Suara
+              panggilan). Sampai itu, layar TV memakai suara browser.
+            </Alert>
+          )}
+          <Group align="flex-end" wrap="wrap">
+            {form.ttsEngine === 'piper' ? (
+              voices.data?.length > 0 && (
+                <Select
+                  label="Suara Piper"
+                  data={voiceOptions}
+                  value={form.ttsPiperVoice ?? voiceOptions[0]?.value ?? null}
+                  onChange={update('ttsPiperVoice')}
+                  allowDeselect={false}
+                  w={320}
+                />
+              )
+            ) : (
+              <TextInput
+                label="Bahasa suara"
+                description="Kode bahasa untuk suara browser, misalnya id-ID."
+                value={form.ttsVoice}
+                onChange={(event) => update('ttsVoice')(event.currentTarget.value)}
+                required
+                w={240}
+              />
+            )}
             <Button variant="default" onClick={tryVoice}>
               Coba suara
             </Button>
           </Group>
+          {previewError && (
+            <Text size="sm" className={classes.attention} role="alert">
+              {previewError}
+            </Text>
+          )}
         </Stack>
       </Paper>
 

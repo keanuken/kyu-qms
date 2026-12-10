@@ -27,6 +27,8 @@ tags:
   - name: Webhooks
     description: Kirim event ke sistem lain (khusus admin)
   - name: Settings
+  - name: TTS
+    description: Suara panggilan yang dibuat Piper di server
   - name: System
 
 components:
@@ -219,7 +221,9 @@ components:
       properties:
         businessName: { type: string, example: Klinik Sehat }
         logoUrl: { type: string, nullable: true }
-        ttsVoice: { type: string, example: id-ID }
+        ttsEngine: { type: string, enum: [piper, browser], default: piper, description: 'piper = suara dari server, browser = speechSynthesis di perangkat. Piper gagal otomatis pindah ke browser.' }
+        ttsPiperVoice: { type: string, nullable: true, example: id_ID-news_tts-medium, description: 'Nama model Piper tanpa .onnx. null = model pertama di folder suara.' }
+        ttsVoice: { type: string, example: id-ID, description: Kode bahasa untuk suara browser }
         ttsTemplate: { type: string, example: 'Nomor antrian {code}, silakan ke {servicePoint}' }
         printerWidth: { type: integer, enum: [58, 80] }
 
@@ -776,3 +780,63 @@ paths:
                 properties:
                   data: { $ref: '#/components/schemas/Settings' }
         '400': { $ref: '#/components/responses/Error' }
+
+  /tts/announcement:
+    get:
+      tags: [TTS]
+      summary: Suara panggilan untuk layar TV dan HP (publik)
+      description: >
+        Kalimat dibuat server dari `ttsTemplate` dan nama loket yang terdaftar, lalu diucapkan
+        Piper dengan `ttsPiperVoice`. Hasil disimpan di cache per kalimat.
+      parameters:
+        - { name: code, in: query, required: true, schema: { type: string, example: A-012 } }
+        - { name: servicePoint, in: query, required: true, schema: { type: string, example: Loket 1 } }
+      responses:
+        '200':
+          description: File WAV
+          content:
+            audio/wav:
+              schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503':
+          description: Piper atau model suara belum terpasang (kode `TTS_UNAVAILABLE`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /tts/voices:
+    get:
+      tags: [TTS]
+      summary: Daftar model suara Piper di server
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: [{ id: id_ID-news_tts-medium, name: news_tts, language: id_ID, quality: medium }] }
+
+  /tts/preview:
+    post:
+      tags: [TTS]
+      summary: Coba suara Piper dengan kalimat bebas (admin)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, maxLength: 300, example: 'Nomor antrian A 12, silakan ke Loket 1' }
+                voice: { type: string, nullable: true, example: id_ID-news_tts-medium }
+      responses:
+        '200':
+          description: File WAV
+          content:
+            audio/wav:
+              schema: { type: string, format: binary }
+        '400': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }

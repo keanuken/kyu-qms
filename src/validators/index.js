@@ -3,6 +3,7 @@ const { SERVICE_POINT_TYPES } = require('../models/servicePoint')
 const { USER_ROLES } = require('../models/user')
 const { TICKET_SOURCES } = require('../models/ticket')
 const { EVENT_TYPES } = require('../models/ticketEvent')
+const { TTS_ENGINES } = require('../models/setting')
 
 const isDigit = (char) => char >= '0' && char <= '9'
 const isLowerLetter = (char) => char >= 'a' && char <= 'z'
@@ -144,11 +145,33 @@ const updateSettings = z
   .object({
     businessName: z.string().trim().min(1),
     logoUrl: z.url().nullable(),
+    ttsEngine: z.enum(TTS_ENGINES),
+    ttsPiperVoice: z.string().trim().min(1).nullable(),
     ttsVoice: z.string().trim().min(2),
     ttsTemplate: z.string().trim().min(1),
     printerWidth: z.union([z.literal(58), z.literal(80)]),
   })
   .partial()
+  .strict()
+
+// Kode tiket berbentuk PREFIX-NOMOR, misalnya A-012 atau LAB-004.
+function isTicketCode(value) {
+  const parts = value.split('-')
+  if (parts.length !== 2) return false
+  const [prefix, number] = parts
+  return prefix.length >= 1 && [...prefix].every(isUpperLetter) && number.length >= 1 && [...number].every(isDigit)
+}
+
+const announcementQuery = z.object({
+  code: z.string().trim().max(12).refine(isTicketCode, 'Kode tiket tidak valid'),
+  servicePoint: z.string().trim().min(1).max(100),
+})
+
+const ttsPreview = z
+  .object({
+    text: z.string().trim().min(1).max(300),
+    voice: z.string().trim().min(1).nullable().optional(),
+  })
   .strict()
 
 module.exports = {
@@ -165,4 +188,6 @@ module.exports = {
   createWebhook,
   updateWebhook,
   updateSettings,
+  announcementQuery,
+  ttsPreview,
 }

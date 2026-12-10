@@ -12,5 +12,6 @@ router.use('/service-points', require('./servicePointRoutes'))
 router.use('/tickets', require('./ticketRoutes'))
 router.use('/webhooks', require('./webhookRoutes'))
 router.use('/settings', require('./settingRoutes'))
+router.use('/tts', require('./ttsRoutes'))
 
 module.exports = router

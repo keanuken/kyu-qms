@@ -22,7 +22,8 @@ export function setToken(token) {
   else localStorage.removeItem(TOKEN_KEY)
 }
 
-export async function request(path, { method = 'GET', body } = {}) {
+// raw: true mengembalikan isi respons sebagai ArrayBuffer (misalnya file suara), bukan JSON.
+export async function request(path, { method = 'GET', body, raw = false } = {}) {
   const headers = {}
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
@@ -40,6 +41,7 @@ export async function request(path, { method = 'GET', body } = {}) {
   }
 
   if (response.status === 204) return null
+  if (raw && response.ok) return response.arrayBuffer()
   const payload = await response.json().catch(() => null)
   if (response.ok) return payload
 

@@ -2,6 +2,8 @@ node_modules/
 .env
 data/*.sqlite
 data/*.sqlite-journal
+data/piper/
+data/tts-cache/
 web/dist/
 coverage/
 *.log

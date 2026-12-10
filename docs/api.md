@@ -248,7 +248,19 @@ Detail payload dan cara verifikasi ada di [webhook.md](webhook.md).
 | `GET` | `/settings` | publik |
 | `PUT` | `/settings` | admin, kirim hanya field yang ingin diubah |
 
-Field: `businessName`, `logoUrl`, `ttsVoice`, `ttsTemplate` (placeholder `{code}` dan `{servicePoint}`), `printerWidth` (`58` atau `80`). Key di luar daftar ini ditolak.
+Field: `businessName`, `logoUrl`, `ttsEngine` (`piper` atau `browser`), `ttsPiperVoice` (nama model Piper tanpa `.onnx`, `null` = model pertama), `ttsVoice` (kode bahasa suara browser), `ttsTemplate` (placeholder `{code}` dan `{servicePoint}`), `printerWidth` (`58` atau `80`). Key di luar daftar ini ditolak.
+
+---
+
+## TTS (suara panggilan)
+
+| Method | Endpoint | Akses |
+|---|---|---|
+| `GET` | `/tts/announcement?code=A-012&servicePoint=Loket%201` | publik, balasan `audio/wav` |
+| `GET` | `/tts/voices` | admin |
+| `POST` | `/tts/preview` | admin, body `{ "text": "...", "voice": "id_ID-news_tts-medium" }`, balasan `audio/wav` |
+
+Suara dibuat [Piper](https://github.com/rhasspy/piper) di komputer server. Endpoint publik tidak menerima teks bebas: kalimatnya disusun server dari `ttsTemplate`, kode tiket, dan nama loket yang terdaftar. Hasil disimpan di `PIPER_CACHE_DIR`, jadi kalimat yang sama tidak dibuat ulang. Kalau Piper atau model suara belum ada, balasannya `503 TTS_UNAVAILABLE` dan layar TV memakai suara browser.
 
 ---
 

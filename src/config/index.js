@@ -13,6 +13,12 @@ module.exports = {
   timezone: process.env.TZ ?? 'Asia/Jakarta',
   jwtSecret: process.env.JWT_SECRET ?? 'kyu-dev-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '12h',
+  // Piper (TTS offline). Model suara *.onnx + *.onnx.json ditaruh di voicesDir.
+  piper: {
+    bin: process.env.PIPER_BIN ?? 'piper',
+    voicesDir: process.env.PIPER_VOICES_DIR ?? './data/piper',
+    cacheDir: process.env.PIPER_CACHE_DIR ?? './data/tts-cache',
+  },
   admin: {
     username: process.env.ADMIN_USERNAME ?? 'admin',
     password: process.env.ADMIN_PASSWORD ?? 'admin123',

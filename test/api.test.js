@@ -11,6 +11,14 @@ process.env.DB_STORAGE = dbFile
 process.env.ADMIN_USERNAME = 'admin'
 process.env.ADMIN_PASSWORD = 'admin123'
 
+// Piper palsu: menulis WAV kosong dan mencatat teks yang diminta, supaya tes tidak butuh model suara asli.
+const ttsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kyu-tts-'))
+const fakePiper = path.join(ttsDir, 'piper')
+const piperLog = path.join(ttsDir, 'calls.log')
+process.env.PIPER_BIN = fakePiper
+process.env.PIPER_VOICES_DIR = path.join(ttsDir, 'voices')
+process.env.PIPER_CACHE_DIR = path.join(ttsDir, 'cache')
+
 const request = require('supertest')
 const app = require('../src/app')
 const { prepareDatabase, sequelize, User } = require('../src/models')
@@ -33,6 +41,7 @@ before(async () => {
 })
 
 after(async () => {
+  fs.rmSync(ttsDir, { recursive: true, force: true })
   await sequelize.close()
   for (const suffix of ['', '-wal', '-shm']) fs.rmSync(dbFile + suffix, { force: true })
 })
@@ -186,6 +195,54 @@ test('pengaturan bisa diubah admin dan dibaca publik', async () => {
 
   const publicRead = await request(app).get('/api/v1/settings')
   assert.equal(publicRead.body.data.businessName, 'Klinik Sehat')
+})
+
+test('suara panggilan dibuat Piper sekali lalu diambil dari cache', async () => {
+  const noVoice = await request(app).get('/api/v1/tts/announcement').query({ code: 'A-012', servicePoint: 'Loket 1' })
+  assert.equal(noVoice.status, 503)
+  assert.equal(noVoice.body.error.code, 'TTS_UNAVAILABLE')
+
+  fs.mkdirSync(process.env.PIPER_VOICES_DIR)
+  fs.writeFileSync(path.join(process.env.PIPER_VOICES_DIR, 'id_ID-news_tts-medium.onnx'), '')
+  fs.writeFileSync(
+    path.join(process.env.PIPER_VOICES_DIR, 'id_ID-news_tts-medium.onnx.json'),
+    JSON.stringify({ dataset: 'news_tts', language: { code: 'id_ID' }, audio: { quality: 'medium' } }),
+  )
+  fs.writeFileSync(
+    fakePiper,
+    [
+      '#!/usr/bin/env node',
+      "const fs = require('fs')",
+      "const out = process.argv[process.argv.indexOf('--output_file') + 1]",
+      "let text = ''",
+      "process.stdin.on('data', (chunk) => { text += chunk })",
+      "process.stdin.on('end', () => {",
+      `  fs.appendFileSync(${JSON.stringify(piperLog)}, text)`,
+      "  fs.writeFileSync(out, Buffer.from('RIFF0000WAVEfmt '))",
+      '})',
+    ].join('\n'),
+    { mode: 0o755 },
+  )
+
+  const voices = await asAdmin(request(app).get('/api/v1/tts/voices'))
+  assert.deepEqual(voices.body.data, [{ id: 'id_ID-news_tts-medium', name: 'news_tts', language: 'id_ID', quality: 'medium' }])
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const res = await request(app).get('/api/v1/tts/announcement').query({ code: 'A-012', servicePoint: 'Loket 1' })
+    assert.equal(res.status, 200)
+    assert.equal(res.headers['content-type'], 'audio/wav')
+  }
+  assert.equal(fs.readFileSync(piperLog, 'utf8'), 'Nomor antrian A 12, silakan ke Loket 1\n')
+
+  const unknownPoint = await request(app).get('/api/v1/tts/announcement').query({ code: 'A-012', servicePoint: 'Ruang Rahasia' })
+  assert.equal(unknownPoint.status, 404)
+  const badCode = await request(app).get('/api/v1/tts/announcement').query({ code: 'halo semua', servicePoint: 'Loket 1' })
+  assert.equal(badCode.status, 400)
+
+  const preview = await asAdmin(request(app).post('/api/v1/tts/preview')).send({ text: 'Tes suara' })
+  assert.equal(preview.status, 200)
+  const previewAnonymous = await request(app).post('/api/v1/tts/preview').send({ text: 'Tes suara' })
+  assert.equal(previewAnonymous.status, 401)
 })
 
 test('halaman tampilan disajikan, path API yang salah tetap JSON 404', async () => {

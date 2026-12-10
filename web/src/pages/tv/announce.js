@@ -1,5 +1,7 @@
-// Suara panggilan: chime dua nada lalu TTS. Browser modern menolak memutar suara
-// sebelum ada interaksi pengguna, jadi audio baru dibuka lewat unlockAudio().
+// Suara panggilan: chime dua nada lalu kalimat panggilan. Kalimat dibuat Piper di server
+// (lebih natural dan sama di semua perangkat); kalau gagal, pakai suara bawaan browser.
+// Browser modern menolak memutar suara sebelum ada interaksi pengguna, jadi audio baru
+// dibuka lewat unlockAudio().
 
 const AudioContextClass = window.AudioContext || window.webkitAudioContext
 let audioContext = null
@@ -69,12 +71,55 @@ function speak(text, lang) {
   })
 }
 
-export function announce({ code, servicePointName, template, lang }) {
-  const text = template
+function fetchAnnouncement(code, servicePointName) {
+  const query = `code=${encodeURIComponent(code)}&servicePoint=${encodeURIComponent(servicePointName ?? '')}`
+  return fetch(`/api/v1/tts/announcement?${query}`).then((response) => {
+    if (!response.ok) throw new Error(`TTS ${response.status}`)
+    return response.arrayBuffer()
+  })
+}
+
+// decodeAudioData versi callback, karena versi Promise belum ada di Chrome lama di TV box.
+function playBuffer(arrayBuffer) {
+  return new Promise((resolve, reject) => {
+    if (!audioContext || audioContext.state !== 'running') {
+      reject(new Error('Audio belum diizinkan'))
+      return
+    }
+    audioContext.decodeAudioData(
+      arrayBuffer,
+      (buffer) => {
+        const source = audioContext.createBufferSource()
+        source.buffer = buffer
+        source.connect(audioContext.destination)
+        source.onended = resolve
+        source.start(0)
+        setTimeout(resolve, buffer.duration * 1000 + 500)
+      },
+      reject,
+    )
+  })
+}
+
+// fetchAudio bisa diganti, misalnya oleh halaman admin untuk mencoba kalimat yang belum disimpan.
+export function announcementText(template, code, servicePointName) {
+  return template
     .split('{code}')
     .join(spokenCode(code))
     .split('{servicePoint}')
     .join(servicePointName ?? '')
-  queue = queue.then(playChime).then(() => speak(text, lang))
+    .trim()
+}
+
+export function announce({ code, servicePointName, template, lang, engine = 'piper', fetchAudio }) {
+  const text = announcementText(template, code, servicePointName)
+  const speakWithBrowser = () => speak(text, lang)
+  // Unduh suara bersamaan dengan chime supaya jeda setelah chime tidak terasa.
+  const audio = engine === 'piper' ? (fetchAudio ?? (() => fetchAnnouncement(code, servicePointName)))() : null
+  if (audio) audio.catch(() => {})
+
+  queue = queue
+    .then(playChime)
+    .then(() => (audio ? audio.then(playBuffer).catch(speakWithBrowser) : speakWithBrowser()))
   return queue
 }

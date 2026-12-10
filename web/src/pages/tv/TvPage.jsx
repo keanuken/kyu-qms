@@ -195,6 +195,7 @@ export default function TvPage() {
           servicePointName: ticket.servicePointName,
           template: setting.ttsTemplate,
           lang: setting.ttsVoice,
+          engine: setting.ttsEngine,
         })
       }
     })
