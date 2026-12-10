@@ -235,7 +235,7 @@ export function TicketPanel({ active = true, point, ticket, waitingCount, servic
                 </Popover.Target>
                 <Popover.Dropdown>
                   <Text size="sm" maw={240}>
-                    Lewati {ticket.code}? Nomor ini tidak dipanggil lagi.
+                    Lewati {ticket.code}? Nomornya pindah ke daftar Dilewati dan bisa dipanggil lagi kalau pelanggan kembali.
                   </Text>
                   <Group gap="xs" mt="sm">
                     <Button size="xs" onClick={actions.skip} loading={busy === 'skip'}>

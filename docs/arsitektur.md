@@ -64,7 +64,7 @@ Aturan pembagian:
 ```mermaid
 stateDiagram-v2
   [*] --> waiting: ambil tiket
-  waiting --> called: panggil berikutnya
+  waiting --> called: panggil berikutnya / panggil nomor ini
   called --> called: panggil ulang (maks 3x)
   called --> serving: pelanggan datang
   called --> skipped: tidak datang
@@ -73,6 +73,7 @@ stateDiagram-v2
   serving --> transferred: transfer
   transferred --> [*]: tiket baru (waiting) di layanan tujuan
   done --> [*]
+  skipped --> called: pelanggan kembali, dipanggil lagi
   skipped --> [*]
 ```
 

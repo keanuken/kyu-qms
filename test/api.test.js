@@ -162,6 +162,35 @@ test('layar display menampilkan jumlah antrian per layanan', async () => {
   assert.ok(res.body.data.recentCalls.length > 0)
 })
 
+test('petugas mendahulukan nomor tertentu dan memanggil lagi nomor yang dilewati', async () => {
+  const list = await asOperator(request(app).get('/api/v1/tickets').query({ status: 'waiting', limit: 500 }))
+  const waitingA = list.body.data.filter((ticket) => ticket.serviceId === registrationId)
+  const waitingB = list.body.data.find((ticket) => ticket.serviceId === paymentId)
+  const target = waitingA[waitingA.length - 1]
+  const callAt = (ticketId, body = { servicePointId: counterId }) =>
+    asOperator(request(app).post(`/api/v1/tickets/${ticketId}/call`)).send(body)
+
+  const jumped = await callAt(target.id)
+  assert.equal(jumped.status, 200)
+  assert.equal(jumped.body.data.status, 'called')
+  assert.equal(jumped.body.data.servicePointId, counterId)
+  assert.equal((await callAt(waitingA[0].id)).body.error.code, 'TICKET_IN_PROGRESS')
+
+  await asOperator(request(app).post(`/api/v1/tickets/${target.id}/recall`))
+  await asOperator(request(app).post(`/api/v1/tickets/${target.id}/skip`))
+  const again = await callAt(target.id)
+  assert.equal(again.status, 200)
+  assert.equal(again.body.data.status, 'called')
+  assert.equal(again.body.data.recallCount, 0, 'panggilan baru, jatah panggil ulang kembali penuh')
+  assert.equal(again.body.data.finishedAt, null)
+
+  await asOperator(request(app).post(`/api/v1/tickets/${target.id}/serve`))
+  await asOperator(request(app).post(`/api/v1/tickets/${target.id}/finish`))
+  assert.equal((await callAt(target.id)).body.error.code, 'INVALID_STATUS')
+  assert.equal((await callAt(waitingB.id)).body.error.code, 'SERVICE_NOT_SERVED')
+  assert.equal((await callAt(waitingA[0].id, {})).status, 400)
+})
+
 test('webhook test mengirim payload dengan signature yang valid', async () => {
   let resolveReceived
   const received = new Promise((resolve) => (resolveReceived = resolve))

@@ -11,6 +11,7 @@ router.get('/track/:publicId', ticketController.track)
 
 router.get('/', authenticate, ticketController.list)
 router.get('/:id', authenticate, ticketController.show)
+router.post('/:id/call', authenticate, validateBody(validators.callTicket), ticketController.call)
 router.post('/:id/recall', authenticate, ticketController.recall)
 router.post('/:id/serve', authenticate, ticketController.serve)
 router.post('/:id/finish', authenticate, ticketController.finish)

@@ -116,6 +116,7 @@ const createTicket = z
   })
 
 const transferTicket = z.object({ serviceId: id })
+const callTicket = z.object({ servicePointId: id })
 
 const listTickets = z.object({
   date: z.iso.date().optional(),
@@ -190,6 +191,7 @@ module.exports = {
   updateServicePoint,
   createTicket,
   transferTicket,
+  callTicket,
   listTickets,
   createWebhook,
   updateWebhook,

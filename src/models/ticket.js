@@ -59,25 +59,31 @@ class Ticket extends Model {
     return Ticket.findDetailed(ticketId)
   }
 
+  // Loket harus aktif, punya layanan, dan sedang kosong sebelum boleh memanggil. Mengembalikan id layanannya.
+  static async freeServicePoint(servicePointId, transaction) {
+    const servicePoint = await ServicePoint.findByPk(servicePointId, { include: ['services'], transaction })
+    if (!servicePoint || !servicePoint.isActive) {
+      throw new AppError(404, 'Titik layanan tidak ditemukan', 'SERVICE_POINT_NOT_FOUND')
+    }
+
+    const serviceIds = servicePoint.services.map((service) => service.id)
+    if (serviceIds.length === 0) {
+      throw new AppError(422, 'Titik layanan belum dihubungkan ke layanan apa pun', 'NO_SERVICE_ASSIGNED')
+    }
+
+    const ongoing = await Ticket.findOne({
+      where: { servicePointId, status: ['called', 'serving'] },
+      transaction,
+    })
+    if (ongoing) {
+      throw new AppError(409, `Selesaikan tiket ${ongoing.code} terlebih dahulu`, 'TICKET_IN_PROGRESS')
+    }
+    return serviceIds
+  }
+
   static async callNext({ servicePointId, userId }) {
     const ticketId = await writeTransaction(async (transaction) => {
-      const servicePoint = await ServicePoint.findByPk(servicePointId, { include: ['services'], transaction })
-      if (!servicePoint || !servicePoint.isActive) {
-        throw new AppError(404, 'Titik layanan tidak ditemukan', 'SERVICE_POINT_NOT_FOUND')
-      }
-
-      const serviceIds = servicePoint.services.map((service) => service.id)
-      if (serviceIds.length === 0) {
-        throw new AppError(422, 'Titik layanan belum dihubungkan ke layanan apa pun', 'NO_SERVICE_ASSIGNED')
-      }
-
-      const ongoing = await Ticket.findOne({
-        where: { servicePointId, status: ['called', 'serving'] },
-        transaction,
-      })
-      if (ongoing) {
-        throw new AppError(409, `Selesaikan tiket ${ongoing.code} terlebih dahulu`, 'TICKET_IN_PROGRESS')
-      }
+      const serviceIds = await Ticket.freeServicePoint(servicePointId, transaction)
 
       const candidates = await Ticket.findAll({
         where: { serviceId: serviceIds, queueDate: clock.today(), status: 'waiting' },
@@ -200,6 +206,35 @@ class Ticket extends Model {
       if (current?.status !== 'called' || current.recallCount <= this.recallCount) throw error
       return { ticket: current, repeated: true }
     }
+  }
+
+  // Petugas memilih nomor sendiri: mendahulukan nomor tertentu, atau memanggil lagi nomor yang tadi
+  // dilewati karena pelanggan belum datang (ke toilet, tidak menyahut).
+  async callAt({ servicePointId, userId }) {
+    if (!['waiting', 'skipped'].includes(this.status)) {
+      throw new AppError(409, `Tiket berstatus "${this.status}" tidak bisa dipanggil`, 'INVALID_STATUS')
+    }
+    if (this.queueDate !== clock.today()) {
+      throw new AppError(409, 'Tiket ini bukan antrian hari ini', 'TICKET_EXPIRED')
+    }
+
+    await writeTransaction(async (transaction) => {
+      const serviceIds = await Ticket.freeServicePoint(servicePointId, transaction)
+      if (!serviceIds.includes(this.serviceId)) {
+        throw new AppError(422, 'Loket ini tidak melayani layanan tiket tersebut', 'SERVICE_NOT_SERVED')
+      }
+
+      const [affected] = await Ticket.update(
+        { status: 'called', servicePointId, servedBy: userId, calledAt: new Date(), recallCount: 0, finishedAt: null },
+        { where: { id: this.id, status: this.status }, transaction },
+      )
+      if (affected === 0) {
+        throw new AppError(409, 'Tiket sudah dipanggil petugas lain, muat ulang data', 'TICKET_CHANGED')
+      }
+      await TicketEvent.create({ ticketId: this.id, type: 'ticket.called', servicePointId, userId }, { transaction })
+    })
+
+    return Ticket.findDetailed(this.id)
   }
 
   serve(userId) {

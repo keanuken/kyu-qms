@@ -121,20 +121,24 @@ function CounterPicker({ points, user, onChoose }) {
 }
 
 function useDeskData(point) {
-  const [state, setState] = useState({ active: null, waiting: [], doneCount: 0, loading: true, error: null })
+  const [state, setState] = useState({ active: null, waiting: [], skipped: [], doneCount: 0, loading: true, error: null })
   const [connected, setConnected] = useState(true)
   const serviceKey = point.services.map((service) => service.id).join(',')
 
   const load = useCallback(async () => {
     try {
       const serviceIds = serviceKey.split(',').map(Number)
-      const [mine, waiting] = await Promise.all([
+      const [mine, waiting, skipped] = await Promise.all([
         request(`/tickets?servicePointId=${point.id}&limit=500`),
         request('/tickets?status=waiting&limit=500'),
+        request('/tickets?status=skipped&limit=500'),
       ])
+      const served = (ticket) => serviceIds.includes(ticket.serviceId)
       setState({
         active: mine.data.find((ticket) => ticket.status === 'called' || ticket.status === 'serving') ?? null,
-        waiting: waiting.data.filter((ticket) => serviceIds.includes(ticket.serviceId)),
+        waiting: waiting.data.filter(served),
+        // Yang baru dilewati paling atas: pelanggan yang kembali biasanya yang barusan dipanggil.
+        skipped: skipped.data.filter(served).sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt)),
         doneCount: mine.data.filter((ticket) => ticket.status === 'done').length,
         loading: false,
         error: null,
@@ -181,6 +185,28 @@ function useNow() {
 function Desk({ point, services, active }) {
   const desk = useDeskData(point)
   const now = useNow()
+  const [calling, setCalling] = useState(null)
+  const [callError, setCallError] = useState(null)
+
+  async function callTicket(ticket) {
+    setCalling(ticket.id)
+    setCallError(null)
+    try {
+      await request(`/tickets/${ticket.id}/call`, { method: 'POST', body: { servicePointId: point.id } })
+    } catch (error) {
+      setCallError(error.message)
+    } finally {
+      setCalling(null)
+      desk.reload()
+    }
+  }
+
+  const callProps = {
+    // Hanya saat loket kosong: tiket yang sedang dipanggil atau dilayani harus diselesaikan dulu.
+    canCall: !desk.active && calling === null,
+    calling,
+    onCall: callTicket,
+  }
 
   if (desk.loading) {
     return (
@@ -215,17 +241,75 @@ function Desk({ point, services, active }) {
           Selesai hari ini di {point.name}: {desk.doneCount}
         </Text>
       </div>
-      <WaitingList
-        tickets={desk.waiting}
-        showService={point.services.length > 1}
-        now={now}
-        services={services}
-      />
+      <div className={classes.queueColumn}>
+        {callError && (
+          <Alert color="red" variant="light" mb="sm" withCloseButton onClose={() => setCallError(null)}>
+            {callError}
+          </Alert>
+        )}
+        <WaitingList
+          tickets={desk.waiting}
+          showService={point.services.length > 1}
+          now={now}
+          services={services}
+          {...callProps}
+        />
+        <SkippedList tickets={desk.skipped} showService={point.services.length > 1} {...callProps} />
+      </div>
     </div>
   )
 }
 
-function WaitingList({ tickets, showService, now, services }) {
+const BUSY_HINT = 'Selesaikan nomor yang sedang di loket dulu'
+
+function CallButton({ ticket, label, canCall, calling, onCall }) {
+  return (
+    <Button
+      size="compact-sm"
+      variant="light"
+      className={classes.rowAction}
+      disabled={!canCall && calling !== ticket.id}
+      loading={calling === ticket.id}
+      title={canCall ? undefined : BUSY_HINT}
+      onClick={() => onCall(ticket)}
+    >
+      {label}
+    </Button>
+  )
+}
+
+const skippedTime = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' })
+
+function SkippedList({ tickets, showService, ...callProps }) {
+  if (tickets.length === 0) return null
+  return (
+    <section className={`${classes.waiting} ${classes.skipped}`}>
+      <div className={classes.waitingHead}>
+        <h2 className={classes.sectionTitle}>
+          Dilewati <span className={classes.skippedCount}>{tickets.length}</span>
+        </h2>
+        <Text size="xs" c="dimmed">
+          Pelanggan kembali? Panggil lagi nomornya.
+        </Text>
+      </div>
+      <ol className={classes.waitingList}>
+        {tickets.map((ticket) => (
+          <li key={ticket.id} className={classes.waitingRow}>
+            <span className={classes.waitingCode}>{ticket.code}</span>
+            <span className={classes.waitingWho}>
+              <span className={classes.waitingName}>{ticket.customerName ?? SOURCE_LABELS[ticket.source] ?? 'Tanpa nama'}</span>
+              {showService && <span className={classes.waitingService}>{ticket.service?.name}</span>}
+            </span>
+            <span className={classes.waitingTime}>{skippedTime.format(new Date(ticket.finishedAt))}</span>
+            <CallButton ticket={ticket} label="Panggil lagi" {...callProps} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function WaitingList({ tickets, showService, now, services, ...callProps }) {
   const [drawerOpened, drawer] = useDisclosure(false)
   const minutes = (ticket) => Math.max(0, Math.floor((now - new Date(ticket.createdAt).getTime()) / 60000))
 
@@ -256,6 +340,8 @@ function WaitingList({ tickets, showService, now, services }) {
               </span>
               {index === 0 && <span className={classes.nextTag}>Berikutnya</span>}
               <span className={classes.waitingTime}>{minutes(ticket)} mnt</span>
+              {/* Nomor pertama sudah dipanggil lewat "Panggil berikutnya"; sisanya bisa didahulukan. */}
+              {index > 0 && <CallButton ticket={ticket} label="Panggil" {...callProps} />}
             </li>
           ))}
         </ol>

@@ -194,6 +194,7 @@ Publik. Dipakai halaman di HP pelanggan setelah scan QR. Hanya mengembalikan kod
 
 | Endpoint | Dari | Ke | Event |
 |---|---|---|---|
+| `POST /tickets/:id/call` | `waiting`/`skipped` | `called` (recallCount kembali 0). Body `{ "servicePointId": 1 }`. Untuk mendahulukan nomor tertentu atau memanggil lagi nomor yang dilewati. Loket harus kosong (`409 TICKET_IN_PROGRESS`) dan melayani layanan tiket (`422 SERVICE_NOT_SERVED`); hanya tiket hari ini (`409 TICKET_EXPIRED`) | `ticket.called` |
 | `POST /tickets/:id/recall` | `called` | `called` (recallCount +1, maks 3; dua permintaan bersamaan dihitung sekali, keduanya dapat `200`) | `ticket.recalled` (sekali) |
 | `POST /tickets/:id/serve` | `called` | `serving` | `ticket.serving` |
 | `POST /tickets/:id/finish` | `serving` | `done` | `ticket.done` |

@@ -20,7 +20,7 @@ Simpan nilai `secret` dari response. Secret ini dipakai untuk memastikan request
 | Event | Kapan dikirim |
 |---|---|
 | `ticket.created` | Tiket baru dibuat (termasuk tiket baru hasil transfer) |
-| `ticket.called` | Tiket dipanggil ke titik layanan |
+| `ticket.called` | Tiket dipanggil ke titik layanan, termasuk nomor yang didahulukan petugas atau dipanggil lagi setelah dilewati |
 | `ticket.recalled` | Tiket dipanggil ulang |
 | `ticket.serving` | Pelanggan datang dan mulai dilayani |
 | `ticket.done` | Pelayanan selesai |

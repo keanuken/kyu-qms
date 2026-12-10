@@ -73,6 +73,13 @@ function statusAction(method, eventType) {
   }
 }
 
+async function call(req, res) {
+  const ticket = await findOrFail(req.params.id)
+  const updated = await ticket.callAt({ servicePointId: req.body.servicePointId, userId: req.user.id })
+  events.publish('ticket.called', updated)
+  res.json({ data: updated })
+}
+
 async function recall(req, res) {
   const ticket = await findOrFail(req.params.id)
   const { ticket: updated, repeated } = await ticket.recall(req.user.id)
@@ -94,6 +101,7 @@ module.exports = {
   show,
   track,
   transfer,
+  call,
   recall,
   serve: statusAction('serve', 'ticket.serving'),
   finish: statusAction('finish', 'ticket.done'),

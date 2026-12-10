@@ -586,6 +586,31 @@ paths:
                   data: { $ref: '#/components/schemas/Ticket' }
         '404': { $ref: '#/components/responses/Error' }
 
+  /tickets/{id}/call:
+    post:
+      tags: [Tickets]
+      summary: Panggil nomor tertentu ke loket (mendahulukan, atau memanggil lagi nomor yang dilewati)
+      description: |
+        Tiket `waiting` atau `skipped` hari ini menjadi `called` di loket yang dipilih, recallCount kembali 0.
+        Loket harus kosong dan melayani layanan tiket. Mengirim event `ticket.called`.
+      security: [{ bearerAuth: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [servicePointId]
+              properties:
+                servicePointId: { type: integer, example: 1 }
+      responses:
+        '200': { description: 'OK, event ticket.called' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: 'INVALID_STATUS, TICKET_IN_PROGRESS (loket masih ada tiket), TICKET_EXPIRED, atau TICKET_CHANGED', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '422': { description: 'SERVICE_NOT_SERVED (loket tidak melayani layanan tiket)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
   /tickets/{id}/recall:
     post:
       tags: [Tickets]
