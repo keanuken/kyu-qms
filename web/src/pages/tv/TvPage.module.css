@@ -177,6 +177,11 @@
   margin-right: 2.4vmin;
 }
 
+/* Tanpa kolom samping (tidak ada loket sibuk dan tidak ada layanan) rambu utama memakai seluruh lebar. */
+.hero:last-child {
+  margin: 0;
+}
+
 .hero .signFace {
   padding: 3vmin 4vmin 2.4vmin;
 }
@@ -396,11 +401,6 @@
   white-space: nowrap;
 }
 
-.pointIdle {
-  color: var(--ink-soft);
-  font-size: 3.6vmin;
-}
-
 /* 3 loket atau lebih: dua kolom rambu kecil */
 
 .pointsCompact {
@@ -429,10 +429,6 @@
 
 .pointsCompact .pointCode {
   font-size: 5.6vmin;
-}
-
-.pointsCompact .pointIdle {
-  font-size: 2.8vmin;
 }
 
 .pointsCompact .tagCalling,
@@ -500,13 +496,6 @@
   text-align: center;
 }
 
-.boardIdle {
-  flex: none;
-  margin-left: 2vmin;
-  color: var(--ink-faint);
-  font-size: 2.8vmin;
-}
-
 /* Tingkat 2: papan loket dan daftar menunggu lebih rapat */
 
 .sideTight .boardRow {
@@ -520,10 +509,6 @@
 
 .sideTight .boardCode {
   font-size: 3.4vmin;
-}
-
-.sideTight .boardIdle {
-  font-size: 2.4vmin;
 }
 
 .sideTight .waitingRow {
@@ -579,15 +564,11 @@
   color: var(--ground);
 }
 
-/* Tanpa kolom loket, rambu menunggu cukup setinggi isinya */
-.sideSolo .waiting {
-  flex: none;
-}
-
 /* Rambu jumlah menunggu, seperti baris jarak di rambu jurusan */
 
+/* Setinggi isinya saja; hanya menyusut (lalu dipadatkan useSideFit) kalau kolom samping penuh. */
 .waiting {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: hidden;
 }

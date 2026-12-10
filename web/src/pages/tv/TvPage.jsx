@@ -108,20 +108,16 @@ function HeroSign({ call, calling, flashId, previous, waiting }) {
 }
 
 function PointSign({ point }) {
-  const ticket = point.ticket
-  const calling = ticket?.status === 'called'
+  const { ticket } = point
+  const calling = ticket.status === 'called'
 
   return (
     <Sign className={styles.point} calling={calling}>
       <span className={styles.pointName}>{point.name}</span>
-      {ticket ? (
-        <div className={styles.pointBody}>
-          <span className={styles.pointCode}>{ticket.code}</span>
-          <span className={calling ? styles.tagCalling : styles.tagServing}>{calling ? 'Dipanggil' : 'Dilayani'}</span>
-        </div>
-      ) : (
-        <span className={styles.pointIdle}>Belum ada</span>
-      )}
+      <div className={styles.pointBody}>
+        <span className={styles.pointCode}>{ticket.code}</span>
+        <span className={calling ? styles.tagCalling : styles.tagServing}>{calling ? 'Dipanggil' : 'Dilayani'}</span>
+      </div>
     </Sign>
   )
 }
@@ -133,19 +129,13 @@ function PointBoard({ points }) {
       <h2 className={styles.waitingTitle}>Loket</h2>
       <ul className={styles.boardList}>
         {points.map((point) => {
-          const ticket = point.ticket
-          const calling = ticket?.status === 'called'
+          const { ticket } = point
+          const calling = ticket.status === 'called'
           return (
             <li key={point.id} className={styles.boardRow}>
               <span className={styles.boardName}>{point.name}</span>
-              {ticket ? (
-                <>
-                  <span className={`${styles.boardCode} ${calling ? styles.boardCodeCalling : ''}`}>{ticket.code}</span>
-                  <span className={calling ? styles.tagCalling : styles.tagServing}>{calling ? 'Dipanggil' : 'Dilayani'}</span>
-                </>
-              ) : (
-                <span className={styles.boardIdle}>Belum ada</span>
-              )}
+              <span className={`${styles.boardCode} ${calling ? styles.boardCodeCalling : ''}`}>{ticket.code}</span>
+              <span className={calling ? styles.tagCalling : styles.tagServing}>{calling ? 'Dipanggil' : 'Dilayani'}</span>
             </li>
           )
         })}
@@ -220,9 +210,9 @@ export default function TvPage() {
   const soundOnRef = useRef(false)
   const flashCountRef = useRef(0)
   const now = useClock()
-  const pointCount = display?.servicePoints.length ?? 0
-  // Mulai 5 loket langsung pakai papan: rambu per loket memanjang saat loket mulai melayani,
-  // dan layar TV tidak boleh berganti bentuk di tengah hari hanya karena loket mulai sibuk.
+  // Loket tanpa tiket tidak ditampilkan supaya kolom samping hanya berisi yang sedang terjadi.
+  const busyPoints = display ? display.servicePoints.filter((point) => point.ticket) : []
+  const pointCount = busyPoints.length
   const { sideRef, level } = useSideFit(`${pointCount}-${display?.services.length ?? 0}`, pointCount > 4 ? 1 : 0)
 
   const load = useCallback(async () => {
@@ -373,11 +363,10 @@ export default function TvPage() {
     .filter((item) => item.code !== heroCall?.code && !pendingCodes.includes(item.code))
     .slice(0, 3)
   // Satu loket saja: rambu loket hanya mengulang rambu utama, jadi tidak ditampilkan.
-  const showPoints = display.servicePoints.length > 1
-  const compactPoints = display.servicePoints.length > 2
+  const showPoints = display.servicePoints.length > 1 && pointCount > 0
+  const compactPoints = pointCount > 2
   const sideClass = [
     styles.side,
-    showPoints ? '' : styles.sideSolo,
     level >= 2 ? styles.sideTight : '',
     level >= 3 ? styles.boardTwo : '',
   ].join(' ')
@@ -400,10 +389,10 @@ export default function TvPage() {
         <HeroSign call={heroCall} calling={heroCalling} flashId={flash?.id} previous={previous} waiting={waitingTotal} />
         {(showPoints || display.services.length > 0) && (
           <div className={sideClass} ref={sideRef}>
-            {showPoints && level >= 1 && <PointBoard points={display.servicePoints} />}
+            {showPoints && level >= 1 && <PointBoard points={busyPoints} />}
             {showPoints && level === 0 && (
               <div className={`${styles.points} ${compactPoints ? styles.pointsCompact : ''}`}>
-                {display.servicePoints.map((point) => (
+                {busyPoints.map((point) => (
                   <PointSign key={point.id} point={point} />
                 ))}
               </div>
